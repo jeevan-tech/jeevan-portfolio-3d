@@ -1,0 +1,3 @@
+@import "../../.src/stratos-os/apps/desktop/src/styles.css";
+@source "../../.src/stratos-os/apps/desktop/src";
+html, body, #root { background: transparent !important; }
