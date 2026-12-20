@@ -1,36 +1,29 @@
 {
-  "name": "jeevan-portfolio-3d",
-  "version": "1.0.0",
-  "description": "Jeevan Sai Santosh Baliji - Technical Manager 3D Portfolio",
+  "name": "jeevan-portfolio",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "vite",
+    "sculpt": "node tools/sculpt.mjs && node tools/pack.mjs",
+    "demos": "node tools/build-demos.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.5.0",
-    "@types/matter-js": "^0.20.2",
-    "framer-motion": "^12.33.0",
-    "gsap": "^3.14.2",
-    "lucide-react": "^0.563.0",
-    "matter-js": "^0.20.0",
-    "next": "16.1.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "three": "^0.182.0",
-    "zustand": "^5.0.11"
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.6",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "meshoptimizer": "^1.3.0",
+    "three-mesh-bvh": "^0.10.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   }
 }

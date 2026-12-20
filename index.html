@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jeevan Baliji, DevOps Technical Manager</title>
+<meta name="description" content="Jeevan Sai Santosh Baliji leads DevOps at Movate in Hyderabad. Walk through his career in 3D and run his projects in the page.">
+<meta name="theme-color" content="#e2bd88">
+<meta property="og:title" content="Jeevan Baliji, DevOps Technical Manager">
+<meta property="og:description" content="Walk through his career in 3D and run his projects in the page.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jeevanbaliji.com/">
+<meta property="og:image" content="https://jeevanbaliji.com/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/models/jeevan.mz" as="fetch" crossorigin fetchpriority="high">
+<link rel="preload" href="/models/body.webp" as="image" crossorigin><link rel="preload" href="/models/head.webp" as="image" crossorigin><link rel="preload" href="/models/hair.webp" as="image" crossorigin><link rel="preload" href="/models/hair-mask.webp" as="image" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="loading">
+<a class="skip" href="#projects">Skip to projects</a>
+<div id="loader" role="status" aria-label="Loading the 3D scene"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header id="nav"><a class="mark" href="#top" aria-label="Back to the top">Jeevan Baliji</a><nav aria-label="Sections"><a href="#about">About</a><a href="#career">Career</a><a href="#projects">Projects</a><a class="cta" href="#contact">Say hello</a></nav></header>
+<main>
+<section id="top" class="hero">
+  <div class="stage" id="s-hero"></div>
+  <div class="over">
+    <div class="intro"><h1><span class="sr">Jeevan Baliji, </span>DevOps Technical Manager</h1><p>I keep software shipping and the cloud underneath it standing.</p><p class="row"><a class="btn" href="#projects">Run my projects</a><button class="btn ghost" id="lamp" aria-pressed="false">Turn on the lamp</button></p></div>
+  </div>
+</section>
+<section id="about" class="about pinned">
+  <div class="pin-stage"><div class="stage" id="s-about"></div></div>
+  <div class="pin-copy"><div class="plan">
+    <h2>Built the way I build everything else</h2>
+    <p class="lead">I have spent 11 years moving from writing web pages to running the teams and platforms that ship them. I like systems described in code, reviewed by people and repeated by machines.</p>
+    <div class="term" aria-label="Skills written as a Terraform plan"><p class="cmd">$ terraform apply</p><ul id="plan"></ul><p class="sum" id="sum"></p></div>
+  </div></div>
+</section>
+<section id="career" class="career pinned">
+  <div class="pin-stage"><div class="stage" id="s-career"></div></div>
+  <div class="pin-copy"><h2>The walk so far</h2><div id="job" class="job"></div><ol id="stops" aria-label="Jobs"></ol></div>
+</section>
+<section id="projects" class="projects"><div class="wrap">
+  <div class="head"><h2>Go on, press one</h2><p>Every project opens and runs right here. Each one says plainly what is real and what is standing in for a server.</p></div>
+  <div id="cards"></div>
+</div></section>
+<section id="contact" class="contact">
+  <div class="wrap two"><div class="say"><h2>Let’s talk</h2><p>About a role, a platform that keeps falling over, or a project you saw above. It is <b id="clock"></b> in Hyderabad.</p>
+    <a class="mail" id="mail" href="#"></a><button class="btn" id="copy">Copy email</button>
+    <ul id="links"></ul></div>
+    <div class="stage" id="s-contact"></div></div>
+  <footer><span>Jeevan Sai Santosh Baliji</span><a href="#top">Back to the desk</a></footer>
+</section>
+</main>
+<dialog id="win" aria-labelledby="w-name"><div class="bar"><h2 id="w-name"></h2><div><a id="w-repo" target="_blank" rel="noopener">Code on GitHub</a><a id="w-open" target="_blank" rel="noopener">Open in a tab</a><button id="w-close" aria-label="Close project">Close</button></div></div>
+<div class="body"><div class="run"><p class="wait">Starting the project</p></div><aside id="w-info"></aside></div></dialog>
+<noscript><p style="padding:2rem">This site needs JavaScript. Email balijijeevan@gmail.com or visit github.com/jeevan-tech.</p></noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

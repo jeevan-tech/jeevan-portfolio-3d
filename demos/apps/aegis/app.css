@@ -1,0 +1,3 @@
+@import "../../.src/aegis-os-sentinel/apps/web/src/app/globals.css";
+@source "../../.src/aegis-os-sentinel/apps/web/src";
+:root { --font-inter: "Inter Variable", system-ui, sans-serif; }

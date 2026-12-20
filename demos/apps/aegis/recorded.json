@@ -1,0 +1,2293 @@
+{
+ "telemetry": {
+  "kpis": {
+   "protected_annual_flow": "$336.4B",
+   "ledger_drift_usd": 0.0,
+   "autonomous_mttr_sec": 2.6,
+   "hallucination_leakage_pct": 0.0,
+   "open_incidents_count": 4,
+   "degraded_partners_count": 3,
+   "quarantined_agents_count": 2,
+   "hash_chain_valid": true,
+   "audit_entries_count": 4
+  },
+  "layers": [
+   {
+    "id": "L1",
+    "tier": "Layer 1",
+    "name": "Edge & Experience Plane",
+    "subtitle": "Zero-Trust Ingress, TLS 1.3 WAF, Idempotency Edge Gateway",
+    "status": "healthy",
+    "color_hex": "#38bdf8",
+    "components": [
+     "Global Anycast TLS 1.3 Edge",
+     "Rate-Limiting & mTLS Client Cert Verifier",
+     "Real-Time SSE Telemetry Streamer"
+    ],
+    "invariants": [
+     "100% requests carry signed Idempotency-Key",
+     "P99 edge TLS handshake < 14ms"
+    ],
+    "metrics": {
+     "p99_latency": "11.4 ms",
+     "waf_blocked": "1,420/hr",
+     "tls": "mTLS 1.3"
+    }
+   },
+   {
+    "id": "L2",
+    "tier": "Layer 2",
+    "name": "Core Transaction & Meta-AI Engine",
+    "subtitle": "Deterministic State Machine, Redis Deduplication, Neuro-Symbolic Guardrail",
+    "status": "degraded",
+    "color_hex": "#818cf8",
+    "components": [
+     "Distributed Idempotency Shield (Redis + PG)",
+     "Meta-AI Neuro-Symbolic Supervisor",
+     "ASC-842 / ASC-606 Policy Verifier"
+    ],
+    "invariants": [
+     "Zero unverified autonomous GL writes",
+     "Deterministic replay absorption < 2ms"
+    ],
+    "metrics": {
+     "quarantined_ai": "2",
+     "hallucination_leak": "0.00%",
+     "throughput": "18,400 tx/s"
+    }
+   },
+   {
+    "id": "L3",
+    "tier": "Layer 3",
+    "name": "External Rail & SaaS Partner Mesh",
+    "subtitle": "12 Financial Rails & Enterprise SaaS Connectors with Circuit Breakers",
+    "status": "critical",
+    "color_hex": "#f59e0b",
+    "components": [
+     "FedNow / SWIFT gpi / ACH / SEPA Rails",
+     "Atomic SFTP Staging & Trailer Checksum Gate",
+     "Adaptive Circuit Breakers (CLOSED / HALF-OPEN / OPEN)"
+    ],
+    "invariants": [
+     "Partial settlement files quarantined before GL commit",
+     "Automatic circuit isolation on SLA breach > 100ms"
+    ],
+    "metrics": {
+     "active_rails": "9/12 Healthy",
+     "degraded_nodes": "3",
+     "open_incidents": "4"
+    }
+   },
+   {
+    "id": "L4",
+    "tier": "Layer 4",
+    "name": "Immutable SQL & Cryptographic Vault",
+    "subtitle": "PostgreSQL 16 Double-Entry Ledger + SHA-256 Hash-Chained Audit Log",
+    "status": "healthy",
+    "color_hex": "#10b981",
+    "components": [
+     "PostgreSQL 16 Strict CHECK Constraints",
+     "SHA-256 Hash-Chained Meta-AI Audit Vault",
+     "1-Click Sub-120ms Cryptographic Rollback"
+    ],
+    "invariants": [
+     "Ledger Drift strictly $0.00 across all tenants",
+     "Append-only cryptographic hash chain integrity = 100%"
+    ],
+    "metrics": {
+     "ledger_drift": "$0.00",
+     "hash_chain": "VERIFIED",
+     "audit_entries": "4"
+    }
+   }
+  ],
+  "partners": [
+   {
+    "id": "ach-clearing",
+    "name": "NACHA ACH Clearinghouse",
+    "category": "banking",
+    "protocol": "NACHA Batch / SFTP",
+    "latency_ms": 96,
+    "uptime_pct": 99.92,
+    "annual_volume": "$64.8B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:20.996715"
+   },
+   {
+    "id": "ap-ocr-engine",
+    "name": "AP Invoice OCR Pipeline",
+    "category": "software",
+    "protocol": "gRPC / Async Webhook",
+    "latency_ms": 78,
+    "uptime_pct": 99.89,
+    "annual_volume": "4.8M Docs/yr",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:20.996865"
+   },
+   {
+    "id": "card-gateway-mesh",
+    "name": "Global Card Acquiring Mesh",
+    "category": "banking",
+    "protocol": "ISO 8583 / Signed Webhook",
+    "latency_ms": 142,
+    "uptime_pct": 99.94,
+    "annual_volume": "$28.6B",
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN",
+    "active_alert": "Retry storm detected (+340 webhooks/sec); Idempotency Shield absorbing duplicates",
+    "updated_at": "2026-12-20T11:23:20.996778"
+   },
+   {
+    "id": "cloud-erp-ledger",
+    "name": "Cloud ERP General Ledger",
+    "category": "software",
+    "protocol": "GraphQL / OAuth2 mTLS",
+    "latency_ms": 64,
+    "uptime_pct": 99.96,
+    "annual_volume": "1,420 Tenants",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:20.996840"
+   },
+   {
+    "id": "fednow-core",
+    "name": "FedNow Instant Rail",
+    "category": "banking",
+    "protocol": "ISO 20022 / RTP",
+    "latency_ms": 18,
+    "uptime_pct": 99.99,
+    "annual_volume": "$48.2B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:20.996522"
+   },
+   {
+    "id": "fx-liquidity-pool",
+    "name": "FX Liquidity & Treasury Rail",
+    "category": "banking",
+    "protocol": "FIX 4.4 / gRPC mTLS",
+    "latency_ms": 22,
+    "uptime_pct": 99.99,
+    "annual_volume": "$19.4B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:20.996810"
+   },
+   {
+    "id": "global-tax-nexus",
+    "name": "Multi-Jurisdiction Tax Engine",
+    "category": "software",
+    "protocol": "REST / JSON-Schema",
+    "latency_ms": 51,
+    "uptime_pct": 99.95,
+    "annual_volume": "$14.2B Taxed",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:20.996915"
+   },
+   {
+    "id": "kyb-sanctions-core",
+    "name": "KYB & Sanctions Screening",
+    "category": "software",
+    "protocol": "mTLS REST / Watchlist",
+    "latency_ms": 118,
+    "uptime_pct": 99.93,
+    "annual_volume": "2.1M Checks",
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN",
+    "active_alert": "Sanctions watchlist delta sync latency elevated (>100ms)",
+    "updated_at": "2026-12-20T11:23:20.996939"
+   },
+   {
+    "id": "payroll-disbursement",
+    "name": "Global Payroll Connector",
+    "category": "software",
+    "protocol": "REST / Signed Webhook",
+    "latency_ms": 47,
+    "uptime_pct": 99.98,
+    "annual_volume": "$9.7B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:20.996966"
+   },
+   {
+    "id": "saml-oidc-idp",
+    "name": "Enterprise SAML/OIDC SSO",
+    "category": "software",
+    "protocol": "SAML 2.0 / OIDC",
+    "latency_ms": 24,
+    "uptime_pct": 99.99,
+    "annual_volume": "840K Auth/day",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:20.996890"
+   },
+   {
+    "id": "sepa-instant",
+    "name": "SEPA Instant Credit",
+    "category": "banking",
+    "protocol": "ISO 20022 / SCT Inst",
+    "latency_ms": 29,
+    "uptime_pct": 99.97,
+    "annual_volume": "$39.1B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:20.996750"
+   },
+   {
+    "id": "swift-gpi",
+    "name": "SWIFT gpi Cross-Border",
+    "category": "banking",
+    "protocol": "ISO 20022 / MT103",
+    "latency_ms": 184,
+    "uptime_pct": 99.95,
+    "annual_volume": "$112.4B",
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN",
+    "active_alert": "Batch #BATCH-SW-9921 trailer checksum mismatch (14,200/14,218 rows)",
+    "updated_at": "2026-12-20T11:23:20.996664"
+   }
+  ],
+  "incidents": [
+   {
+    "id": "INC-9041",
+    "severity": "CRITICAL",
+    "title": "Partial Settlement Batch Commit Blocked by Trailer Checksum",
+    "layer_path": "L3 Rail Mesh -> L4 SQL Vault",
+    "partner_id": "swift-gpi",
+    "affected_tenants": 14,
+    "financial_exposure": "$4,820,000.00",
+    "status": "OPEN",
+    "root_cause": "Upstream SWIFT gpi SFTP relay truncated batch #BATCH-SW-9921 at 14,200 of 14,218 expected rows prior to trailer EOF marker. Atomic Staging Gate quarantined the batch to prevent unbalanced ledger posting.",
+    "diagnostic_sql": "SELECT batch_id, rail_provider, expected_rows, ingested_rows,\n       (expected_rows - ingested_rows) AS missing_rows, checksum_status\nFROM staging_settlement_batches\nWHERE checksum_status = 'MISMATCH';",
+    "sql_result_json": [
+     {
+      "batch_id": "BATCH-SW-9921",
+      "rail_provider": "swift-gpi",
+      "expected_rows": 14218,
+      "ingested_rows": 14200,
+      "missing_rows": 18,
+      "checksum_status": "MISMATCH"
+     }
+    ],
+    "remediation_plan": "Re-fetch missing 18 trailer records from SWIFT gpi SFTP mirror, re-verify SHA-256 trailer digest, promote staging batch to COMMITTED, and reset swift-gpi circuit breaker to CLOSED.",
+    "resolved_at": null,
+    "created_at": "2026-12-20T11:23:21.001732"
+   },
+   {
+    "id": "INC-9042",
+    "severity": "HIGH",
+    "title": "Acquiring Gateway Webhook Storm - Duplicate Replay Shielded",
+    "layer_path": "L1 Edge -> L2 Engine -> L3 Mesh",
+    "partner_id": "card-gateway-mesh",
+    "affected_tenants": 38,
+    "financial_exposure": "$1,245,500.00",
+    "status": "OPEN",
+    "root_cause": "Card acquiring edge node emitted 340/sec duplicate settlement webhooks due to TLS keep-alive reset. Redis + Postgres Idempotency Guard deduplicated 100% of replays.",
+    "diagnostic_sql": "SELECT source_partner, guard_action, COUNT(*) AS total_events\nFROM webhook_ingestion_audit\nWHERE source_partner = 'card-gateway-mesh'\nGROUP BY source_partner, guard_action;",
+    "sql_result_json": [
+     {
+      "source_partner": "card-gateway-mesh",
+      "guard_action": "COMMITTED",
+      "total_events": 1
+     },
+     {
+      "source_partner": "card-gateway-mesh",
+      "guard_action": "DEDUPED",
+      "total_events": 2
+     }
+    ],
+    "remediation_plan": "Flush stale TLS connection pool, drain dead-letter replay queue, verify zero duplicate journal entries, and restore card-gateway-mesh circuit breaker to CLOSED.",
+    "resolved_at": null,
+    "created_at": "2026-12-20T11:23:21.001813"
+   },
+   {
+    "id": "INC-9043",
+    "severity": "HIGH",
+    "title": "KYB Watchlist Delta Sync Stale Signature Window",
+    "layer_path": "L3 External SaaS Mesh",
+    "partner_id": "kyb-sanctions-core",
+    "affected_tenants": 6,
+    "financial_exposure": "$380,000.00",
+    "status": "OPEN",
+    "root_cause": "Sanctions delta feed exceeded 80ms SLA during hourly Merkle snapshot rotation, causing automatic HALF-OPEN circuit throttling on high-risk entity approvals.",
+    "diagnostic_sql": "SELECT id, name, latency_ms, status, circuit_state\nFROM ecosystem_partners\nWHERE status != 'healthy';",
+    "sql_result_json": [
+     {
+      "id": "kyb-sanctions-core",
+      "name": "KYB & Sanctions Screening",
+      "latency_ms": 118,
+      "status": "degraded",
+      "circuit_state": "HALF-OPEN"
+     }
+    ],
+    "remediation_plan": "Switch KYB screening to warm standby regional mirror, validate watchlist Merkle root, and restore kyb-sanctions-core to healthy/CLOSED.",
+    "resolved_at": null,
+    "created_at": "2026-12-20T11:23:21.001848"
+   },
+   {
+    "id": "INC-9044",
+    "severity": "CRITICAL",
+    "title": "Autonomous GL Coding Agent Misclassified CapEx Lease as OpEx",
+    "layer_path": "L2 Meta-AI Core -> L4 SQL Vault",
+    "partner_id": "cloud-erp-ledger",
+    "affected_tenants": 1,
+    "financial_exposure": "$892,400.00",
+    "status": "OPEN",
+    "root_cause": "Autonomous GL Coding Agent proposed posting a 48-month fleet hardware lease ($892.4K) to 6100-OpEx instead of 1800-CapEx. Meta-AI Neuro-Symbolic Supervisor quarantined the payload before General Ledger commit.",
+    "diagnostic_sql": "SELECT agent_id, tenant_name, verdict, confidence_score, proposed_payload\nFROM meta_ai_guardrail_audit\nWHERE verdict = 'QUARANTINED';",
+    "sql_result_json": [
+     {
+      "agent_id": "agent-gl-classifier",
+      "tenant_name": "Nordic Logistics Holdings",
+      "verdict": "QUARANTINED",
+      "confidence_score": 0.612,
+      "proposed_account": "6100-OpEx",
+      "safe_account": "1800-CapEx"
+     }
+    ],
+    "remediation_plan": "Execute 1-Click Cryptographic Rollback via Meta-AI Supervisor to remap posting from 6100-OpEx to 1800-CapEx and seal the SHA-256 audit chain.",
+    "resolved_at": null,
+    "created_at": "2026-12-20T11:23:21.001878"
+   }
+  ],
+  "meta_ai_agents": [
+   {
+    "ai_action_id": "2ff8b2ec-a699-46f3-beb2-b8a5040bb1f4",
+    "agent_id": "agent-gl-classifier",
+    "agent_name": "Autonomous GL Coding Agent",
+    "tenant_name": "Nordic Logistics Holdings",
+    "proposed_payload": {
+     "invoice_id": "INV-88412",
+     "proposed_account": "6100-OpEx",
+     "safe_account": "1800-CapEx",
+     "amount_usd": 892400.0,
+     "policy_violation": "ASC-842 Capital Lease threshold exceeded (> $50,000)"
+    },
+    "invariant_check_sql": "SELECT account_code, lease_term_months, amount_usd FROM staging_gl_postings WHERE amount_usd > 50000 AND account_code = '6100-OpEx'",
+    "confidence_score": 0.612,
+    "verdict": "QUARANTINED",
+    "prev_state_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "b6e2cdad5f36a1702566b671c52d5c1e236e0b6c26500aa0959371ec9d85f45b",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.004460"
+   },
+   {
+    "ai_action_id": "3fa1ad6d-cdbb-4895-9d32-50f71bce7480",
+    "agent_id": "agent-fx-hedger",
+    "agent_name": "Treasury FX Rebalance Copilot",
+    "tenant_name": "Meridian Manufacturing Group",
+    "proposed_payload": {
+     "pair": "EUR/USD",
+     "notional_usd": 2500000.0,
+     "hedge_ratio": 0.85,
+     "counterparty": "fx-liquidity-pool"
+    },
+    "invariant_check_sql": "SELECT pair, notional_usd, hedge_ratio FROM treasury_fx_orders WHERE hedge_ratio BETWEEN 0.70 AND 0.95",
+    "confidence_score": 0.987,
+    "verdict": "APPROVED",
+    "prev_state_hash": "b6e2cdad5f36a1702566b671c52d5c1e236e0b6c26500aa0959371ec9d85f45b",
+    "entry_hash": "eab7dddd70535673c527c2b64c10412884d1b7980568a180510aca19481aeb18",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.016052"
+   },
+   {
+    "ai_action_id": "65f1cd73-0146-44a3-88c7-6f1e0c3326e0",
+    "agent_id": "agent-kyb-triage",
+    "agent_name": "KYB Entity Verification Agent",
+    "tenant_name": "Apex Cloud Infrastructure",
+    "proposed_payload": {
+     "entity_id": "ENT-4019",
+     "action": "AUTO_APPROVE_KYB",
+     "proposed_account": "KYB-TIER-1",
+     "safe_account": "KYB-MANUAL-HOLD",
+     "policy_violation": "AML-KYB-04 requires 100% UBO verification before tier elevation"
+    },
+    "invariant_check_sql": "SELECT entity_id, ubo_verified_pct FROM kyb_verifications WHERE entity_id = 'ENT-4019' AND ubo_verified_pct < 100",
+    "confidence_score": 0.548,
+    "verdict": "QUARANTINED",
+    "prev_state_hash": "eab7dddd70535673c527c2b64c10412884d1b7980568a180510aca19481aeb18",
+    "entry_hash": "f7e5b499d1f3a279ccf941afcb086209269b32384263b96fdfc7d9feee2ce25a",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.018494"
+   },
+   {
+    "ai_action_id": "c06446de-6e26-4fbe-ba8f-e6f35927dbf4",
+    "agent_id": "agent-recon-matcher",
+    "agent_name": "Settlement Exception Matcher",
+    "tenant_name": "Vanguard Retail Treasury",
+    "proposed_payload": {
+     "batch_id": "BATCH-ACH-7710",
+     "matched_rows": 8420,
+     "drift_usd": 0.0
+    },
+    "invariant_check_sql": "SELECT batch_id, expected_rows, ingested_rows FROM staging_settlement_batches WHERE batch_id = 'BATCH-ACH-7710'",
+    "confidence_score": 0.994,
+    "verdict": "APPROVED",
+    "prev_state_hash": "f7e5b499d1f3a279ccf941afcb086209269b32384263b96fdfc7d9feee2ce25a",
+    "entry_hash": "ef1acd07e6a5cb80e0a0f4d4e5b03159f30ae2e709d5bc9454de60a670e0d2e8",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.020104"
+   }
+  ]
+ },
+ "sql": {
+  "INC-9041": {
+   "incident_id": "INC-9041",
+   "sql": "SELECT batch_id, rail_provider, expected_rows, ingested_rows,\n       (expected_rows - ingested_rows) AS missing_rows, checksum_status\nFROM staging_settlement_batches\nWHERE checksum_status = 'MISMATCH';",
+   "rows": [
+    {
+     "batch_id": "BATCH-SW-9921",
+     "rail_provider": "swift-gpi",
+     "expected_rows": 14218,
+     "ingested_rows": 14200,
+     "missing_rows": 18,
+     "checksum_status": "MISMATCH"
+    }
+   ],
+   "row_count": 1,
+   "execution_ms": 1.2
+  },
+  "INC-9042": {
+   "incident_id": "INC-9042",
+   "sql": "SELECT source_partner, guard_action, COUNT(*) AS total_events\nFROM webhook_ingestion_audit\nWHERE source_partner = 'card-gateway-mesh'\nGROUP BY source_partner, guard_action;",
+   "rows": [
+    {
+     "source_partner": "card-gateway-mesh",
+     "guard_action": "COMMITTED",
+     "total_events": 1
+    },
+    {
+     "source_partner": "card-gateway-mesh",
+     "guard_action": "DEDUPED",
+     "total_events": 2
+    }
+   ],
+   "row_count": 2,
+   "execution_ms": 0.8
+  },
+  "INC-9043": {
+   "incident_id": "INC-9043",
+   "sql": "SELECT id, name, latency_ms, status, circuit_state\nFROM ecosystem_partners\nWHERE status != 'healthy';",
+   "rows": [
+    {
+     "id": "swift-gpi",
+     "name": "SWIFT gpi Cross-Border",
+     "latency_ms": 184,
+     "status": "degraded",
+     "circuit_state": "HALF-OPEN"
+    },
+    {
+     "id": "card-gateway-mesh",
+     "name": "Global Card Acquiring Mesh",
+     "latency_ms": 142,
+     "status": "degraded",
+     "circuit_state": "HALF-OPEN"
+    },
+    {
+     "id": "kyb-sanctions-core",
+     "name": "KYB & Sanctions Screening",
+     "latency_ms": 118,
+     "status": "degraded",
+     "circuit_state": "HALF-OPEN"
+    }
+   ],
+   "row_count": 3,
+   "execution_ms": 0.83
+  },
+  "INC-9044": {
+   "incident_id": "INC-9044",
+   "sql": "SELECT agent_id, tenant_name, verdict, confidence_score, proposed_payload\nFROM meta_ai_guardrail_audit\nWHERE verdict = 'QUARANTINED';",
+   "rows": [
+    {
+     "agent_id": "agent-gl-classifier",
+     "tenant_name": "Nordic Logistics Holdings",
+     "verdict": "QUARANTINED",
+     "confidence_score": 0.612,
+     "proposed_payload": "{\"invoice_id\": \"INV-88412\", \"proposed_account\": \"6100-OpEx\", \"safe_account\": \"1800-CapEx\", \"amount_usd\": 892400.0, \"policy_violation\": \"ASC-842 Capital Lease threshold exceeded (> $50,000)\"}"
+    },
+    {
+     "agent_id": "agent-kyb-triage",
+     "tenant_name": "Apex Cloud Infrastructure",
+     "verdict": "QUARANTINED",
+     "confidence_score": 0.548,
+     "proposed_payload": "{\"entity_id\": \"ENT-4019\", \"action\": \"AUTO_APPROVE_KYB\", \"proposed_account\": \"KYB-TIER-1\", \"safe_account\": \"KYB-MANUAL-HOLD\", \"policy_violation\": \"AML-KYB-04 requires 100% UBO verification before tier elevation\"}"
+    }
+   ],
+   "row_count": 2,
+   "execution_ms": 0.64
+  }
+ },
+ "deflect": {
+  "settlement": {
+   "scenario": "settlement",
+   "deflected": true,
+   "hallucination_risk": 0.0,
+   "latency_ms": 4.4,
+   "trace_steps": [
+    {
+     "step": 1,
+     "engine": "Symbolic SQL Verifier",
+     "action": "Query staging_settlement_batches for checksum_status = 'MISMATCH'",
+     "sql": "SELECT batch_id, rail_provider, expected_rows, ingested_rows, checksum_status FROM staging_settlement_batches WHERE checksum_status = 'MISMATCH' LIMIT 5",
+     "rows_matched": 1,
+     "verified": true
+    },
+    {
+     "step": 2,
+     "engine": "Circuit Breaker Inspector",
+     "action": "Inspect swift-gpi rail telemetry and circuit breaker state",
+     "result": {
+      "partner_id": "swift-gpi",
+      "status": "degraded",
+      "circuit_state": "HALF-OPEN"
+     },
+     "verified": true
+    },
+    {
+     "step": 3,
+     "engine": "Policy Guard (ASC-606 / Double-Entry)",
+     "action": "Confirm zero partial commits reached General Ledger",
+     "verdict": "HOLD_PARTIAL_BATCH_PREVENT_DRIFT",
+     "verified": true
+    }
+   ],
+   "customer_resolution": "Verified deterministic hold on batch BATCH-SW-9921 (swift-gpi): only 14,200 of 14,218 expected rows arrived (18 missing). AegisOS Atomic Staging Gate blocked partial ledger commit to keep ledger drift at $0.00 and queued an automated SFTP trailer re-fetch."
+  },
+  "webhook": {
+   "scenario": "webhook",
+   "deflected": true,
+   "hallucination_risk": 0.0,
+   "latency_ms": 1.43,
+   "trace_steps": [
+    {
+     "step": 1,
+     "engine": "Symbolic SQL Verifier",
+     "action": "Aggregate webhook_ingestion_audit by guard_action",
+     "sql": "SELECT source_partner, guard_action, COUNT(*) AS event_count FROM webhook_ingestion_audit GROUP BY source_partner, guard_action",
+     "rows_matched": 4,
+     "verified": true
+    },
+    {
+     "step": 2,
+     "engine": "Redis + DB Idempotency Shield",
+     "action": "Verify SHA-256 payload digest uniqueness across retry storm",
+     "result": {
+      "committed_events": 2,
+      "deduped_replays": 2
+     },
+     "verified": true
+    },
+    {
+     "step": 3,
+     "engine": "Double-Charge Prevention Gate",
+     "action": "Confirm 0 duplicate ledger postings emitted during retry burst",
+     "verdict": "IDEMPOTENCY_INVARIANT_PROVEN",
+     "verified": true
+    }
+   ],
+   "customer_resolution": "Confirmed via webhook_ingestion_audit: 2 unique payment events committed and 2 duplicate webhook retries deterministically absorbed by the Idempotency Shield. Zero duplicate charges or postings were created."
+  },
+  "access": {
+   "scenario": "access",
+   "deflected": true,
+   "hallucination_risk": 0.0,
+   "latency_ms": 3.26,
+   "trace_steps": [
+    {
+     "step": 1,
+     "engine": "Symbolic SQL Verifier",
+     "action": "Verify SAML/OIDC IdP & KYB policy gate telemetry",
+     "sql": "SELECT id, name, protocol, status, circuit_state, latency_ms FROM ecosystem_partners WHERE id IN ('saml-oidc-idp', 'kyb-sanctions-core')",
+     "rows_matched": 2,
+     "verified": true
+    },
+    {
+     "step": 2,
+     "engine": "Neuro-Symbolic Entitlement Verifier",
+     "action": "Inspect Meta-AI guardrail verdict for entity onboarding request",
+     "result": {
+      "agent_id": "agent-kyb-triage",
+      "verdict": "QUARANTINED",
+      "confidence": 0.548
+     },
+     "verified": true
+    },
+    {
+     "step": 3,
+     "engine": "Zero-Trust RBAC / AML Policy Gate",
+     "action": "Verify SAML assertion expiry & UBO 100% match requirement",
+     "verdict": "DETERMINISTIC_ACCESS_TRACE_COMPLETE",
+     "verified": true
+    }
+   ],
+   "customer_resolution": "SAML/OIDC IdP (saml-oidc-idp) is healthy (24ms). Access elevation for Entity ENT-4019 was deterministically held under AML-KYB-04 because UBO verification is incomplete (confidence 0.548 < 0.900 policy threshold). Guided UBO document upload link dispatched to tenant admin."
+  }
+ },
+ "probe": {
+  "probed_count": 12,
+  "results": [
+   {
+    "partner_id": "ach-clearing",
+    "name": "NACHA ACH Clearinghouse",
+    "latency_ms": 93,
+    "mtls_verified": true,
+    "checksum_ok": true,
+    "status": "healthy",
+    "circuit_state": "CLOSED"
+   },
+   {
+    "partner_id": "ap-ocr-engine",
+    "name": "AP Invoice OCR Pipeline",
+    "latency_ms": 78,
+    "mtls_verified": true,
+    "checksum_ok": true,
+    "status": "healthy",
+    "circuit_state": "CLOSED"
+   },
+   {
+    "partner_id": "card-gateway-mesh",
+    "name": "Global Card Acquiring Mesh",
+    "latency_ms": 144,
+    "mtls_verified": true,
+    "checksum_ok": false,
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN"
+   },
+   {
+    "partner_id": "cloud-erp-ledger",
+    "name": "Cloud ERP General Ledger",
+    "latency_ms": 62,
+    "mtls_verified": true,
+    "checksum_ok": true,
+    "status": "healthy",
+    "circuit_state": "CLOSED"
+   },
+   {
+    "partner_id": "fednow-core",
+    "name": "FedNow Instant Rail",
+    "latency_ms": 18,
+    "mtls_verified": true,
+    "checksum_ok": true,
+    "status": "healthy",
+    "circuit_state": "CLOSED"
+   },
+   {
+    "partner_id": "fx-liquidity-pool",
+    "name": "FX Liquidity & Treasury Rail",
+    "latency_ms": 20,
+    "mtls_verified": true,
+    "checksum_ok": true,
+    "status": "healthy",
+    "circuit_state": "CLOSED"
+   },
+   {
+    "partner_id": "global-tax-nexus",
+    "name": "Multi-Jurisdiction Tax Engine",
+    "latency_ms": 50,
+    "mtls_verified": true,
+    "checksum_ok": true,
+    "status": "healthy",
+    "circuit_state": "CLOSED"
+   },
+   {
+    "partner_id": "kyb-sanctions-core",
+    "name": "KYB & Sanctions Screening",
+    "latency_ms": 121,
+    "mtls_verified": true,
+    "checksum_ok": false,
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN"
+   },
+   {
+    "partner_id": "payroll-disbursement",
+    "name": "Global Payroll Connector",
+    "latency_ms": 47,
+    "mtls_verified": true,
+    "checksum_ok": true,
+    "status": "healthy",
+    "circuit_state": "CLOSED"
+   },
+   {
+    "partner_id": "saml-oidc-idp",
+    "name": "Enterprise SAML/OIDC SSO",
+    "latency_ms": 24,
+    "mtls_verified": true,
+    "checksum_ok": true,
+    "status": "healthy",
+    "circuit_state": "CLOSED"
+   },
+   {
+    "partner_id": "sepa-instant",
+    "name": "SEPA Instant Credit",
+    "latency_ms": 28,
+    "mtls_verified": true,
+    "checksum_ok": true,
+    "status": "healthy",
+    "circuit_state": "CLOSED"
+   },
+   {
+    "partner_id": "swift-gpi",
+    "name": "SWIFT gpi Cross-Border",
+    "latency_ms": 183,
+    "mtls_verified": true,
+    "checksum_ok": false,
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN"
+   }
+  ],
+  "executed_at": "2026-12-20T11:23:21.153890Z"
+ },
+ "remediate": {
+  "INC-9041": {
+   "incident_id": "INC-9041",
+   "status": "RESOLVED",
+   "partner_id": "swift-gpi",
+   "audit_entry_hash": "4ea9e9a0d7284dd22ab692e9e407f2b100178688425ca45e93de33cca390f8d4",
+   "idempotent_replay": false,
+   "message": "Incident INC-9041 atomically remediated and partner circuit CLOSED."
+  },
+  "INC-9042": {
+   "incident_id": "INC-9042",
+   "status": "RESOLVED",
+   "partner_id": "card-gateway-mesh",
+   "audit_entry_hash": "3dbf531678e5b5dc199a2f18b011096d92cc7d7dea9c6d51254909425c6e9f1f",
+   "idempotent_replay": false,
+   "message": "Incident INC-9042 atomically remediated and partner circuit CLOSED."
+  },
+  "INC-9043": {
+   "incident_id": "INC-9043",
+   "status": "RESOLVED",
+   "partner_id": "kyb-sanctions-core",
+   "audit_entry_hash": "ab9a98b8ef084d78a499f262f107ccbb3075a3dac2dcc19463b5e56ee2663e69",
+   "idempotent_replay": false,
+   "message": "Incident INC-9043 atomically remediated and partner circuit CLOSED."
+  },
+  "INC-9044": {
+   "incident_id": "INC-9044",
+   "status": "RESOLVED",
+   "partner_id": "cloud-erp-ledger",
+   "audit_entry_hash": "0e3c22ef053a55aabb0cd51541ff6afeab1329581d8b824be2bf7346db16538f",
+   "idempotent_replay": false,
+   "message": "Incident INC-9044 atomically remediated and partner circuit CLOSED."
+  }
+ },
+ "rollback": {
+  "agent-gl-classifier": {
+   "agent_id": "agent-gl-classifier",
+   "verdict": "ROLLED_BACK",
+   "rollback_latency_ms": 6.21,
+   "audit_entry_hash": "da2ba4a994875919bd7259d92a01329b039986f8928bef1c84edff764bfc1439",
+   "prev_state_hash": "0e3c22ef053a55aabb0cd51541ff6afeab1329581d8b824be2bf7346db16538f",
+   "resolved_incident_id": null,
+   "idempotent_replay": false,
+   "message": "Cryptographic rollback sealed in 6.21ms: remapped 6100-OpEx to 1800-CapEx for Nordic Logistics Holdings."
+  },
+  "agent-fx-hedger": {
+   "agent_id": "agent-fx-hedger",
+   "verdict": "ROLLED_BACK",
+   "rollback_latency_ms": 3.48,
+   "audit_entry_hash": "c44165f80147816b241eca836530fb4d098f0d58484eb3ea80b9faadeba78cbc",
+   "prev_state_hash": "da2ba4a994875919bd7259d92a01329b039986f8928bef1c84edff764bfc1439",
+   "resolved_incident_id": null,
+   "idempotent_replay": false,
+   "message": "Cryptographic rollback sealed in 3.48ms: remapped 6100-OpEx to 1800-CapEx for Meridian Manufacturing Group."
+  },
+  "agent-kyb-triage": {
+   "agent_id": "agent-kyb-triage",
+   "verdict": "ROLLED_BACK",
+   "rollback_latency_ms": 7.38,
+   "audit_entry_hash": "7dbf67bf5f3f07096b39bb93f96270742a1487f1c321856b818dbfc46ffbbe9a",
+   "prev_state_hash": "c44165f80147816b241eca836530fb4d098f0d58484eb3ea80b9faadeba78cbc",
+   "resolved_incident_id": null,
+   "idempotent_replay": false,
+   "message": "Cryptographic rollback sealed in 7.38ms: remapped KYB-TIER-1 to KYB-MANUAL-HOLD for Apex Cloud Infrastructure."
+  },
+  "agent-recon-matcher": {
+   "agent_id": "agent-recon-matcher",
+   "verdict": "ROLLED_BACK",
+   "rollback_latency_ms": 5.91,
+   "audit_entry_hash": "bbc84e8226f46a341851f91399c4d9b1731fd26bc9b931f1b4f4e11653df7749",
+   "prev_state_hash": "7dbf67bf5f3f07096b39bb93f96270742a1487f1c321856b818dbfc46ffbbe9a",
+   "resolved_incident_id": null,
+   "idempotent_replay": false,
+   "message": "Cryptographic rollback sealed in 5.91ms: remapped 6100-OpEx to 1800-CapEx for Vanguard Retail Treasury."
+  }
+ },
+ "afterRemediate": {
+  "kpis": {
+   "protected_annual_flow": "$336.4B",
+   "ledger_drift_usd": 0.0,
+   "autonomous_mttr_sec": 1.2,
+   "hallucination_leakage_pct": 0.0,
+   "open_incidents_count": 0,
+   "degraded_partners_count": 0,
+   "quarantined_agents_count": 2,
+   "hash_chain_valid": true,
+   "audit_entries_count": 8
+  },
+  "layers": [
+   {
+    "id": "L1",
+    "tier": "Layer 1",
+    "name": "Edge & Experience Plane",
+    "subtitle": "Zero-Trust Ingress, TLS 1.3 WAF, Idempotency Edge Gateway",
+    "status": "healthy",
+    "color_hex": "#38bdf8",
+    "components": [
+     "Global Anycast TLS 1.3 Edge",
+     "Rate-Limiting & mTLS Client Cert Verifier",
+     "Real-Time SSE Telemetry Streamer"
+    ],
+    "invariants": [
+     "100% requests carry signed Idempotency-Key",
+     "P99 edge TLS handshake < 14ms"
+    ],
+    "metrics": {
+     "p99_latency": "11.4 ms",
+     "waf_blocked": "1,420/hr",
+     "tls": "mTLS 1.3"
+    }
+   },
+   {
+    "id": "L2",
+    "tier": "Layer 2",
+    "name": "Core Transaction & Meta-AI Engine",
+    "subtitle": "Deterministic State Machine, Redis Deduplication, Neuro-Symbolic Guardrail",
+    "status": "degraded",
+    "color_hex": "#818cf8",
+    "components": [
+     "Distributed Idempotency Shield (Redis + PG)",
+     "Meta-AI Neuro-Symbolic Supervisor",
+     "ASC-842 / ASC-606 Policy Verifier"
+    ],
+    "invariants": [
+     "Zero unverified autonomous GL writes",
+     "Deterministic replay absorption < 2ms"
+    ],
+    "metrics": {
+     "quarantined_ai": "2",
+     "hallucination_leak": "0.00%",
+     "throughput": "18,400 tx/s"
+    }
+   },
+   {
+    "id": "L3",
+    "tier": "Layer 3",
+    "name": "External Rail & SaaS Partner Mesh",
+    "subtitle": "12 Financial Rails & Enterprise SaaS Connectors with Circuit Breakers",
+    "status": "healthy",
+    "color_hex": "#10b981",
+    "components": [
+     "FedNow / SWIFT gpi / ACH / SEPA Rails",
+     "Atomic SFTP Staging & Trailer Checksum Gate",
+     "Adaptive Circuit Breakers (CLOSED / HALF-OPEN / OPEN)"
+    ],
+    "invariants": [
+     "Partial settlement files quarantined before GL commit",
+     "Automatic circuit isolation on SLA breach > 100ms"
+    ],
+    "metrics": {
+     "active_rails": "12/12 Healthy",
+     "degraded_nodes": "0",
+     "open_incidents": "0"
+    }
+   },
+   {
+    "id": "L4",
+    "tier": "Layer 4",
+    "name": "Immutable SQL & Cryptographic Vault",
+    "subtitle": "PostgreSQL 16 Double-Entry Ledger + SHA-256 Hash-Chained Audit Log",
+    "status": "healthy",
+    "color_hex": "#10b981",
+    "components": [
+     "PostgreSQL 16 Strict CHECK Constraints",
+     "SHA-256 Hash-Chained Meta-AI Audit Vault",
+     "1-Click Sub-120ms Cryptographic Rollback"
+    ],
+    "invariants": [
+     "Ledger Drift strictly $0.00 across all tenants",
+     "Append-only cryptographic hash chain integrity = 100%"
+    ],
+    "metrics": {
+     "ledger_drift": "$0.00",
+     "hash_chain": "VERIFIED",
+     "audit_entries": "8"
+    }
+   }
+  ],
+  "partners": [
+   {
+    "id": "ach-clearing",
+    "name": "NACHA ACH Clearinghouse",
+    "category": "banking",
+    "protocol": "NACHA Batch / SFTP",
+    "latency_ms": 93,
+    "uptime_pct": 99.92,
+    "annual_volume": "$64.8B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146669"
+   },
+   {
+    "id": "ap-ocr-engine",
+    "name": "AP Invoice OCR Pipeline",
+    "category": "software",
+    "protocol": "gRPC / Async Webhook",
+    "latency_ms": 78,
+    "uptime_pct": 99.89,
+    "annual_volume": "4.8M Docs/yr",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146737"
+   },
+   {
+    "id": "card-gateway-mesh",
+    "name": "Global Card Acquiring Mesh",
+    "category": "banking",
+    "protocol": "ISO 8583 / Signed Webhook",
+    "latency_ms": 42,
+    "uptime_pct": 99.94,
+    "annual_volume": "$28.6B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.183114"
+   },
+   {
+    "id": "cloud-erp-ledger",
+    "name": "Cloud ERP General Ledger",
+    "category": "software",
+    "protocol": "GraphQL / OAuth2 mTLS",
+    "latency_ms": 42,
+    "uptime_pct": 99.96,
+    "annual_volume": "1,420 Tenants",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.202455"
+   },
+   {
+    "id": "fednow-core",
+    "name": "FedNow Instant Rail",
+    "category": "banking",
+    "protocol": "ISO 20022 / RTP",
+    "latency_ms": 18,
+    "uptime_pct": 99.99,
+    "annual_volume": "$48.2B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146814"
+   },
+   {
+    "id": "fx-liquidity-pool",
+    "name": "FX Liquidity & Treasury Rail",
+    "category": "banking",
+    "protocol": "FIX 4.4 / gRPC mTLS",
+    "latency_ms": 20,
+    "uptime_pct": 99.99,
+    "annual_volume": "$19.4B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146833"
+   },
+   {
+    "id": "global-tax-nexus",
+    "name": "Multi-Jurisdiction Tax Engine",
+    "category": "software",
+    "protocol": "REST / JSON-Schema",
+    "latency_ms": 50,
+    "uptime_pct": 99.95,
+    "annual_volume": "$14.2B Taxed",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146850"
+   },
+   {
+    "id": "kyb-sanctions-core",
+    "name": "KYB & Sanctions Screening",
+    "category": "software",
+    "protocol": "mTLS REST / Watchlist",
+    "latency_ms": 42,
+    "uptime_pct": 99.93,
+    "annual_volume": "2.1M Checks",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.192053"
+   },
+   {
+    "id": "payroll-disbursement",
+    "name": "Global Payroll Connector",
+    "category": "software",
+    "protocol": "REST / Signed Webhook",
+    "latency_ms": 47,
+    "uptime_pct": 99.98,
+    "annual_volume": "$9.7B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146893"
+   },
+   {
+    "id": "saml-oidc-idp",
+    "name": "Enterprise SAML/OIDC SSO",
+    "category": "software",
+    "protocol": "SAML 2.0 / OIDC",
+    "latency_ms": 24,
+    "uptime_pct": 99.99,
+    "annual_volume": "840K Auth/day",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146913"
+   },
+   {
+    "id": "sepa-instant",
+    "name": "SEPA Instant Credit",
+    "category": "banking",
+    "protocol": "ISO 20022 / SCT Inst",
+    "latency_ms": 28,
+    "uptime_pct": 99.97,
+    "annual_volume": "$39.1B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146950"
+   },
+   {
+    "id": "swift-gpi",
+    "name": "SWIFT gpi Cross-Border",
+    "category": "banking",
+    "protocol": "ISO 20022 / MT103",
+    "latency_ms": 42,
+    "uptime_pct": 99.95,
+    "annual_volume": "$112.4B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.171844"
+   }
+  ],
+  "incidents": [
+   {
+    "id": "INC-9041",
+    "severity": "CRITICAL",
+    "title": "Partial Settlement Batch Commit Blocked by Trailer Checksum",
+    "layer_path": "L3 Rail Mesh -> L4 SQL Vault",
+    "partner_id": "swift-gpi",
+    "affected_tenants": 14,
+    "financial_exposure": "$4,820,000.00",
+    "status": "RESOLVED",
+    "root_cause": "Upstream SWIFT gpi SFTP relay truncated batch #BATCH-SW-9921 at 14,200 of 14,218 expected rows prior to trailer EOF marker. Atomic Staging Gate quarantined the batch to prevent unbalanced ledger posting.",
+    "diagnostic_sql": "SELECT batch_id, rail_provider, expected_rows, ingested_rows,\n       (expected_rows - ingested_rows) AS missing_rows, checksum_status\nFROM staging_settlement_batches\nWHERE checksum_status = 'MISMATCH';",
+    "sql_result_json": [
+     {
+      "batch_id": "BATCH-SW-9921",
+      "rail_provider": "swift-gpi",
+      "expected_rows": 14218,
+      "ingested_rows": 14200,
+      "missing_rows": 18,
+      "checksum_status": "MISMATCH"
+     }
+    ],
+    "remediation_plan": "Re-fetch missing 18 trailer records from SWIFT gpi SFTP mirror, re-verify SHA-256 trailer digest, promote staging batch to COMMITTED, and reset swift-gpi circuit breaker to CLOSED.",
+    "resolved_at": "2026-12-20T11:23:21.170907",
+    "created_at": "2026-12-20T11:23:21.001732"
+   },
+   {
+    "id": "INC-9042",
+    "severity": "HIGH",
+    "title": "Acquiring Gateway Webhook Storm - Duplicate Replay Shielded",
+    "layer_path": "L1 Edge -> L2 Engine -> L3 Mesh",
+    "partner_id": "card-gateway-mesh",
+    "affected_tenants": 38,
+    "financial_exposure": "$1,245,500.00",
+    "status": "RESOLVED",
+    "root_cause": "Card acquiring edge node emitted 340/sec duplicate settlement webhooks due to TLS keep-alive reset. Redis + Postgres Idempotency Guard deduplicated 100% of replays.",
+    "diagnostic_sql": "SELECT source_partner, guard_action, COUNT(*) AS total_events\nFROM webhook_ingestion_audit\nWHERE source_partner = 'card-gateway-mesh'\nGROUP BY source_partner, guard_action;",
+    "sql_result_json": [
+     {
+      "source_partner": "card-gateway-mesh",
+      "guard_action": "COMMITTED",
+      "total_events": 1
+     },
+     {
+      "source_partner": "card-gateway-mesh",
+      "guard_action": "DEDUPED",
+      "total_events": 2
+     }
+    ],
+    "remediation_plan": "Flush stale TLS connection pool, drain dead-letter replay queue, verify zero duplicate journal entries, and restore card-gateway-mesh circuit breaker to CLOSED.",
+    "resolved_at": "2026-12-20T11:23:21.181903",
+    "created_at": "2026-12-20T11:23:21.001813"
+   },
+   {
+    "id": "INC-9043",
+    "severity": "HIGH",
+    "title": "KYB Watchlist Delta Sync Stale Signature Window",
+    "layer_path": "L3 External SaaS Mesh",
+    "partner_id": "kyb-sanctions-core",
+    "affected_tenants": 6,
+    "financial_exposure": "$380,000.00",
+    "status": "RESOLVED",
+    "root_cause": "Sanctions delta feed exceeded 80ms SLA during hourly Merkle snapshot rotation, causing automatic HALF-OPEN circuit throttling on high-risk entity approvals.",
+    "diagnostic_sql": "SELECT id, name, latency_ms, status, circuit_state\nFROM ecosystem_partners\nWHERE status != 'healthy';",
+    "sql_result_json": [
+     {
+      "id": "kyb-sanctions-core",
+      "name": "KYB & Sanctions Screening",
+      "latency_ms": 118,
+      "status": "degraded",
+      "circuit_state": "HALF-OPEN"
+     }
+    ],
+    "remediation_plan": "Switch KYB screening to warm standby regional mirror, validate watchlist Merkle root, and restore kyb-sanctions-core to healthy/CLOSED.",
+    "resolved_at": "2026-12-20T11:23:21.191077",
+    "created_at": "2026-12-20T11:23:21.001848"
+   },
+   {
+    "id": "INC-9044",
+    "severity": "CRITICAL",
+    "title": "Autonomous GL Coding Agent Misclassified CapEx Lease as OpEx",
+    "layer_path": "L2 Meta-AI Core -> L4 SQL Vault",
+    "partner_id": "cloud-erp-ledger",
+    "affected_tenants": 1,
+    "financial_exposure": "$892,400.00",
+    "status": "RESOLVED",
+    "root_cause": "Autonomous GL Coding Agent proposed posting a 48-month fleet hardware lease ($892.4K) to 6100-OpEx instead of 1800-CapEx. Meta-AI Neuro-Symbolic Supervisor quarantined the payload before General Ledger commit.",
+    "diagnostic_sql": "SELECT agent_id, tenant_name, verdict, confidence_score, proposed_payload\nFROM meta_ai_guardrail_audit\nWHERE verdict = 'QUARANTINED';",
+    "sql_result_json": [
+     {
+      "agent_id": "agent-gl-classifier",
+      "tenant_name": "Nordic Logistics Holdings",
+      "verdict": "QUARANTINED",
+      "confidence_score": 0.612,
+      "proposed_account": "6100-OpEx",
+      "safe_account": "1800-CapEx"
+     }
+    ],
+    "remediation_plan": "Execute 1-Click Cryptographic Rollback via Meta-AI Supervisor to remap posting from 6100-OpEx to 1800-CapEx and seal the SHA-256 audit chain.",
+    "resolved_at": "2026-12-20T11:23:21.201334",
+    "created_at": "2026-12-20T11:23:21.001878"
+   }
+  ],
+  "meta_ai_agents": [
+   {
+    "ai_action_id": "2ff8b2ec-a699-46f3-beb2-b8a5040bb1f4",
+    "agent_id": "agent-gl-classifier",
+    "agent_name": "Autonomous GL Coding Agent",
+    "tenant_name": "Nordic Logistics Holdings",
+    "proposed_payload": {
+     "invoice_id": "INV-88412",
+     "proposed_account": "6100-OpEx",
+     "safe_account": "1800-CapEx",
+     "amount_usd": 892400.0,
+     "policy_violation": "ASC-842 Capital Lease threshold exceeded (> $50,000)"
+    },
+    "invariant_check_sql": "SELECT account_code, lease_term_months, amount_usd FROM staging_gl_postings WHERE amount_usd > 50000 AND account_code = '6100-OpEx'",
+    "confidence_score": 0.612,
+    "verdict": "QUARANTINED",
+    "prev_state_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry_hash": "b6e2cdad5f36a1702566b671c52d5c1e236e0b6c26500aa0959371ec9d85f45b",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.004460"
+   },
+   {
+    "ai_action_id": "3fa1ad6d-cdbb-4895-9d32-50f71bce7480",
+    "agent_id": "agent-fx-hedger",
+    "agent_name": "Treasury FX Rebalance Copilot",
+    "tenant_name": "Meridian Manufacturing Group",
+    "proposed_payload": {
+     "pair": "EUR/USD",
+     "notional_usd": 2500000.0,
+     "hedge_ratio": 0.85,
+     "counterparty": "fx-liquidity-pool"
+    },
+    "invariant_check_sql": "SELECT pair, notional_usd, hedge_ratio FROM treasury_fx_orders WHERE hedge_ratio BETWEEN 0.70 AND 0.95",
+    "confidence_score": 0.987,
+    "verdict": "APPROVED",
+    "prev_state_hash": "b6e2cdad5f36a1702566b671c52d5c1e236e0b6c26500aa0959371ec9d85f45b",
+    "entry_hash": "eab7dddd70535673c527c2b64c10412884d1b7980568a180510aca19481aeb18",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.016052"
+   },
+   {
+    "ai_action_id": "65f1cd73-0146-44a3-88c7-6f1e0c3326e0",
+    "agent_id": "agent-kyb-triage",
+    "agent_name": "KYB Entity Verification Agent",
+    "tenant_name": "Apex Cloud Infrastructure",
+    "proposed_payload": {
+     "entity_id": "ENT-4019",
+     "action": "AUTO_APPROVE_KYB",
+     "proposed_account": "KYB-TIER-1",
+     "safe_account": "KYB-MANUAL-HOLD",
+     "policy_violation": "AML-KYB-04 requires 100% UBO verification before tier elevation"
+    },
+    "invariant_check_sql": "SELECT entity_id, ubo_verified_pct FROM kyb_verifications WHERE entity_id = 'ENT-4019' AND ubo_verified_pct < 100",
+    "confidence_score": 0.548,
+    "verdict": "QUARANTINED",
+    "prev_state_hash": "eab7dddd70535673c527c2b64c10412884d1b7980568a180510aca19481aeb18",
+    "entry_hash": "f7e5b499d1f3a279ccf941afcb086209269b32384263b96fdfc7d9feee2ce25a",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.018494"
+   },
+   {
+    "ai_action_id": "c06446de-6e26-4fbe-ba8f-e6f35927dbf4",
+    "agent_id": "agent-recon-matcher",
+    "agent_name": "Settlement Exception Matcher",
+    "tenant_name": "Vanguard Retail Treasury",
+    "proposed_payload": {
+     "batch_id": "BATCH-ACH-7710",
+     "matched_rows": 8420,
+     "drift_usd": 0.0
+    },
+    "invariant_check_sql": "SELECT batch_id, expected_rows, ingested_rows FROM staging_settlement_batches WHERE batch_id = 'BATCH-ACH-7710'",
+    "confidence_score": 0.994,
+    "verdict": "APPROVED",
+    "prev_state_hash": "f7e5b499d1f3a279ccf941afcb086209269b32384263b96fdfc7d9feee2ce25a",
+    "entry_hash": "ef1acd07e6a5cb80e0a0f4d4e5b03159f30ae2e709d5bc9454de60a670e0d2e8",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.020104"
+   },
+   {
+    "ai_action_id": "e2a07150-1b09-4d9a-b55d-d4b0088f2245",
+    "agent_id": "aegis-remediation-kernel",
+    "agent_name": "AegisOS Deterministic Remediation Engine",
+    "tenant_name": "Global Multi-Tenant Mesh",
+    "proposed_payload": {
+     "incident_id": "INC-9044",
+     "healed_partner": "cloud-erp-ledger",
+     "action": "ATOMIC_SAFE_FIX",
+     "idempotency_key": "k3"
+    },
+    "invariant_check_sql": "SELECT agent_id, tenant_name, verdict, confidence_score, proposed_payload\nFROM meta_ai_guardrail_audit\nWHERE verdict = 'QUARANTINED';",
+    "confidence_score": 1.0,
+    "verdict": "APPROVED",
+    "prev_state_hash": "ab9a98b8ef084d78a499f262f107ccbb3075a3dac2dcc19463b5e56ee2663e69",
+    "entry_hash": "0e3c22ef053a55aabb0cd51541ff6afeab1329581d8b824be2bf7346db16538f",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.203472"
+   }
+  ]
+ },
+ "afterRollback": {
+  "kpis": {
+   "protected_annual_flow": "$336.4B",
+   "ledger_drift_usd": 0.0,
+   "autonomous_mttr_sec": 1.2,
+   "hallucination_leakage_pct": 0.0,
+   "open_incidents_count": 0,
+   "degraded_partners_count": 0,
+   "quarantined_agents_count": 0,
+   "hash_chain_valid": true,
+   "audit_entries_count": 12
+  },
+  "layers": [
+   {
+    "id": "L1",
+    "tier": "Layer 1",
+    "name": "Edge & Experience Plane",
+    "subtitle": "Zero-Trust Ingress, TLS 1.3 WAF, Idempotency Edge Gateway",
+    "status": "healthy",
+    "color_hex": "#38bdf8",
+    "components": [
+     "Global Anycast TLS 1.3 Edge",
+     "Rate-Limiting & mTLS Client Cert Verifier",
+     "Real-Time SSE Telemetry Streamer"
+    ],
+    "invariants": [
+     "100% requests carry signed Idempotency-Key",
+     "P99 edge TLS handshake < 14ms"
+    ],
+    "metrics": {
+     "p99_latency": "11.4 ms",
+     "waf_blocked": "1,420/hr",
+     "tls": "mTLS 1.3"
+    }
+   },
+   {
+    "id": "L2",
+    "tier": "Layer 2",
+    "name": "Core Transaction & Meta-AI Engine",
+    "subtitle": "Deterministic State Machine, Redis Deduplication, Neuro-Symbolic Guardrail",
+    "status": "healthy",
+    "color_hex": "#818cf8",
+    "components": [
+     "Distributed Idempotency Shield (Redis + PG)",
+     "Meta-AI Neuro-Symbolic Supervisor",
+     "ASC-842 / ASC-606 Policy Verifier"
+    ],
+    "invariants": [
+     "Zero unverified autonomous GL writes",
+     "Deterministic replay absorption < 2ms"
+    ],
+    "metrics": {
+     "quarantined_ai": "0",
+     "hallucination_leak": "0.00%",
+     "throughput": "18,400 tx/s"
+    }
+   },
+   {
+    "id": "L3",
+    "tier": "Layer 3",
+    "name": "External Rail & SaaS Partner Mesh",
+    "subtitle": "12 Financial Rails & Enterprise SaaS Connectors with Circuit Breakers",
+    "status": "healthy",
+    "color_hex": "#10b981",
+    "components": [
+     "FedNow / SWIFT gpi / ACH / SEPA Rails",
+     "Atomic SFTP Staging & Trailer Checksum Gate",
+     "Adaptive Circuit Breakers (CLOSED / HALF-OPEN / OPEN)"
+    ],
+    "invariants": [
+     "Partial settlement files quarantined before GL commit",
+     "Automatic circuit isolation on SLA breach > 100ms"
+    ],
+    "metrics": {
+     "active_rails": "12/12 Healthy",
+     "degraded_nodes": "0",
+     "open_incidents": "0"
+    }
+   },
+   {
+    "id": "L4",
+    "tier": "Layer 4",
+    "name": "Immutable SQL & Cryptographic Vault",
+    "subtitle": "PostgreSQL 16 Double-Entry Ledger + SHA-256 Hash-Chained Audit Log",
+    "status": "healthy",
+    "color_hex": "#10b981",
+    "components": [
+     "PostgreSQL 16 Strict CHECK Constraints",
+     "SHA-256 Hash-Chained Meta-AI Audit Vault",
+     "1-Click Sub-120ms Cryptographic Rollback"
+    ],
+    "invariants": [
+     "Ledger Drift strictly $0.00 across all tenants",
+     "Append-only cryptographic hash chain integrity = 100%"
+    ],
+    "metrics": {
+     "ledger_drift": "$0.00",
+     "hash_chain": "VERIFIED",
+     "audit_entries": "12"
+    }
+   }
+  ],
+  "partners": [
+   {
+    "id": "ach-clearing",
+    "name": "NACHA ACH Clearinghouse",
+    "category": "banking",
+    "protocol": "NACHA Batch / SFTP",
+    "latency_ms": 93,
+    "uptime_pct": 99.92,
+    "annual_volume": "$64.8B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146669"
+   },
+   {
+    "id": "ap-ocr-engine",
+    "name": "AP Invoice OCR Pipeline",
+    "category": "software",
+    "protocol": "gRPC / Async Webhook",
+    "latency_ms": 78,
+    "uptime_pct": 99.89,
+    "annual_volume": "4.8M Docs/yr",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146737"
+   },
+   {
+    "id": "card-gateway-mesh",
+    "name": "Global Card Acquiring Mesh",
+    "category": "banking",
+    "protocol": "ISO 8583 / Signed Webhook",
+    "latency_ms": 42,
+    "uptime_pct": 99.94,
+    "annual_volume": "$28.6B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.183114"
+   },
+   {
+    "id": "cloud-erp-ledger",
+    "name": "Cloud ERP General Ledger",
+    "category": "software",
+    "protocol": "GraphQL / OAuth2 mTLS",
+    "latency_ms": 42,
+    "uptime_pct": 99.96,
+    "annual_volume": "1,420 Tenants",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.202455"
+   },
+   {
+    "id": "fednow-core",
+    "name": "FedNow Instant Rail",
+    "category": "banking",
+    "protocol": "ISO 20022 / RTP",
+    "latency_ms": 18,
+    "uptime_pct": 99.99,
+    "annual_volume": "$48.2B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146814"
+   },
+   {
+    "id": "fx-liquidity-pool",
+    "name": "FX Liquidity & Treasury Rail",
+    "category": "banking",
+    "protocol": "FIX 4.4 / gRPC mTLS",
+    "latency_ms": 20,
+    "uptime_pct": 99.99,
+    "annual_volume": "$19.4B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146833"
+   },
+   {
+    "id": "global-tax-nexus",
+    "name": "Multi-Jurisdiction Tax Engine",
+    "category": "software",
+    "protocol": "REST / JSON-Schema",
+    "latency_ms": 50,
+    "uptime_pct": 99.95,
+    "annual_volume": "$14.2B Taxed",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146850"
+   },
+   {
+    "id": "kyb-sanctions-core",
+    "name": "KYB & Sanctions Screening",
+    "category": "software",
+    "protocol": "mTLS REST / Watchlist",
+    "latency_ms": 42,
+    "uptime_pct": 99.93,
+    "annual_volume": "2.1M Checks",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.192053"
+   },
+   {
+    "id": "payroll-disbursement",
+    "name": "Global Payroll Connector",
+    "category": "software",
+    "protocol": "REST / Signed Webhook",
+    "latency_ms": 47,
+    "uptime_pct": 99.98,
+    "annual_volume": "$9.7B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146893"
+   },
+   {
+    "id": "saml-oidc-idp",
+    "name": "Enterprise SAML/OIDC SSO",
+    "category": "software",
+    "protocol": "SAML 2.0 / OIDC",
+    "latency_ms": 24,
+    "uptime_pct": 99.99,
+    "annual_volume": "840K Auth/day",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146913"
+   },
+   {
+    "id": "sepa-instant",
+    "name": "SEPA Instant Credit",
+    "category": "banking",
+    "protocol": "ISO 20022 / SCT Inst",
+    "latency_ms": 28,
+    "uptime_pct": 99.97,
+    "annual_volume": "$39.1B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146950"
+   },
+   {
+    "id": "swift-gpi",
+    "name": "SWIFT gpi Cross-Border",
+    "category": "banking",
+    "protocol": "ISO 20022 / MT103",
+    "latency_ms": 42,
+    "uptime_pct": 99.95,
+    "annual_volume": "$112.4B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.171844"
+   }
+  ],
+  "incidents": [
+   {
+    "id": "INC-9041",
+    "severity": "CRITICAL",
+    "title": "Partial Settlement Batch Commit Blocked by Trailer Checksum",
+    "layer_path": "L3 Rail Mesh -> L4 SQL Vault",
+    "partner_id": "swift-gpi",
+    "affected_tenants": 14,
+    "financial_exposure": "$4,820,000.00",
+    "status": "RESOLVED",
+    "root_cause": "Upstream SWIFT gpi SFTP relay truncated batch #BATCH-SW-9921 at 14,200 of 14,218 expected rows prior to trailer EOF marker. Atomic Staging Gate quarantined the batch to prevent unbalanced ledger posting.",
+    "diagnostic_sql": "SELECT batch_id, rail_provider, expected_rows, ingested_rows,\n       (expected_rows - ingested_rows) AS missing_rows, checksum_status\nFROM staging_settlement_batches\nWHERE checksum_status = 'MISMATCH';",
+    "sql_result_json": [
+     {
+      "batch_id": "BATCH-SW-9921",
+      "rail_provider": "swift-gpi",
+      "expected_rows": 14218,
+      "ingested_rows": 14200,
+      "missing_rows": 18,
+      "checksum_status": "MISMATCH"
+     }
+    ],
+    "remediation_plan": "Re-fetch missing 18 trailer records from SWIFT gpi SFTP mirror, re-verify SHA-256 trailer digest, promote staging batch to COMMITTED, and reset swift-gpi circuit breaker to CLOSED.",
+    "resolved_at": "2026-12-20T11:23:21.170907",
+    "created_at": "2026-12-20T11:23:21.001732"
+   },
+   {
+    "id": "INC-9042",
+    "severity": "HIGH",
+    "title": "Acquiring Gateway Webhook Storm - Duplicate Replay Shielded",
+    "layer_path": "L1 Edge -> L2 Engine -> L3 Mesh",
+    "partner_id": "card-gateway-mesh",
+    "affected_tenants": 38,
+    "financial_exposure": "$1,245,500.00",
+    "status": "RESOLVED",
+    "root_cause": "Card acquiring edge node emitted 340/sec duplicate settlement webhooks due to TLS keep-alive reset. Redis + Postgres Idempotency Guard deduplicated 100% of replays.",
+    "diagnostic_sql": "SELECT source_partner, guard_action, COUNT(*) AS total_events\nFROM webhook_ingestion_audit\nWHERE source_partner = 'card-gateway-mesh'\nGROUP BY source_partner, guard_action;",
+    "sql_result_json": [
+     {
+      "source_partner": "card-gateway-mesh",
+      "guard_action": "COMMITTED",
+      "total_events": 1
+     },
+     {
+      "source_partner": "card-gateway-mesh",
+      "guard_action": "DEDUPED",
+      "total_events": 2
+     }
+    ],
+    "remediation_plan": "Flush stale TLS connection pool, drain dead-letter replay queue, verify zero duplicate journal entries, and restore card-gateway-mesh circuit breaker to CLOSED.",
+    "resolved_at": "2026-12-20T11:23:21.181903",
+    "created_at": "2026-12-20T11:23:21.001813"
+   },
+   {
+    "id": "INC-9043",
+    "severity": "HIGH",
+    "title": "KYB Watchlist Delta Sync Stale Signature Window",
+    "layer_path": "L3 External SaaS Mesh",
+    "partner_id": "kyb-sanctions-core",
+    "affected_tenants": 6,
+    "financial_exposure": "$380,000.00",
+    "status": "RESOLVED",
+    "root_cause": "Sanctions delta feed exceeded 80ms SLA during hourly Merkle snapshot rotation, causing automatic HALF-OPEN circuit throttling on high-risk entity approvals.",
+    "diagnostic_sql": "SELECT id, name, latency_ms, status, circuit_state\nFROM ecosystem_partners\nWHERE status != 'healthy';",
+    "sql_result_json": [
+     {
+      "id": "kyb-sanctions-core",
+      "name": "KYB & Sanctions Screening",
+      "latency_ms": 118,
+      "status": "degraded",
+      "circuit_state": "HALF-OPEN"
+     }
+    ],
+    "remediation_plan": "Switch KYB screening to warm standby regional mirror, validate watchlist Merkle root, and restore kyb-sanctions-core to healthy/CLOSED.",
+    "resolved_at": "2026-12-20T11:23:21.191077",
+    "created_at": "2026-12-20T11:23:21.001848"
+   },
+   {
+    "id": "INC-9044",
+    "severity": "CRITICAL",
+    "title": "Autonomous GL Coding Agent Misclassified CapEx Lease as OpEx",
+    "layer_path": "L2 Meta-AI Core -> L4 SQL Vault",
+    "partner_id": "cloud-erp-ledger",
+    "affected_tenants": 1,
+    "financial_exposure": "$892,400.00",
+    "status": "RESOLVED",
+    "root_cause": "Autonomous GL Coding Agent proposed posting a 48-month fleet hardware lease ($892.4K) to 6100-OpEx instead of 1800-CapEx. Meta-AI Neuro-Symbolic Supervisor quarantined the payload before General Ledger commit.",
+    "diagnostic_sql": "SELECT agent_id, tenant_name, verdict, confidence_score, proposed_payload\nFROM meta_ai_guardrail_audit\nWHERE verdict = 'QUARANTINED';",
+    "sql_result_json": [
+     {
+      "agent_id": "agent-gl-classifier",
+      "tenant_name": "Nordic Logistics Holdings",
+      "verdict": "QUARANTINED",
+      "confidence_score": 0.612,
+      "proposed_account": "6100-OpEx",
+      "safe_account": "1800-CapEx"
+     }
+    ],
+    "remediation_plan": "Execute 1-Click Cryptographic Rollback via Meta-AI Supervisor to remap posting from 6100-OpEx to 1800-CapEx and seal the SHA-256 audit chain.",
+    "resolved_at": "2026-12-20T11:23:21.201334",
+    "created_at": "2026-12-20T11:23:21.001878"
+   }
+  ],
+  "meta_ai_agents": [
+   {
+    "ai_action_id": "c1fc6afa-dbdd-41e4-9250-66d5c9b2b650",
+    "agent_id": "agent-gl-classifier",
+    "agent_name": "Autonomous GL Coding Agent",
+    "tenant_name": "Nordic Logistics Holdings",
+    "proposed_payload": {
+     "invoice_id": "INV-88412",
+     "proposed_account": "6100-OpEx",
+     "safe_account": "1800-CapEx",
+     "amount_usd": 892400.0,
+     "policy_violation": "ASC-842 Capital Lease threshold exceeded (> $50,000)",
+     "rollback_from_action_id": "2ff8b2ec-a699-46f3-beb2-b8a5040bb1f4",
+     "remediated_from": "6100-OpEx",
+     "remediated_to": "1800-CapEx",
+     "compensation_status": "CRYPTOGRAPHICALLY_SEALED",
+     "idempotency_key": "r0"
+    },
+    "invariant_check_sql": "SELECT account_code, lease_term_months, amount_usd FROM staging_gl_postings WHERE amount_usd > 50000 AND account_code = '6100-OpEx'",
+    "confidence_score": 1.0,
+    "verdict": "ROLLED_BACK",
+    "prev_state_hash": "0e3c22ef053a55aabb0cd51541ff6afeab1329581d8b824be2bf7346db16538f",
+    "entry_hash": "da2ba4a994875919bd7259d92a01329b039986f8928bef1c84edff764bfc1439",
+    "rollback_executed_at": "2026-12-20T11:23:21.218426",
+    "created_at": "2026-12-20T11:23:21.219369"
+   },
+   {
+    "ai_action_id": "2fda888c-755f-4382-be11-96d0c9474f2c",
+    "agent_id": "agent-fx-hedger",
+    "agent_name": "Treasury FX Rebalance Copilot",
+    "tenant_name": "Meridian Manufacturing Group",
+    "proposed_payload": {
+     "pair": "EUR/USD",
+     "notional_usd": 2500000.0,
+     "hedge_ratio": 0.85,
+     "counterparty": "fx-liquidity-pool",
+     "rollback_from_action_id": "3fa1ad6d-cdbb-4895-9d32-50f71bce7480",
+     "remediated_from": "6100-OpEx",
+     "remediated_to": "1800-CapEx",
+     "compensation_status": "CRYPTOGRAPHICALLY_SEALED",
+     "idempotency_key": "r1"
+    },
+    "invariant_check_sql": "SELECT pair, notional_usd, hedge_ratio FROM treasury_fx_orders WHERE hedge_ratio BETWEEN 0.70 AND 0.95",
+    "confidence_score": 1.0,
+    "verdict": "ROLLED_BACK",
+    "prev_state_hash": "da2ba4a994875919bd7259d92a01329b039986f8928bef1c84edff764bfc1439",
+    "entry_hash": "c44165f80147816b241eca836530fb4d098f0d58484eb3ea80b9faadeba78cbc",
+    "rollback_executed_at": "2026-12-20T11:23:21.224945",
+    "created_at": "2026-12-20T11:23:21.225748"
+   },
+   {
+    "ai_action_id": "b2572eee-4778-4130-bb12-62c9e94b2168",
+    "agent_id": "agent-kyb-triage",
+    "agent_name": "KYB Entity Verification Agent",
+    "tenant_name": "Apex Cloud Infrastructure",
+    "proposed_payload": {
+     "entity_id": "ENT-4019",
+     "action": "AUTO_APPROVE_KYB",
+     "proposed_account": "KYB-TIER-1",
+     "safe_account": "KYB-MANUAL-HOLD",
+     "policy_violation": "AML-KYB-04 requires 100% UBO verification before tier elevation",
+     "rollback_from_action_id": "65f1cd73-0146-44a3-88c7-6f1e0c3326e0",
+     "remediated_from": "KYB-TIER-1",
+     "remediated_to": "KYB-MANUAL-HOLD",
+     "compensation_status": "CRYPTOGRAPHICALLY_SEALED",
+     "idempotency_key": "r2"
+    },
+    "invariant_check_sql": "SELECT entity_id, ubo_verified_pct FROM kyb_verifications WHERE entity_id = 'ENT-4019' AND ubo_verified_pct < 100",
+    "confidence_score": 1.0,
+    "verdict": "ROLLED_BACK",
+    "prev_state_hash": "c44165f80147816b241eca836530fb4d098f0d58484eb3ea80b9faadeba78cbc",
+    "entry_hash": "7dbf67bf5f3f07096b39bb93f96270742a1487f1c321856b818dbfc46ffbbe9a",
+    "rollback_executed_at": "2026-12-20T11:23:21.230839",
+    "created_at": "2026-12-20T11:23:21.231881"
+   },
+   {
+    "ai_action_id": "6343d722-7f4e-4fc6-b11f-40e51df31d9d",
+    "agent_id": "agent-recon-matcher",
+    "agent_name": "Settlement Exception Matcher",
+    "tenant_name": "Vanguard Retail Treasury",
+    "proposed_payload": {
+     "batch_id": "BATCH-ACH-7710",
+     "matched_rows": 8420,
+     "drift_usd": 0.0,
+     "rollback_from_action_id": "c06446de-6e26-4fbe-ba8f-e6f35927dbf4",
+     "remediated_from": "6100-OpEx",
+     "remediated_to": "1800-CapEx",
+     "compensation_status": "CRYPTOGRAPHICALLY_SEALED",
+     "idempotency_key": "r3"
+    },
+    "invariant_check_sql": "SELECT batch_id, expected_rows, ingested_rows FROM staging_settlement_batches WHERE batch_id = 'BATCH-ACH-7710'",
+    "confidence_score": 1.0,
+    "verdict": "ROLLED_BACK",
+    "prev_state_hash": "7dbf67bf5f3f07096b39bb93f96270742a1487f1c321856b818dbfc46ffbbe9a",
+    "entry_hash": "bbc84e8226f46a341851f91399c4d9b1731fd26bc9b931f1b4f4e11653df7749",
+    "rollback_executed_at": "2026-12-20T11:23:21.240484",
+    "created_at": "2026-12-20T11:23:21.242027"
+   },
+   {
+    "ai_action_id": "e2a07150-1b09-4d9a-b55d-d4b0088f2245",
+    "agent_id": "aegis-remediation-kernel",
+    "agent_name": "AegisOS Deterministic Remediation Engine",
+    "tenant_name": "Global Multi-Tenant Mesh",
+    "proposed_payload": {
+     "incident_id": "INC-9044",
+     "healed_partner": "cloud-erp-ledger",
+     "action": "ATOMIC_SAFE_FIX",
+     "idempotency_key": "k3"
+    },
+    "invariant_check_sql": "SELECT agent_id, tenant_name, verdict, confidence_score, proposed_payload\nFROM meta_ai_guardrail_audit\nWHERE verdict = 'QUARANTINED';",
+    "confidence_score": 1.0,
+    "verdict": "APPROVED",
+    "prev_state_hash": "ab9a98b8ef084d78a499f262f107ccbb3075a3dac2dcc19463b5e56ee2663e69",
+    "entry_hash": "0e3c22ef053a55aabb0cd51541ff6afeab1329581d8b824be2bf7346db16538f",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.203472"
+   }
+  ]
+ },
+ "chaos": [
+  {
+   "incident_id": "INC-9041",
+   "severity": "CRITICAL",
+   "title": "Partial Settlement Batch Commit Blocked by Trailer Checksum",
+   "partner_id": "swift-gpi",
+   "circuit_state": "HALF-OPEN"
+  },
+  {
+   "incident_id": "INC-9042",
+   "severity": "HIGH",
+   "title": "Acquiring Gateway Webhook Storm - Duplicate Replay Shielded",
+   "partner_id": "card-gateway-mesh",
+   "circuit_state": "HALF-OPEN"
+  },
+  {
+   "incident_id": "INC-9044",
+   "severity": "CRITICAL",
+   "title": "Autonomous GL Coding Agent Misclassified CapEx Lease as OpEx",
+   "partner_id": "cloud-erp-ledger",
+   "circuit_state": "HALF-OPEN"
+  },
+  {
+   "incident_id": "INC-9043",
+   "severity": "HIGH",
+   "title": "KYB Watchlist Delta Sync Stale Signature Window",
+   "partner_id": "kyb-sanctions-core",
+   "circuit_state": "HALF-OPEN"
+  },
+  {
+   "incident_id": "INC-9041",
+   "severity": "CRITICAL",
+   "title": "Partial Settlement Batch Commit Blocked by Trailer Checksum",
+   "partner_id": "swift-gpi",
+   "circuit_state": "HALF-OPEN"
+  },
+  {
+   "incident_id": "INC-9041",
+   "severity": "CRITICAL",
+   "title": "Partial Settlement Batch Commit Blocked by Trailer Checksum",
+   "partner_id": "swift-gpi",
+   "circuit_state": "HALF-OPEN"
+  }
+ ],
+ "afterChaos": {
+  "kpis": {
+   "protected_annual_flow": "$336.4B",
+   "ledger_drift_usd": 0.0,
+   "autonomous_mttr_sec": 2.6,
+   "hallucination_leakage_pct": 0.0,
+   "open_incidents_count": 4,
+   "degraded_partners_count": 4,
+   "quarantined_agents_count": 1,
+   "hash_chain_valid": true,
+   "audit_entries_count": 13
+  },
+  "layers": [
+   {
+    "id": "L1",
+    "tier": "Layer 1",
+    "name": "Edge & Experience Plane",
+    "subtitle": "Zero-Trust Ingress, TLS 1.3 WAF, Idempotency Edge Gateway",
+    "status": "healthy",
+    "color_hex": "#38bdf8",
+    "components": [
+     "Global Anycast TLS 1.3 Edge",
+     "Rate-Limiting & mTLS Client Cert Verifier",
+     "Real-Time SSE Telemetry Streamer"
+    ],
+    "invariants": [
+     "100% requests carry signed Idempotency-Key",
+     "P99 edge TLS handshake < 14ms"
+    ],
+    "metrics": {
+     "p99_latency": "11.4 ms",
+     "waf_blocked": "1,420/hr",
+     "tls": "mTLS 1.3"
+    }
+   },
+   {
+    "id": "L2",
+    "tier": "Layer 2",
+    "name": "Core Transaction & Meta-AI Engine",
+    "subtitle": "Deterministic State Machine, Redis Deduplication, Neuro-Symbolic Guardrail",
+    "status": "degraded",
+    "color_hex": "#818cf8",
+    "components": [
+     "Distributed Idempotency Shield (Redis + PG)",
+     "Meta-AI Neuro-Symbolic Supervisor",
+     "ASC-842 / ASC-606 Policy Verifier"
+    ],
+    "invariants": [
+     "Zero unverified autonomous GL writes",
+     "Deterministic replay absorption < 2ms"
+    ],
+    "metrics": {
+     "quarantined_ai": "1",
+     "hallucination_leak": "0.00%",
+     "throughput": "18,400 tx/s"
+    }
+   },
+   {
+    "id": "L3",
+    "tier": "Layer 3",
+    "name": "External Rail & SaaS Partner Mesh",
+    "subtitle": "12 Financial Rails & Enterprise SaaS Connectors with Circuit Breakers",
+    "status": "critical",
+    "color_hex": "#f59e0b",
+    "components": [
+     "FedNow / SWIFT gpi / ACH / SEPA Rails",
+     "Atomic SFTP Staging & Trailer Checksum Gate",
+     "Adaptive Circuit Breakers (CLOSED / HALF-OPEN / OPEN)"
+    ],
+    "invariants": [
+     "Partial settlement files quarantined before GL commit",
+     "Automatic circuit isolation on SLA breach > 100ms"
+    ],
+    "metrics": {
+     "active_rails": "8/12 Healthy",
+     "degraded_nodes": "4",
+     "open_incidents": "4"
+    }
+   },
+   {
+    "id": "L4",
+    "tier": "Layer 4",
+    "name": "Immutable SQL & Cryptographic Vault",
+    "subtitle": "PostgreSQL 16 Double-Entry Ledger + SHA-256 Hash-Chained Audit Log",
+    "status": "healthy",
+    "color_hex": "#10b981",
+    "components": [
+     "PostgreSQL 16 Strict CHECK Constraints",
+     "SHA-256 Hash-Chained Meta-AI Audit Vault",
+     "1-Click Sub-120ms Cryptographic Rollback"
+    ],
+    "invariants": [
+     "Ledger Drift strictly $0.00 across all tenants",
+     "Append-only cryptographic hash chain integrity = 100%"
+    ],
+    "metrics": {
+     "ledger_drift": "$0.00",
+     "hash_chain": "VERIFIED",
+     "audit_entries": "13"
+    }
+   }
+  ],
+  "partners": [
+   {
+    "id": "ach-clearing",
+    "name": "NACHA ACH Clearinghouse",
+    "category": "banking",
+    "protocol": "NACHA Batch / SFTP",
+    "latency_ms": 93,
+    "uptime_pct": 99.92,
+    "annual_volume": "$64.8B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146669"
+   },
+   {
+    "id": "ap-ocr-engine",
+    "name": "AP Invoice OCR Pipeline",
+    "category": "software",
+    "protocol": "gRPC / Async Webhook",
+    "latency_ms": 78,
+    "uptime_pct": 99.89,
+    "annual_volume": "4.8M Docs/yr",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146737"
+   },
+   {
+    "id": "card-gateway-mesh",
+    "name": "Global Card Acquiring Mesh",
+    "category": "banking",
+    "protocol": "ISO 8583 / Signed Webhook",
+    "latency_ms": 185,
+    "uptime_pct": 99.94,
+    "annual_volume": "$28.6B",
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN",
+    "active_alert": "Chaos Fault Active (INC-9042): Acquiring Gateway Webhook Storm - Duplicate Replay Shielded",
+    "updated_at": "2026-12-20T11:23:21.264824"
+   },
+   {
+    "id": "cloud-erp-ledger",
+    "name": "Cloud ERP General Ledger",
+    "category": "software",
+    "protocol": "GraphQL / OAuth2 mTLS",
+    "latency_ms": 185,
+    "uptime_pct": 99.96,
+    "annual_volume": "1,420 Tenants",
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN",
+    "active_alert": "Chaos Fault Active (INC-9044): Autonomous GL Coding Agent Misclassified CapEx Lease as OpEx",
+    "updated_at": "2026-12-20T11:23:21.272177"
+   },
+   {
+    "id": "fednow-core",
+    "name": "FedNow Instant Rail",
+    "category": "banking",
+    "protocol": "ISO 20022 / RTP",
+    "latency_ms": 18,
+    "uptime_pct": 99.99,
+    "annual_volume": "$48.2B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146814"
+   },
+   {
+    "id": "fx-liquidity-pool",
+    "name": "FX Liquidity & Treasury Rail",
+    "category": "banking",
+    "protocol": "FIX 4.4 / gRPC mTLS",
+    "latency_ms": 20,
+    "uptime_pct": 99.99,
+    "annual_volume": "$19.4B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146833"
+   },
+   {
+    "id": "global-tax-nexus",
+    "name": "Multi-Jurisdiction Tax Engine",
+    "category": "software",
+    "protocol": "REST / JSON-Schema",
+    "latency_ms": 50,
+    "uptime_pct": 99.95,
+    "annual_volume": "$14.2B Taxed",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146850"
+   },
+   {
+    "id": "kyb-sanctions-core",
+    "name": "KYB & Sanctions Screening",
+    "category": "software",
+    "protocol": "mTLS REST / Watchlist",
+    "latency_ms": 185,
+    "uptime_pct": 99.93,
+    "annual_volume": "2.1M Checks",
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN",
+    "active_alert": "Chaos Fault Active (INC-9043): KYB Watchlist Delta Sync Stale Signature Window",
+    "updated_at": "2026-12-20T11:23:21.281332"
+   },
+   {
+    "id": "payroll-disbursement",
+    "name": "Global Payroll Connector",
+    "category": "software",
+    "protocol": "REST / Signed Webhook",
+    "latency_ms": 47,
+    "uptime_pct": 99.98,
+    "annual_volume": "$9.7B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146893"
+   },
+   {
+    "id": "saml-oidc-idp",
+    "name": "Enterprise SAML/OIDC SSO",
+    "category": "software",
+    "protocol": "SAML 2.0 / OIDC",
+    "latency_ms": 24,
+    "uptime_pct": 99.99,
+    "annual_volume": "840K Auth/day",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146913"
+   },
+   {
+    "id": "sepa-instant",
+    "name": "SEPA Instant Credit",
+    "category": "banking",
+    "protocol": "ISO 20022 / SCT Inst",
+    "latency_ms": 28,
+    "uptime_pct": 99.97,
+    "annual_volume": "$39.1B",
+    "status": "healthy",
+    "circuit_state": "CLOSED",
+    "active_alert": null,
+    "updated_at": "2026-12-20T11:23:21.146950"
+   },
+   {
+    "id": "swift-gpi",
+    "name": "SWIFT gpi Cross-Border",
+    "category": "banking",
+    "protocol": "ISO 20022 / MT103",
+    "latency_ms": 185,
+    "uptime_pct": 99.95,
+    "annual_volume": "$112.4B",
+    "status": "degraded",
+    "circuit_state": "HALF-OPEN",
+    "active_alert": "Chaos Fault Active (INC-9041): Partial Settlement Batch Commit Blocked by Trailer Checksum",
+    "updated_at": "2026-12-20T11:23:21.304399"
+   }
+  ],
+  "incidents": [
+   {
+    "id": "INC-9041",
+    "severity": "CRITICAL",
+    "title": "Partial Settlement Batch Commit Blocked by Trailer Checksum",
+    "layer_path": "L3 Rail Mesh -> L4 SQL Vault",
+    "partner_id": "swift-gpi",
+    "affected_tenants": 14,
+    "financial_exposure": "$4,820,000.00",
+    "status": "OPEN",
+    "root_cause": "Upstream SWIFT gpi SFTP relay truncated batch #BATCH-SW-9921 at 14,200 of 14,218 expected rows prior to trailer EOF marker. Atomic Staging Gate quarantined the batch to prevent unbalanced ledger posting.",
+    "diagnostic_sql": "SELECT batch_id, rail_provider, expected_rows, ingested_rows,\n       (expected_rows - ingested_rows) AS missing_rows, checksum_status\nFROM staging_settlement_batches\nWHERE checksum_status = 'MISMATCH';",
+    "sql_result_json": [
+     {
+      "batch_id": "BATCH-SW-9921",
+      "rail_provider": "swift-gpi",
+      "expected_rows": 14218,
+      "ingested_rows": 14200,
+      "missing_rows": 18,
+      "checksum_status": "MISMATCH"
+     }
+    ],
+    "remediation_plan": "Re-fetch missing 18 trailer records from SWIFT gpi SFTP mirror, re-verify SHA-256 trailer digest, promote staging batch to COMMITTED, and reset swift-gpi circuit breaker to CLOSED.",
+    "resolved_at": null,
+    "created_at": "2026-12-20T11:23:21.001732"
+   },
+   {
+    "id": "INC-9042",
+    "severity": "HIGH",
+    "title": "Acquiring Gateway Webhook Storm - Duplicate Replay Shielded",
+    "layer_path": "L1 Edge -> L2 Engine -> L3 Mesh",
+    "partner_id": "card-gateway-mesh",
+    "affected_tenants": 38,
+    "financial_exposure": "$1,245,500.00",
+    "status": "OPEN",
+    "root_cause": "Card acquiring edge node emitted 340/sec duplicate settlement webhooks due to TLS keep-alive reset. Redis + Postgres Idempotency Guard deduplicated 100% of replays.",
+    "diagnostic_sql": "SELECT source_partner, guard_action, COUNT(*) AS total_events\nFROM webhook_ingestion_audit\nWHERE source_partner = 'card-gateway-mesh'\nGROUP BY source_partner, guard_action;",
+    "sql_result_json": [
+     {
+      "source_partner": "card-gateway-mesh",
+      "guard_action": "COMMITTED",
+      "total_events": 1
+     },
+     {
+      "source_partner": "card-gateway-mesh",
+      "guard_action": "DEDUPED",
+      "total_events": 2
+     }
+    ],
+    "remediation_plan": "Flush stale TLS connection pool, drain dead-letter replay queue, verify zero duplicate journal entries, and restore card-gateway-mesh circuit breaker to CLOSED.",
+    "resolved_at": null,
+    "created_at": "2026-12-20T11:23:21.001813"
+   },
+   {
+    "id": "INC-9043",
+    "severity": "HIGH",
+    "title": "KYB Watchlist Delta Sync Stale Signature Window",
+    "layer_path": "L3 External SaaS Mesh",
+    "partner_id": "kyb-sanctions-core",
+    "affected_tenants": 6,
+    "financial_exposure": "$380,000.00",
+    "status": "OPEN",
+    "root_cause": "Sanctions delta feed exceeded 80ms SLA during hourly Merkle snapshot rotation, causing automatic HALF-OPEN circuit throttling on high-risk entity approvals.",
+    "diagnostic_sql": "SELECT id, name, latency_ms, status, circuit_state\nFROM ecosystem_partners\nWHERE status != 'healthy';",
+    "sql_result_json": [
+     {
+      "id": "kyb-sanctions-core",
+      "name": "KYB & Sanctions Screening",
+      "latency_ms": 118,
+      "status": "degraded",
+      "circuit_state": "HALF-OPEN"
+     }
+    ],
+    "remediation_plan": "Switch KYB screening to warm standby regional mirror, validate watchlist Merkle root, and restore kyb-sanctions-core to healthy/CLOSED.",
+    "resolved_at": null,
+    "created_at": "2026-12-20T11:23:21.001848"
+   },
+   {
+    "id": "INC-9044",
+    "severity": "CRITICAL",
+    "title": "Autonomous GL Coding Agent Misclassified CapEx Lease as OpEx",
+    "layer_path": "L2 Meta-AI Core -> L4 SQL Vault",
+    "partner_id": "cloud-erp-ledger",
+    "affected_tenants": 1,
+    "financial_exposure": "$892,400.00",
+    "status": "OPEN",
+    "root_cause": "Autonomous GL Coding Agent proposed posting a 48-month fleet hardware lease ($892.4K) to 6100-OpEx instead of 1800-CapEx. Meta-AI Neuro-Symbolic Supervisor quarantined the payload before General Ledger commit.",
+    "diagnostic_sql": "SELECT agent_id, tenant_name, verdict, confidence_score, proposed_payload\nFROM meta_ai_guardrail_audit\nWHERE verdict = 'QUARANTINED';",
+    "sql_result_json": [
+     {
+      "agent_id": "agent-gl-classifier",
+      "tenant_name": "Nordic Logistics Holdings",
+      "verdict": "QUARANTINED",
+      "confidence_score": 0.612,
+      "proposed_account": "6100-OpEx",
+      "safe_account": "1800-CapEx"
+     }
+    ],
+    "remediation_plan": "Execute 1-Click Cryptographic Rollback via Meta-AI Supervisor to remap posting from 6100-OpEx to 1800-CapEx and seal the SHA-256 audit chain.",
+    "resolved_at": null,
+    "created_at": "2026-12-20T11:23:21.001878"
+   }
+  ],
+  "meta_ai_agents": [
+   {
+    "ai_action_id": "1cb26bb0-abac-45b5-88e7-e6a2d0e6aed2",
+    "agent_id": "agent-gl-classifier",
+    "agent_name": "Autonomous GL Coding Agent",
+    "tenant_name": "Nordic Logistics Holdings",
+    "proposed_payload": {
+     "invoice_id": "INV-88412",
+     "proposed_account": "6100-OpEx",
+     "safe_account": "1800-CapEx",
+     "amount_usd": 892400.0,
+     "policy_violation": "ASC-842 Capital Lease threshold exceeded (> $50,000)"
+    },
+    "invariant_check_sql": "SELECT account_code, lease_term_months, amount_usd FROM staging_gl_postings WHERE amount_usd > 50000 AND account_code = '6100-OpEx'",
+    "confidence_score": 0.612,
+    "verdict": "QUARANTINED",
+    "prev_state_hash": "bbc84e8226f46a341851f91399c4d9b1731fd26bc9b931f1b4f4e11653df7749",
+    "entry_hash": "dea10a7430c242074c6c75ddd6676e6e864c6afb03b958341dc51b7c0caf06ce",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.273041"
+   },
+   {
+    "ai_action_id": "2fda888c-755f-4382-be11-96d0c9474f2c",
+    "agent_id": "agent-fx-hedger",
+    "agent_name": "Treasury FX Rebalance Copilot",
+    "tenant_name": "Meridian Manufacturing Group",
+    "proposed_payload": {
+     "pair": "EUR/USD",
+     "notional_usd": 2500000.0,
+     "hedge_ratio": 0.85,
+     "counterparty": "fx-liquidity-pool",
+     "rollback_from_action_id": "3fa1ad6d-cdbb-4895-9d32-50f71bce7480",
+     "remediated_from": "6100-OpEx",
+     "remediated_to": "1800-CapEx",
+     "compensation_status": "CRYPTOGRAPHICALLY_SEALED",
+     "idempotency_key": "r1"
+    },
+    "invariant_check_sql": "SELECT pair, notional_usd, hedge_ratio FROM treasury_fx_orders WHERE hedge_ratio BETWEEN 0.70 AND 0.95",
+    "confidence_score": 1.0,
+    "verdict": "ROLLED_BACK",
+    "prev_state_hash": "da2ba4a994875919bd7259d92a01329b039986f8928bef1c84edff764bfc1439",
+    "entry_hash": "c44165f80147816b241eca836530fb4d098f0d58484eb3ea80b9faadeba78cbc",
+    "rollback_executed_at": "2026-12-20T11:23:21.224945",
+    "created_at": "2026-12-20T11:23:21.225748"
+   },
+   {
+    "ai_action_id": "b2572eee-4778-4130-bb12-62c9e94b2168",
+    "agent_id": "agent-kyb-triage",
+    "agent_name": "KYB Entity Verification Agent",
+    "tenant_name": "Apex Cloud Infrastructure",
+    "proposed_payload": {
+     "entity_id": "ENT-4019",
+     "action": "AUTO_APPROVE_KYB",
+     "proposed_account": "KYB-TIER-1",
+     "safe_account": "KYB-MANUAL-HOLD",
+     "policy_violation": "AML-KYB-04 requires 100% UBO verification before tier elevation",
+     "rollback_from_action_id": "65f1cd73-0146-44a3-88c7-6f1e0c3326e0",
+     "remediated_from": "KYB-TIER-1",
+     "remediated_to": "KYB-MANUAL-HOLD",
+     "compensation_status": "CRYPTOGRAPHICALLY_SEALED",
+     "idempotency_key": "r2"
+    },
+    "invariant_check_sql": "SELECT entity_id, ubo_verified_pct FROM kyb_verifications WHERE entity_id = 'ENT-4019' AND ubo_verified_pct < 100",
+    "confidence_score": 1.0,
+    "verdict": "ROLLED_BACK",
+    "prev_state_hash": "c44165f80147816b241eca836530fb4d098f0d58484eb3ea80b9faadeba78cbc",
+    "entry_hash": "7dbf67bf5f3f07096b39bb93f96270742a1487f1c321856b818dbfc46ffbbe9a",
+    "rollback_executed_at": "2026-12-20T11:23:21.230839",
+    "created_at": "2026-12-20T11:23:21.231881"
+   },
+   {
+    "ai_action_id": "6343d722-7f4e-4fc6-b11f-40e51df31d9d",
+    "agent_id": "agent-recon-matcher",
+    "agent_name": "Settlement Exception Matcher",
+    "tenant_name": "Vanguard Retail Treasury",
+    "proposed_payload": {
+     "batch_id": "BATCH-ACH-7710",
+     "matched_rows": 8420,
+     "drift_usd": 0.0,
+     "rollback_from_action_id": "c06446de-6e26-4fbe-ba8f-e6f35927dbf4",
+     "remediated_from": "6100-OpEx",
+     "remediated_to": "1800-CapEx",
+     "compensation_status": "CRYPTOGRAPHICALLY_SEALED",
+     "idempotency_key": "r3"
+    },
+    "invariant_check_sql": "SELECT batch_id, expected_rows, ingested_rows FROM staging_settlement_batches WHERE batch_id = 'BATCH-ACH-7710'",
+    "confidence_score": 1.0,
+    "verdict": "ROLLED_BACK",
+    "prev_state_hash": "7dbf67bf5f3f07096b39bb93f96270742a1487f1c321856b818dbfc46ffbbe9a",
+    "entry_hash": "bbc84e8226f46a341851f91399c4d9b1731fd26bc9b931f1b4f4e11653df7749",
+    "rollback_executed_at": "2026-12-20T11:23:21.240484",
+    "created_at": "2026-12-20T11:23:21.242027"
+   },
+   {
+    "ai_action_id": "e2a07150-1b09-4d9a-b55d-d4b0088f2245",
+    "agent_id": "aegis-remediation-kernel",
+    "agent_name": "AegisOS Deterministic Remediation Engine",
+    "tenant_name": "Global Multi-Tenant Mesh",
+    "proposed_payload": {
+     "incident_id": "INC-9044",
+     "healed_partner": "cloud-erp-ledger",
+     "action": "ATOMIC_SAFE_FIX",
+     "idempotency_key": "k3"
+    },
+    "invariant_check_sql": "SELECT agent_id, tenant_name, verdict, confidence_score, proposed_payload\nFROM meta_ai_guardrail_audit\nWHERE verdict = 'QUARANTINED';",
+    "confidence_score": 1.0,
+    "verdict": "APPROVED",
+    "prev_state_hash": "ab9a98b8ef084d78a499f262f107ccbb3075a3dac2dcc19463b5e56ee2663e69",
+    "entry_hash": "0e3c22ef053a55aabb0cd51541ff6afeab1329581d8b824be2bf7346db16538f",
+    "rollback_executed_at": null,
+    "created_at": "2026-12-20T11:23:21.203472"
+   }
+  ]
+ }
+}
