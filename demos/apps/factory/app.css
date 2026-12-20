@@ -1,0 +1,5 @@
+@import "../../.src/micro-app-factory/app/globals.css";
+@source "../../.src/micro-app-factory/app";
+body { font-family: "Inter Variable", system-ui, sans-serif; background: #050510; }
+.ideas { position: relative; z-index: 11; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 44rem; margin: 0 auto; padding: 1.2rem 1rem 0; color: #ffffffb0; font-size: 14px; align-items: center; }
+.ideas button { border: 1px solid #ffffff2e; border-radius: 99px; padding: 7px 14px; color: #fff; background: #ffffff12; cursor: pointer; } .ideas button:hover { background: #a855f755; }

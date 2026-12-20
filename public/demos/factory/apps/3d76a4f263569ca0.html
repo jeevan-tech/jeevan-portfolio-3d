@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Mate 🛒</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        :root {
+            --primary-color: #6a11cb; /* Deep Purple */
+            --secondary-color: #2575fc; /* Bright Blue */
+            --accent-color: #ff6b6b; /* Coral Red */
+            --text-color: #333;
+            --text-light: #f4f4f4;
+            --bg-gradient-start: #e0f2f7; /* Light Blue-Green */
+            --bg-gradient-end: #c5e1a5; /* Light Green */
+            --card-bg: #ffffff;
+            --border-radius-lg: 15px;
+            --border-radius-sm: 8px;
+            --shadow-light: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-y: scroll; /* Allow scrolling for long lists */
+        }
+
+        #app-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-medium);
+            width: 100%;
+            max-width: 450px;
+            margin: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px; /* Minimum height for app-like feel */
+            max-height: 90vh; /* Max height to fit in viewport, allow scroll */
+            position: relative; /* For sticky footer/header */
+        }
+
+        header {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2em;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        main {
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto; /* Scrollable area for the list */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        }
+
+        .input-section {
+            display: flex;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        #item-input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-sm);
+            font-size: 1em;
+            transition: all 0.3s ease;
+            outline: none;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        #item-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-light);
+        }
+
+        #add-item-btn {
+            min-width: 80px;
+        }
+
+        #grocery-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .grocery-item {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .grocery-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .grocery-item.purchased {
+            opacity: 0.7;
+            background: #eef8ff;
+            border-color: #d1e5fa;
+        }
+
+        .grocery-item.purchased .item-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .item-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+            outline: none;
+            position: relative;
+            margin-right: 15px;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .item-checkbox:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .item-checkbox:checked::after {
+            content: '\f00c'; /* FontAwesome check icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--text-light);
+            font-size: 14px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .item-text {
+            flex-grow: 1;
+            font-size: 1.1em;
+            word-break: break-word;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--accent-color);
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-left: 15px;
+            padding: 5px;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .delete-btn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            color: #e74c3c;
+        }
+
+        footer {
+            background: #f4f4f4;
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* For mobile responsiveness */
+            gap: 10px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+        }
+
+        .footer-info {
+            font-size: 0.9em;
+            color: #666;
+            min-width: 120px; /* Ensure it doesn't shrink too much */
+        }
+
+        .footer-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end; /* Align buttons to the right */
+        }
+
+        .footer-buttons .btn {
+            padding: 8px 15px;
+            font-size: 0.9em;
+            box-shadow: none;
+            background: linear-gradient(45deg, var(--secondary-color), #20b2aa); /* Tealish */
+        }
+
+        .footer-buttons .btn:hover {
+             transform: translateY(-1px);
+             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-buttons #clear-all-btn {
+            background: linear-gradient(45deg, var(--accent-color), #e74c3c); /* Brighter red */
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            #app-container {
+                margin: 0;
+                border-radius: 0;
+                min-height: 100vh; /* Full screen on small devices */
+                max-height: 100vh;
+            }
+
+            header {
+                padding: 20px 15px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            .input-section {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            #item-input {
+                padding: 10px 12px;
+                font-size: 0.95em;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 10px 15px;
+                font-size: 0.95em;
+            }
+
+            #add-item-btn {
+                min-width: auto;
+            }
+
+            .grocery-item {
+                padding: 10px 12px;
+            }
+
+            .item-text {
+                font-size: 1em;
+            }
+
+            .item-checkbox {
+                width: 22px;
+                height: 22px;
+                margin-right: 10px;
+            }
+
+            .item-checkbox:checked::after {
+                font-size: 12px;
+            }
+
+            .delete-btn {
+                font-size: 1.1em;
+                margin-left: 10px;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .footer-buttons {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .footer-buttons .btn {
+                flex-grow: 1; /* Make buttons take full width if needed */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <h1>Grocery Mate 🛒</h1>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <input type="text" id="item-input" placeholder="Add a new item...">
+                <button id="add-item-btn" class="btn"><i class="fas fa-plus-circle"></i> Add</button>
+            </div>
+
+            <ul id="grocery-list">
+                <!-- Grocery items will be dynamically added here -->
+            </ul>
+        </main>
+
+        <footer>
+            <div class="footer-info">
+                <span id="item-count">0</span> items remaining
+            </div>
+            <div class="footer-buttons">
+                <button id="clear-completed-btn" class="btn">Clear Completed</button>
+                <button id="clear-all-btn" class="btn">Clear All</button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const itemInput = document.getElementById('item-input');
+            const addItemBtn = document.getElementById('add-item-btn');
+            const groceryList = document.getElementById('grocery-list');
+            const clearCompletedBtn = document.getElementById('clear-completed-btn');
+            const clearAllBtn = document.getElementById('clear-all-btn');
+            const itemCountSpan = document.getElementById('item-count');
+
+            let groceryItems = JSON.parse(localStorage.getItem('groceryItems')) || [];
+
+            function saveItems() {
+                localStorage.setItem('groceryItems', JSON.stringify(groceryItems));
+                updateItemCount();
+            }
+
+            function renderItem(item) {
+                const li = document.createElement('li');
+                li.className = `grocery-item ${item.purchased ? 'purchased' : ''}`;
+                li.dataset.id = item.id;
+
+                li.innerHTML = `
+                    <input type="checkbox" class="item-checkbox" ${item.purchased ? 'checked' : ''}>
+                    <span class="item-text">${item.text}</span>
+                    <button class="delete-btn"><i class="fas fa-trash-alt"></i></button>
+                `;
+
+                groceryList.appendChild(li);
+            }
+
+            function loadItems() {
+                groceryList.innerHTML = ''; // Clear current list
+                groceryItems.forEach(renderItem);
+                updateItemCount();
+            }
+
+            function addItem() {
+                const text = itemInput.value.trim();
+                if (text === '') {
+                    // Optional: Add a subtle animation or message for empty input
+                    itemInput.focus();
+                    return;
+                }
+
+                const newItem = {
+                    id: Date.now().toString(), // Simple unique ID
+                    text: text,
+                    purchased: false
+                };
+
+                groceryItems.push(newItem);
+                renderItem(newItem);
+                saveItems();
+                itemInput.value = '';
+                itemInput.focus();
+            }
+
+            function togglePurchased(id) {
+                const itemIndex = groceryItems.findIndex(item => item.id === id);
+                if (itemIndex > -1) {
+                    groceryItems[itemIndex].purchased = !groceryItems[itemIndex].purchased;
+                    const li = groceryList.querySelector(`[data-id="${id}"]`);
+                    if (li) {
+                        li.classList.toggle('purchased', groceryItems[itemIndex].purchased);
+                        li.querySelector('.item-checkbox').checked = groceryItems[itemIndex].purchased;
+                    }
+                    saveItems();
+                }
+            }
+
+            function deleteItem(id) {
+                groceryItems = groceryItems.filter(item => item.id !== id);
+                const li = groceryList.querySelector(`[data-id="${id}"]`);
+                if (li) {
+                    // Optional: Add a fade-out animation before removal
+                    li.style.opacity = '0';
+                    li.style.transform = 'translateX(-20px)';
+                    li.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                    setTimeout(() => {
+                        li.remove();
+                        saveItems(); // Save after actual removal
+                    }, 300);
+                } else {
+                    saveItems();
+                }
+            }
+
+            function clearCompleted() {
+                groceryItems = groceryItems.filter(item => !item.purchased);
+                loadItems(); // Re-render the list
+                saveItems();
+            }
+
+            function clearAll() {
+                if (confirm('Are you sure you want to clear the entire grocery list? This action cannot be undone.')) {
+                    groceryItems = [];
+                    loadItems(); // Re-render the list
+                    saveItems();
+                }
+            }
+
+            function updateItemCount() {
+                const remainingItems = groceryItems.filter(item => !item.purchased).length;
+                itemCountSpan.textContent = remainingItems;
+            }
+
+            // Event Listeners
+            addItemBtn.addEventListener('click', addItem);
+            itemInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    addItem();
+                }
+            });
+
+            groceryList.addEventListener('click', (e) => {
+                const li = e.target.closest('.grocery-item');
+                if (!li) return;
+
+                const id = li.dataset.id;
+
+                if (e.target.classList.contains('item-checkbox')) {
+                    togglePurchased(id);
+                } else if (e.target.closest('.delete-btn')) {
+                    deleteItem(id);
+                }
+            });
+
+            clearCompletedBtn.addEventListener('click', clearCompleted);
+            clearAllBtn.addEventListener('click', clearAll);
+
+            // Initial load
+            loadItems();
+        });
+    </script>
+</body>
+</html>

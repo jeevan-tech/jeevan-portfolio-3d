@@ -5,3 +5,4 @@ demos/.src
 .DS_Store
 .env*
 .vercel
+demos/private-names.json

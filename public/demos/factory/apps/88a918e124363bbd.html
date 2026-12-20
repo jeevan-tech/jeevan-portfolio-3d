@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatchMate - Your Perfect Match Awaits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #FF6B6B, #FFB677); /* Warm gradient */
+            --secondary-gradient: linear-gradient(135deg, #a8c0ff, #3f2b96); /* Cool gradient for header/footer if used */
+            --background-gradient: linear-gradient(135deg, #f0f0f0, #e0e0e0); /* Light background */
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --light-text-color: #f8f8f8;
+            --accent-like: #66BB6A; /* Green */
+            --accent-dislike: #EF5350; /* Red */
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.2);
+            --shadow-strong: rgba(0, 0, 0, 0.3);
+            --border-radius-lg: 25px;
+            --border-radius-md: 15px;
+            --font-family-heading: 'Montserrat', sans-serif;
+            --font-family-body: 'Open Sans', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%; /* Ensure full height for svh/vh units to work consistently */
+        }
+
+        body {
+            font-family: var(--font-family-body);
+            color: var(--text-color);
+            background: var(--background-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Fallback for browsers that don't support svh */
+            min-height: 100svh;
+            overflow: hidden; /* Prevent body scroll */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px; /* Typical phone width */
+            height: 100%; /* Take full height of body on small screens */
+            max-height: 850px; /* Max height for desktop simulation */
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 10px 40px var(--shadow-strong);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Keep content inside rounded corners */
+            position: relative;
+        }
+
+        @media (max-width: 420px) {
+            .app-container {
+                border-radius: 0; /* No rounded corners on very small screens */
+                height: 100svh; /* Use svh for better mobile viewport handling */
+            }
+        }
+
+        /* Header */
+        .app-header {
+            background: var(--primary-gradient);
+            color: var(--light-text-color);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px var(--shadow-light);
+            z-index: 10;
+        }
+
+        .app-header .logo {
+            font-family: var(--font-family-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px var(--shadow-medium);
+        }
+
+        .app-header .profile-icon {
+            font-size: 1.4rem;
+            color: var(--light-text-color);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .app-header .profile-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Main Content - Card Stack */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 1rem;
+            overflow: hidden; /* To handle cards moving off screen */
+        }
+
+        .card-stack {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex; /* For centering the "no more profiles" message */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* Centered base position */
+            width: calc(100% - 2rem); /* Full width minus padding */
+            height: calc(100% - 2rem);
+            max-width: 360px;
+            max-height: 550px;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.4s ease; /* Bouncy transition */
+            cursor: grab;
+            user-select: none;
+            will-change: transform, opacity; /* Optimize for animations */
+            transform-origin: center;
+            z-index: 0; /* Base z-index */
+        }
+
+        /* Styling for the stacked cards below the top one */
+        /* Using nth-child for more robust ordering based on DOM append order */
+        .card-stack .profile-card:nth-child(1) { /* Backmost card */
+            transform: translate(-50%, -40%) scale(0.9);
+            opacity: 0.6;
+            z-index: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .card-stack .profile-card:nth-child(2) { /* Middle card */
+            transform: translate(-50%, -45%) scale(0.95);
+            opacity: 0.8;
+            z-index: 1;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .card-stack .profile-card:nth-child(3) { /* Topmost card */
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .profile-card.swiping {
+            transition: none !important; /* Disable transition during active drag */
+        }
+
+        .profile-info {
+            color: var(--light-text-color);
+            text-shadow: 0 2px 8px var(--shadow-strong);
+        }
+
+        .profile-info h2 {
+            font-family: var(--font-family-heading);
+            font-size: 2.2rem;
+            margin-bottom: 0.2rem;
+            line-height: 1;
+        }
+
+        .profile-info p {
+            font-family: var(--font-family-body);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info .bio {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            max-height: 4.2em; /* Limit bio height */
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3; /* Limit to 3 lines */
+            -webkit-box-orient: vertical;
+        }
+
+        /* Swipe Buttons */
+        .swipe-actions {
+            position: absolute;
+            bottom: 1.5rem; /* Relative to app-container */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2rem;
+            z-index: 10; /* Above cards */
+            transition: opacity 0.3s ease;
+        }
+
+        .swipe-actions.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .swipe-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--shadow-medium);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            color: var(--light-text-color);
+        }
+
+        .swipe-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px var(--shadow-strong);
+        }
+
+        .swipe-btn:active {
+            transform: translateY(0) scale(0.95);
+            box-shadow: 0 2px 10px var(--shadow-medium);
+        }
+
+        .swipe-btn.dislike {
+            background-color: var(--accent-dislike);
+        }
+
+        .swipe-btn.like {
+            background-color: var(--accent-like);
+        }
+
+        /* Footer Navigation */
+        .app-footer {
+            background: var(--card-bg);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px var(--shadow-light);
+            z-index: 10;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-item i {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+            color: #ccc; /* Default icon color */
+        }
+
+        .nav-item.active {
+            color: #FF6B6B; /* Accent color */
+        }
+
+        .nav-item.active i {
+            color: #FF6B6B; /* Accent color */
+            transform: scale(1.1);
+        }
+
+        .nav-item:hover {
+            color: #FF6B6B; /* Accent color */
+        }
+        .nav-item:hover i {
+            color: #FF6B6B; /* Accent color */
+            transform: translateY(-2px);
+        }
+
+        .no-more-profiles {
+            font-family: var(--font-family-heading);
+            font-size: 1.5rem;
+            text-align: center;
+            color: var(--text-color);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            pointer-events: none; /* Make sure it doesn't block events */
+        }
+        .no-more-profiles.active {
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <span class="logo">MatchMate</span>
+            <i class="fas fa-user-circle profile-icon"></i>
+        </header>
+
+        <main class="main-content">
+            <div class="card-stack" id="cardStack">
+                <div class="no-more-profiles" id="noMoreProfiles">
+                    No more profiles for now! Check back later.
+                </div>
+                <!-- Profile cards will be dynamically loaded here -->
+            </div>
+        </main>
+
+        <div class="swipe-actions" id="swipeActions">
+            <button class="swipe-btn dislike" id="dislikeBtn"><i class="fas fa-times"></i></button>
+            <button class="swipe-btn like" id="likeBtn"><i class="fas fa-heart"></i></button>
+        </div>
+
+        <footer class="app-footer">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-fire"></i>
+                <span>Discover</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-comment-dots"></i>
+                <span>Messages</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const profiles = [
+                {
+                    name: 'Luna, 24',
+                    bio: 'Passionate artist and adventurer. I love hiking, exploring new cafes, and painting sunsets. Looking for someone to share laughs and create memories with. Bonus points if you like dogs!',
+                    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=3400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+                },
+                {
+                    name: 'Alex, 27',
+                    bio: 'Software engineer by day, aspiring chef by night. Enjoy gaming, sci-fi movies, and trying out new recipes. Hoping to find someone who appreciates a good dad joke and a cozy night in.',
+                    image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=3387&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+                },
+                {
+                    name: 'Chloe, 22',
+                    bio: 'University student with a love for literature and photography. My ideal date involves a quiet bookstore, a warm cup of coffee, or a spontaneous road trip. Looking for intellectual curiosity and a kind heart.',
+                    image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%238d7f9c%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ephoto%3C%2Ftext%3E%3C%2Fsvg%3E'
+                },
+                {
+                    name: 'Max, 29',
+                    bio: 'Fitness enthusiast and dog lover. My days are filled with gym sessions, exploring dog parks, and listening to true crime podcasts. Seeking someone who enjoys an active lifestyle and deep conversations.',
+                    image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%238d7f9c%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ephoto%3C%2Ftext%3E%3C%2Fsvg%3E'
+                },
+                {
+                    name: 'Sophia, 26',
+                    bio: 'Travel blogger and foodie. I’ve visited 15 countries and counting! My favorite things include trying exotic cuisines, beach sunsets, and cuddling with my cat. Looking for a travel buddy and fellow foodie.',
+                    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=3388&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+                }
+            ];
+
+            const cardStack = document.getElementById('cardStack');
+            const dislikeBtn = document.getElementById('dislikeBtn');
+            const likeBtn = document.getElementById('likeBtn');
+            const noMoreProfilesMessage = document.getElementById('noMoreProfiles');
+            const swipeActions = document.getElementById('swipeActions');
+
+            let currentProfileIndex = 0;
+            let startX = 0;
+            let currentProfileCardElement = null; // Reference to the top card DOM element
+            let isDragging = false;
+
+            function createProfileCardElement(profile) {
+                if (!profile) return null;
+                const card = document.createElement('div');
+                card.classList.add('profile-card');
+                card.style.backgroundImage = `linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 40%), url(${profile.image})`;
+                card.innerHTML = `
+                    <div class="profile-info">
+                        <h2>${profile.name}</h2>
+                        <p class="bio">${profile.bio}</p>
+                    </div>
+                `;
+                return card;
+            }
+
+            function renderCards() {
+                cardStack.innerHTML = ''; // Clear all cards
+                cardStack.appendChild(noMoreProfilesMessage); // Ensure message is always there for re-rendering
+
+                if (currentProfileIndex >= profiles.length) {
+                    noMoreProfilesMessage.classList.add('active');
+                    swipeActions.classList.add('hidden');
+                    return;
+                } else {
+                    noMoreProfilesMessage.classList.remove('active');
+                    swipeActions.classList.remove('hidden');
+                }
+
+                // Render up to 3 cards, ensuring the top card is the current profile
+                for (let i = 2; i >= 0; i--) { // Append from back to front
+                    const profile = profiles[currentProfileIndex + i];
+                    if (profile) {
+                        const card = createProfileCardElement(profile);
+                        cardStack.appendChild(card);
+                    }
+                }
+
+                currentProfileCardElement = cardStack.querySelector('.profile-card:last-child'); // The actual top card
+                if (currentProfileCardElement) {
+                    addDragListeners(currentProfileCardElement);
+                }
+            }
+
+            function animateSwipe(direction) {
+                if (!currentProfileCardElement || currentProfileIndex >= profiles.length) return;
+
+                currentProfileCardElement.style.transition = 'transform 0.4s ease-out, opacity 0.4s ease-out';
+                if (direction === 'like') {
+                    currentProfileCardElement.style.transform = 'translate(-50%, -50%) translateX(150vw) rotate(30deg) scale(0.8)';
+                } else { // dislike
+                    currentProfileCardElement.style.transform = 'translate(-50%, -50%) translateX(-150vw) rotate(-30deg) scale(0.8)';
+                }
+                currentProfileCardElement.style.opacity = '0';
+
+                currentProfileCardElement.addEventListener('transitionend', () => {
+                    currentProfileCardElement.remove();
+                    currentProfileIndex++;
+                    renderCards(); // Re-render the stack
+                }, { once: true });
+            }
+
+            function resetCardPosition() {
+                if (currentProfileCardElement) {
+                    currentProfileCardElement.style.transition = 'transform 0.3s ease-out';
+                    currentProfileCardElement.style.transform = 'translate(-50%, -50%)'; // Reset to initial centered state
+                    currentProfileCardElement.style.opacity = '1';
+                }
+            }
+
+            function addDragListeners(card) {
+                card.addEventListener('mousedown', dragStart);
+                card.addEventListener('touchstart', dragStart, { passive: true });
+            }
+
+            function dragStart(e) {
+                if (!currentProfileCardElement || currentProfileIndex >= profiles.length) return;
+                isDragging = true;
+                currentProfileCardElement.classList.add('swiping');
+                startX = e.clientX || e.touches[0].clientX;
+                // Disable transition during drag, but preserve base transform
+                currentProfileCardElement.style.transition = 'none';
+
+                document.addEventListener('mousemove', dragMove);
+                document.addEventListener('mouseup', dragEnd);
+                document.addEventListener('touchmove', dragMove, { passive: true });
+                document.addEventListener('touchend', dragEnd);
+            }
+
+            function dragMove(e) {
+                if (!isDragging || !currentProfileCardElement) return;
+
+                const currentX = e.clientX || e.touches[0].clientX;
+                const deltaX = currentX - startX;
+                const rotate = deltaX / 20; // Adjust for more/less rotation
+                const opacity = 1 - Math.abs(deltaX) / 400; // Fade out as it moves
+
+                currentProfileCardElement.style.transform = `translate(-50%, -50%) translateX(${deltaX}px) rotate(${rotate}deg)`;
+                currentProfileCardElement.style.opacity = `${opacity < 0 ? 0 : opacity}`;
+            }
+
+            function dragEnd(e) {
+                if (!isDragging || !currentProfileCardElement) return;
+                isDragging = false;
+                currentProfileCardElement.classList.remove('swiping');
+
+                document.removeEventListener('mousemove', dragMove);
+                document.removeEventListener('mouseup', dragEnd);
+                document.removeEventListener('touchmove', dragMove);
+                document.removeEventListener('touchend', dragEnd);
+
+                const finalTransform = currentProfileCardElement.style.transform;
+                const translateXMatch = finalTransform.match(/translateX\(([^px]+)px\)/);
+                const deltaX = translateXMatch ? parseFloat(translateXMatch[1]) : 0;
+
+                const threshold = currentProfileCardElement.offsetWidth / 3; // Swipe if moved more than 1/3 of card width
+
+                if (deltaX > threshold) {
+                    animateSwipe('like');
+                } else if (deltaX < -threshold) {
+                    animateSwipe('dislike');
+                } else {
+                    resetCardPosition();
+                }
+            }
+
+            // Event listeners for buttons
+            dislikeBtn.addEventListener('click', () => animateSwipe('dislike'));
+            likeBtn.addEventListener('click', () => animateSwipe('like'));
+
+            // Initial load
+            renderCards();
+        });
+    </script>
+</body>
+</html>

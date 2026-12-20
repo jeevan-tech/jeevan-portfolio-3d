@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saree Emporium - Exquisite Saree Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --primary-color: #6a0572; /* Deep Plum */
+            --secondary-color: #f7b32b; /* Golden Yellow */
+            --accent-color: #e07a5f; /* Terracotta */
+            --background-gradient-start: #e0c3fc; /* Light Lavender */
+            --background-gradient-end: #8ec5fc; /* Sky Blue */
+            --text-dark: #333;
+            --text-light: #f8f8f8;
+            --card-background: #ffffff;
+            --border-radius: 12px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --font-playfair: 'Playfair Display', serif;
+            --font-poppins: 'Poppins', sans-serif;
+            --box-shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --box-shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Basic Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-poppins);
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--background-gradient-start) 0%, var(--background-gradient-end) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #app-container {
+            width: 100%;
+            max-width: 450px; /* Mobile-first, app-like width */
+            background-color: var(--card-background);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            margin: var(--spacing-lg) 0;
+            overflow: hidden; /* Ensures rounded corners are visible */
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 2 * var(--spacing-lg)); /* Fill screen height minus margin */
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: linear-gradient(45deg, var(--primary-color), #8a2be2); /* Violet-like gradient */
+            color: var(--text-light);
+            box-shadow: var(--box-shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: var(--font-playfair);
+            font-size: 1.8em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .header-icons .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.4em;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        .header-icons .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Mobile Navigation */
+        #mobile-nav {
+            position: fixed; /* Fixed to cover the whole screen */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 101; /* Above header */
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bounce effect */
+        }
+        #mobile-nav.is-open {
+            transform: translateX(0);
+        }
+
+        #mobile-nav ul {
+            list-style: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        #mobile-nav ul li {
+            margin: var(--spacing-md) 0;
+        }
+
+        #mobile-nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.6em;
+            font-weight: 500;
+            padding: var(--spacing-sm) var(--spacing-md);
+            display: block;
+            transition: background 0.3s ease, color 0.3s ease;
+            border-radius: var(--border-radius);
+        }
+        #mobile-nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--secondary-color);
+        }
+        #mobile-nav .close-btn {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 2em;
+            cursor: pointer;
+            z-index: 102; /* Above mobile nav content */
+        }
+        
+        main {
+            flex-grow: 1; /* Allows main content to fill available space */
+            padding-bottom: var(--spacing-lg); /* Space for sticky footer */
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 250px;
+            background: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Eindian%20saree%20fashion%3C%2Ftext%3E%3C%2Fsvg%3E') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            overflow: hidden; /* For image border-radius */
+            box-shadow: inset 0 -50px 50px rgba(0,0,0,0.3); /* Subtle bottom shadow */
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: var(--spacing-md);
+        }
+        .hero h1 {
+            font-family: var(--font-playfair);
+            font-size: 2.5em;
+            margin-bottom: var(--spacing-sm);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.1em;
+            margin-bottom: var(--spacing-md);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .hero .btn {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--box-shadow-light);
+        }
+        .hero .btn:hover {
+            background: var(--accent-color);
+            color: var(--text-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Search Bar */
+        .search-bar {
+            padding: var(--spacing-md);
+            background-color: var(--card-background);
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 72px; /* Adjust based on header height */
+            z-index: 90;
+        }
+        .search-input-group {
+            position: relative;
+        }
+        .search-input-group input {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            padding-right: 40px; /* Space for icon */
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-family: var(--font-poppins);
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .search-input-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 5, 114, 0.1);
+        }
+        .search-input-group .search-icon {
+            position: absolute;
+            right: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: var(--font-playfair);
+            font-size: 1.8em;
+            text-align: center;
+            margin: var(--spacing-lg) 0 var(--spacing-md);
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+        }
+        .category-card {
+            background-color: #f0f0f0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow-light);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        .category-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+        }
+        .category-card h3 {
+            font-family: var(--font-playfair);
+            font-size: 1.1em;
+            padding: var(--spacing-sm);
+            text-align: center;
+            color: var(--primary-color);
+        }
+        .category-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(106, 5, 114, 0.1); /* Subtle overlay */
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .category-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+        }
+        .product-card {
+            background-color: var(--card-background);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow-light);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid #eee;
+        }
+        .product-info {
+            padding: var(--spacing-sm);
+            text-align: center;
+            flex-grow: 1; /* Pushes button to bottom if content varies */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-info h3 {
+            font-family: var(--font-poppins);
+            font-size: 1.05em;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        .product-info p {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+        .product-card .add-to-cart-btn {
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            color: var(--text-light);
+            border: none;
+            padding: 8px var(--spacing-md);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-top: auto; /* Pushes button to bottom */
+            transition: all 0.3s ease;
+        }
+        .product-card .add-to-cart-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Product Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: var(--card-background);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .modal.is-open .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .modal-content img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: var(--spacing-md);
+        }
+        .modal-content h2 {
+            font-family: var(--font-playfair);
+            font-size: 1.8em;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+        .modal-content .price {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: var(--spacing-sm);
+        }
+        .modal-content p {
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin-bottom: var(--spacing-lg);
+            color: #555;
+        }
+        .modal-content .btn-group {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+        }
+        .modal-content .add-btn {
+            background: linear-gradient(45deg, var(--primary-color), #8a2be2);
+            color: var(--text-light);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .modal-content .add-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .modal-close-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(45deg, var(--primary-color), #8a2be2);
+            color: var(--text-light);
+            padding: var(--spacing-md);
+            text-align: center;
+            font-size: 0.9em;
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05);
+            margin-top: auto; /* Pushes footer to bottom */
+            width: 100%; /* Ensure footer spans full width of app-container */
+        }
+        footer p {
+            margin-bottom: var(--spacing-sm);
+        }
+        .social-links {
+            margin-top: var(--spacing-sm);
+        }
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.3em;
+            margin: 0 var(--spacing-sm);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+
+        /* Utility Classes */
+        /* .hidden {
+            display: none !important;
+        } */ /* Removed this to use specific class for 'is-open' for transitions */
+
+        /* Larger screens (tablet/desktop) */
+        @media (min-width: 768px) {
+            #app-container {
+                max-width: 768px; /* Wider for tablets */
+                margin: 40px auto; /* Centered with auto margin */
+                min-height: calc(100vh - 80px);
+            }
+
+            .header-icons .icon-btn {
+                font-size: 1.6em;
+            }
+
+            .hero {
+                height: 350px;
+            }
+            .hero h1 {
+                font-size: 3.5em;
+            }
+            .hero p {
+                font-size: 1.3em;
+            }
+
+            .section-title {
+                font-size: 2.2em;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .category-card img {
+                height: 150px;
+            }
+            .category-card h3 {
+                font-size: 1.2em;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+            .product-card img {
+                height: 180px;
+            }
+            .product-info h3 {
+                font-size: 1.15em;
+            }
+            .product-info p {
+                font-size: 1.2em;
+            }
+            .product-card .add-to-cart-btn {
+                padding: 10px var(--spacing-lg);
+                font-size: 1em;
+            }
+
+            .modal-content {
+                max-width: 500px;
+            }
+            .modal-content img {
+                height: 250px;
+            }
+            .modal-content h2 {
+                font-size: 2.2em;
+            }
+            .modal-content .price {
+                font-size: 1.6em;
+            }
+            .modal-content p {
+                font-size: 1em;
+            }
+        }
+
+         /* Larger desktop screens */
+        @media (min-width: 1024px) {
+            #app-container {
+                max-width: 800px;
+                margin: 50px auto;
+                min-height: calc(100vh - 100px);
+            }
+
+            .hero {
+                height: 400px;
+            }
+            .hero h1 {
+                font-size: 4em;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            .product-card img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <button id="menu-btn" class="icon-btn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <div class="logo">Saree Emporium</div>
+            <div class="header-icons">
+                <button class="icon-btn" aria-label="Search"><i class="fas fa-search"></i></button>
+                <button class="icon-btn" aria-label="Shopping Cart"><i class="fas fa-shopping-bag"></i></button>
+            </div>
+        </header>
+
+        <nav id="mobile-nav">
+            <button class="close-btn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#products">New Arrivals</a></li>
+                <li><a href="#">My Account</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="hero" class="hero">
+                <div class="hero-content">
+                    <h1>Discover Exquisite Sarees</h1>
+                    <p>Elegance woven in every thread. Explore our latest collection.</p>
+                    <a href="#products" class="btn">Shop Now</a>
+                </div>
+            </section>
+
+            <section class="search-bar">
+                <div class="search-input-group">
+                    <input type="text" placeholder="Search for your perfect saree..." id="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </section>
+
+            <section id="categories">
+                <h2 class="section-title">Explore Our Categories</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="silk">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Esilk%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Silk Sarees">
+                        <h3>Silk Sarees</h3>
+                    </div>
+                    <div class="category-card" data-category="cotton">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ecotton%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Cotton Sarees">
+                        <h3>Cotton Comfort</h3>
+                    </div>
+                    <div class="category-card" data-category="designer">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Edesigner%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Designer Sarees">
+                        <h3>Designer Wear</h3>
+                    </div>
+                    <div class="category-card" data-category="party">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Eparty%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Party Wear Sarees">
+                        <h3>Party Collection</h3>
+                    </div>
+                    <div class="category-card" data-category="wedding">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ewedding%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Wedding Sarees">
+                        <h3>Bridal & Wedding</h3>
+                    </div>
+                    <div class="category-card" data-category="handloom">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ehandloom%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Handloom Sarees">
+                        <h3>Handloom Craft</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section id="products">
+                <h2 class="section-title">New Arrivals</h2>
+                <div class="products-grid">
+                    <!-- Product cards will be dynamically loaded or pre-rendered -->
+                    <div class="product-card" data-product-id="1" data-name="Crimson Elegance Silk Saree" data-price="₹12,500" data-description="A luxurious crimson silk saree with intricate gold zari work, perfect for grand occasions. Comes with a matching unstitched blouse piece.">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ecrimson%20silk%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Crimson Elegance Silk Saree">
+                        <div class="product-info">
+                            <h3>Crimson Elegance Silk Saree</h3>
+                            <p>₹12,500</p>
+                            <button class="add-to-cart-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="2" data-name="Emerald Green Cotton Saree" data-price="₹4,800" data-description="Comfortable and chic emerald green cotton saree with a delicate silver border. Ideal for daily wear and office.">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Eemerald%20cotton%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Emerald Green Cotton Saree">
+                        <div class="product-info">
+                            <h3>Emerald Green Cotton Saree</h3>
+                            <p>₹4,800</p>
+                            <button class="add-to-cart-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="3" data-name="Royal Blue Banarasi Saree" data-price="₹18,000" data-description="A majestic royal blue Banarasi silk saree featuring traditional motifs and a heavy pallu, a timeless classic.">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Eroyal%20banarasi%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Royal Blue Banarasi Saree">
+                        <div class="product-info">
+                            <h3>Royal Blue Banarasi Saree</h3>
+                            <p>₹18,000</p>
+                            <button class="add-to-cart-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="4" data-name="Pastel Pink Georgette Saree" data-price="₹7,200" data-description="Lightweight and elegant pastel pink georgette saree with intricate sequence work. Perfect for parties and receptions.">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Epastel%20georgette%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Pastel Pink Georgette Saree">
+                        <div class="product-info">
+                            <h3>Pastel Pink Georgette Saree</h3>
+                            <p>₹7,200</p>
+                            <button class="add-to-cart-btn">View Details</button>
+                        </div>
+                    </div>
+                     <div class="product-card" data-product-id="5" data-name="Golden Tissue Saree" data-price="₹15,000" data-description="A shimmering golden tissue saree, lightweight and opulent, designed to make a statement at any festive occasion.">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Egolden%20tissue%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Golden Tissue Saree">
+                        <div class="product-info">
+                            <h3>Golden Tissue Saree</h3>
+                            <p>₹15,000</p>
+                            <button class="add-to-cart-btn">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="6" data-name="Floral Chiffon Saree" data-price="₹6,500" data-description="Delicate floral patterns adorn this lightweight chiffon saree, perfect for a breezy summer look.">
+                        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%237c4a6b%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Efloral%20chiffon%20saree%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Floral Chiffon Saree">
+                        <div class="product-info">
+                            <h3>Floral Chiffon Saree</h3>
+                            <p>₹6,500</p>
+                            <button class="add-to-cart-btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Saree Emporium. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Product Modal Structure -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close-btn" aria-label="Close product details"><i class="fas fa-times"></i></button>
+            <img src="" alt="Product Image" id="modal-product-image">
+            <h2 id="modal-product-name"></h2>
+            <p class="price" id="modal-product-price"></p>
+            <p id="modal-product-description"></p>
+            <div class="btn-group">
+                <button class="add-btn">Add to Cart</button>
+                <button class="add-btn">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const closeNavBtn = mobileNav.querySelector('.close-btn');
+            const navLinks = mobileNav.querySelectorAll('a');
+            const productCards = document.querySelectorAll('.product-card');
+            const productModal = document.getElementById('product-modal');
+            const modalCloseBtn = productModal.querySelector('.modal-close-btn');
+            const modalImage = document.getElementById('modal-product-image');
+            const modalName = document.getElementById('modal-product-name');
+            const modalPrice = document.getElementById('modal-product-price');
+            const modalDescription = document.getElementById('modal-product-description');
+            const searchInput = document.getElementById('search-input');
+            const categoriesGrid = document.querySelector('.categories-grid');
+
+            // --- Mobile Navigation Toggle ---
+            const toggleMobileNav = () => {
+                mobileNav.classList.toggle('is-open');
+                // Prevent scrolling on body when nav is open
+                document.body.style.overflow = mobileNav.classList.contains('is-open') ? 'hidden' : '';
+            };
+
+            menuBtn.addEventListener('click', toggleMobileNav);
+            closeNavBtn.addEventListener('click', toggleMobileNav);
+
+            // Close nav when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileNav.classList.contains('is-open')) {
+                        toggleMobileNav();
+                    }
+                });
+            });
+
+            // --- Product Modal ---
+            const openProductModal = (product) => {
+                modalImage.src = product.imgSrc;
+                modalImage.alt = product.name;
+                modalName.textContent = product.name;
+                modalPrice.textContent = product.price;
+                modalDescription.textContent = product.description;
+                productModal.classList.add('is-open');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling on body
+            };
+
+            const closeProductModal = () => {
+                productModal.classList.remove('is-open');
+                document.body.style.overflow = '';
+            };
+
+            productCards.forEach(card => {
+                card.addEventListener('click', (event) => {
+                    // Only open modal if the "View Details" button is clicked
+                    if (event.target.classList.contains('add-to-cart-btn')) {
+                        const product = {
+                            imgSrc: card.querySelector('img').src,
+                            name: card.dataset.name,
+                            price: card.dataset.price,
+                            description: card.dataset.description
+                        };
+                        openProductModal(product);
+                    }
+                });
+            });
+
+            modalCloseBtn.addEventListener('click', closeProductModal);
+
+            // Close modal when clicking outside of content
+            productModal.addEventListener('click', (event) => {
+                if (event.target === productModal) {
+                    closeProductModal();
+                }
+            });
+
+            // --- Basic Search/Filter (client-side, simple match) ---
+            searchInput.addEventListener('input', (event) => {
+                const searchTerm = event.target.value.toLowerCase();
+                productCards.forEach(card => {
+                    const productName = card.dataset.name.toLowerCase();
+                    const productDescription = card.dataset.description.toLowerCase();
+                    if (productName.includes(searchTerm) || productDescription.includes(searchTerm)) {
+                        card.style.display = 'flex'; // Show card
+                    } else {
+                        card.style.display = 'none'; // Hide card
+                    }
+                });
+            });
+
+            // --- Category Filtering (simple client-side) ---
+            categoriesGrid.addEventListener('click', (event) => {
+                const categoryCard = event.target.closest('.category-card');
+                if (categoryCard) {
+                    const category = categoryCard.dataset.category;
+                    const allProductsGrid = document.querySelector('.products-grid');
+                    // Reset all product cards to display
+                    productCards.forEach(card => card.style.display = 'flex');
+
+                    // This is a placeholder for actual filtering logic
+                    alert(`Filtering by category: ${category}. (This is a placeholder action.)`);
+                    
+                    // Example of simple filter (if products had data-category attributes)
+                    // productCards.forEach(card => {
+                    //     if (card.dataset.category === category || category === 'all') {
+                    //         card.style.display = 'flex';
+                    //     } else {
+                    //         card.style.display = 'none';
+                    //     }
+                    // });
+
+                    // Optionally scroll to products section after clicking a category
+                    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

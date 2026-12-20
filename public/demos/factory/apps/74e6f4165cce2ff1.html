@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>InfinityMatch - Find Your Connection</title>
+    <meta name="description" content="A visually stunning and responsive dating app experience.">
+    
+    <!-- Google Fonts: Poppins for headings, Lato for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #FF6B6B, #FFBBBB); /* Warm pinkish gradient */
+            --secondary-gradient: linear-gradient(135deg, #6B8AFF, #BBCCFF); /* Cool bluish gradient */
+            --background-gradient: linear-gradient(135deg, #f0f4f8, #e0e8f0); /* Soft light background */
+            --card-bg: #ffffff;
+            --text-dark: #333d47;
+            --text-light: #6a7c8c;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+            --border-radius-card: 25px;
+            --border-radius-button: 50%;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden; /* Prevent scrolling on main page */
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            background: var(--background-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #app-container {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-card);
+            box-shadow: 0 20px 40px var(--shadow-medium);
+            max-width: 400px;
+            width: 90%;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden; /* To contain card animations */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 650px; /* Min height for a typical mobile app feel */
+            max-height: 90vh; /* Max height to fit various screens */
+        }
+        
+        @media (max-height: 700px) {
+            #app-container {
+                min-height: 550px;
+                padding: 15px;
+            }
+            #profile-card {
+                margin: 15px auto;
+            }
+            .profile-info h2 {
+                font-size: 1.8em;
+            }
+            .profile-info p {
+                font-size: 0.9em;
+            }
+        }
+
+        header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2em;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        #main-content {
+            flex-grow: 1; /* Allows main content to take available space */
+            display: flex;
+            align-items: center; /* Center the card vertically */
+            justify-content: center;
+            position: relative; /* For stacking cards if needed or absolute positioning */
+        }
+
+        #profile-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-card);
+            box-shadow: 0 10px 25px var(--shadow-light);
+            width: 100%;
+            max-width: 350px; /* Constrain card width */
+            height: 450px; /* Fixed height for consistent look */
+            overflow: hidden;
+            position: absolute; /* Allows for animated out-of-flow movement */
+            transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+            cursor: grab;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        #profile-card.swiping-left {
+            transform: translateX(-150%) rotate(-15deg);
+            opacity: 0;
+        }
+
+        #profile-card.swiping-right {
+            transform: translateX(150%) rotate(15deg);
+            opacity: 0;
+        }
+
+        #profile-card.entering {
+            transform: translateY(20%) scale(0.8);
+            opacity: 0;
+            transition: none; /* Disable transition for initial state */
+        }
+        #profile-card.active {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease-out; /* Springy entrance */
+        }
+
+
+        .profile-image {
+            width: 100%;
+            height: 70%; /* Image takes 70% of card height */
+            background-size: cover;
+            background-position: center;
+            background-color: #f0f0f0; /* Placeholder color */
+            border-top-left-radius: var(--border-radius-card);
+            border-top-right-radius: var(--border-radius-card);
+            filter: brightness(0.95); /* Slightly darken image for better text contrast */
+        }
+
+        .profile-info {
+            padding: 20px;
+            text-align: left;
+            flex-grow: 1; /* Info takes remaining space */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .profile-info h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2em;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            font-size: 1em;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        #controls {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            max-width: 300px;
+            margin: 25px auto 0; /* Space from card and center */
+        }
+
+        .control-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: var(--border-radius-button);
+            border: none;
+            color: var(--card-bg);
+            font-size: 2em;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 20px var(--shadow-light);
+            transition: all 0.2s ease-in-out;
+            outline: none;
+            position: relative;
+            overflow: hidden; /* For ripple effect */
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+        }
+
+        .control-btn:active::before {
+            width: 150%;
+            height: 150%;
+            opacity: 1;
+            transition: 0s; /* Instant feedback */
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px var(--shadow-medium);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+
+        #nope-btn {
+            background: var(--primary-gradient);
+        }
+
+        #like-btn {
+            background: var(--secondary-gradient);
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 380px) {
+            #app-container {
+                padding: 15px;
+                min-height: 600px;
+            }
+            header h1 {
+                font-size: 1.8em;
+                margin-bottom: 15px;
+            }
+            #profile-card {
+                height: 400px;
+            }
+            .profile-info h2 {
+                font-size: 1.8em;
+            }
+            .profile-info p {
+                font-size: 0.9em;
+            }
+            .control-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8em;
+            }
+            #controls {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <h1>InfinityMatch</h1>
+        </header>
+        <main id="main-content">
+            <div id="profile-card">
+                <div class="profile-image" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8d29tYW4sZmFjZXxlbnwwfHx8fDE2NzcxMTI1NTc&ixlib=rb-4.0.3&q=80&w=400');"></div>
+                <div class="profile-info">
+                    <h2>Chloe, 26</h2>
+                    <p>Adventure seeker and coffee aficionado. Looking for someone to explore the world with.</p>
+                </div>
+            </div>
+        </main>
+        <div id="controls">
+            <button id="nope-btn" class="control-btn">
+                <i class="fas fa-times"></i>
+            </button>
+            <button id="like-btn" class="control-btn">
+                <i class="fas fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const profiles = [
+            {
+                name: "Chloe",
+                age: 26,
+                bio: "Adventure seeker and coffee aficionado. Looking for someone to explore the world with.",
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8d29tYW4sZmFjZXxlbnwwfHx8fDE2NzcxMTI1NTc&ixlib=rb-4.0.3&q=80&w=400"
+            },
+            {
+                name: "Liam",
+                age: 28,
+                bio: "Software engineer by day, amateur chef by night. Obsessed with sci-fi and good music.",
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%238d7f9c%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ephoto%3C%2Ftext%3E%3C%2Fsvg%3E"
+            },
+            {
+                name: "Sophia",
+                age: 24,
+                bio: "Artist and cat lover. My perfect date involves a gallery, good food, and deep conversations.",
+                image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8Z2lybCxmYWNlfGVufDB8fHx8MTY3NzExMjYwOA&ixlib=rb-4.0.3&q=80&w=400"
+            },
+            {
+                name: "Ethan",
+                age: 30,
+                bio: "Passionate about travel and hiking. Always up for an adventure, big or small.",
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%238d7f9c%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ephoto%3C%2Ftext%3E%3C%2Fsvg%3E"
+            },
+            {
+                name: "Olivia",
+                age: 27,
+                bio: "Bookworm and aspiring writer. Love quiet evenings and discovering new stories.",
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%238d7f9c%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ephoto%3C%2Ftext%3E%3C%2Fsvg%3E"
+            },
+            {
+                name: "Noah",
+                age: 29,
+                bio: "Musician and foodie. Believe in living life to the fullest and enjoying every moment.",
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%238d7f9c%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ephoto%3C%2Ftext%3E%3C%2Fsvg%3E"
+            },
+            {
+                name: "Maya",
+                age: 25,
+                bio: "Yoga enthusiast and nature lover. Seeking a kind soul to share sunsets and adventures with.",
+                image: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%238d7f9c%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3Ephoto%3C%2Ftext%3E%3C%2Fsvg%3E"
+            },
+            {
+                name: "Daniel",
+                age: 31,
+                bio: "Freelance graphic designer, always with a sketchbook in hand. Love concerts and street art.",
+                image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxfDB8MXxyYW5kb218MHx8bWFuLGZhY2V8ZW5wwfHx8fDE2NzcxMTMxMjQ&ixlib=rb-4.0.3&q=80&w=400"
+            }
+        ];
+
+        let currentProfileIndex = 0;
+        const profileCard = document.getElementById('profile-card');
+        const profileImage = profileCard.querySelector('.profile-image');
+        const profileNameAge = profileCard.querySelector('.profile-info h2');
+        const profileBio = profileCard.querySelector('.profile-info p');
+        const nopeBtn = document.getElementById('nope-btn');
+        const likeBtn = document.getElementById('like-btn');
+
+        function renderProfile(profile) {
+            profileImage.style.backgroundImage = `url('${profile.image}')`;
+            profileNameAge.textContent = `${profile.name}, ${profile.age}`;
+            profileBio.textContent = profile.bio;
+        }
+
+        function showNextProfile(action) {
+            // Add initial 'entering' class to prepare for new profile animation
+            profileCard.classList.add('entering');
+            profileCard.classList.remove('active'); // Ensure active is removed for re-animation
+
+            // Animate current card out
+            profileCard.classList.add(action === 'like' ? 'swiping-right' : 'swiping-left');
+
+            // Wait for animation to finish, then update content and animate in
+            profileCard.addEventListener('transitionend', function handler() {
+                profileCard.removeEventListener('transitionend', handler);
+
+                currentProfileIndex = (currentProfileIndex + 1) % profiles.length;
+                const nextProfile = profiles[currentProfileIndex];
+                renderProfile(nextProfile);
+
+                // Reset card position and make it visible again
+                profileCard.classList.remove('swiping-left', 'swiping-right');
+                
+                // Trigger reflow to restart animation (by removing and re-adding active)
+                void profileCard.offsetWidth; 
+                profileCard.classList.remove('entering');
+                profileCard.classList.add('active'); // Animate the new profile in
+            }, { once: true });
+        }
+        
+        // Initial render
+        renderProfile(profiles[currentProfileIndex]);
+        profileCard.classList.add('active'); // Make the first card animate in
+
+        nopeBtn.addEventListener('click', () => showNextProfile('nope'));
+        likeBtn.addEventListener('click', () => showNextProfile('like'));
+
+        // Basic PWA features for the manifest.json link (though not a full manifest here)
+        // If a manifest.json file were present, it would be linked like this:
+        /*
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = '/manifest.json'; // Assuming manifest.json is in the root
+        document.head.appendChild(link);
+        */
+    </script>
+</body>
+</html>

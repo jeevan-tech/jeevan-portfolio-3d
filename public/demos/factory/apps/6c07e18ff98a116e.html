@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Saree Emporium - Exquisite Collection</title>
+    <meta name="description" content="Discover exquisite sarees for every occasion at The Saree Emporium. Shop our stunning collection of traditional and modern designs.">
+    <meta name="theme-color" content="#9A031E">
+    <!-- PWA Manifest - Create manifest.json in your root directory for full PWA functionality -->
+    
+
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for elegant icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* CSS Variables for easy theme management */
+        :root {
+            --primary-color: #9A031E; /* Deep Berry Red */
+            --primary-gradient: linear-gradient(to right, #9A031E, #D84E33); /* Berry to Coral */
+            --secondary-color: #F6AA1C; /* Golden Yellow */
+            --accent-background: #f7f7f7; /* Very light background for content */
+            --text-dark: #333;
+            --text-light: #fff;
+            --card-bg: #fff;
+            --border-radius: 12px;
+            --padding-base: 16px;
+            --transition-speed: 0.3s ease;
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        /* Universal Box-sizing and Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Smooth scroll for enhanced UX */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Body and App Container Styling (Mobile-first) */
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--accent-background);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Aligns app to the top of the viewport */
+            padding: 0;
+        }
+
+        #app-container {
+            width: 100%;
+            max-width: 500px; /* Constrain width like a native mobile app */
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Make the app take full height of the viewport */
+        }
+
+        /* Header Styling */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--padding-base);
+            background: var(--primary-gradient);
+            color: var(--text-light);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .shop-name {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            flex-grow: 1;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .app-header button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color var(--transition-speed);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-header button:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            font-size: 0.7rem;
+            font-weight: 600;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--primary-color);
+        }
+
+        /* Navigation Styling */
+        .main-nav {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            white-space: nowrap;
+            background-color: #fcfcfc;
+            border-bottom: 1px solid #eee;
+            padding: 8px 0;
+            box-shadow: inset 0 -2px 4px rgba(0,0,0,0.05);
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            padding: 0 var(--padding-base);
+        }
+
+        .nav-item {
+            padding: 8px 16px;
+            margin-right: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            border-radius: 20px;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary-color);
+            transform: scaleX(0); /* Hidden by default */
+            transform-origin: bottom center;
+            transition: transform var(--transition-speed);
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .nav-item.active::after {
+            transform: scaleX(1); /* Visible when active */
+        }
+
+        .nav-item:hover {
+            color: var(--primary-color);
+        }
+
+        /* Product Grid and Card Styling */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: var(--padding-base);
+            padding: var(--padding-base);
+            flex-grow: 1; /* Allows grid to fill remaining space */
+            background: var(--accent-background);
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-card-details {
+            padding: var(--padding-base) 12px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-card-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-top: auto; /* Pushes price to bottom */
+            margin-bottom: 12px;
+        }
+
+        .add-to-cart-btn {
+            background: var(--primary-gradient);
+            color: var(--text-light);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Product Detail Modal Styling */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            padding: var(--padding-base);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: auto;
+            padding: var(--padding-base) 20px 25px;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeInModal 0.3s ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color var(--transition-speed);
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: var(--padding-base);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-content h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .modal-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .modal .add-to-cart-btn {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+        }
+
+        /* Footer Styling */
+        .app-footer {
+            padding: var(--padding-base);
+            background: var(--primary-color);
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: auto; /* Pushes footer to bottom */
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (min-width: 600px) {
+            #app-container {
+                max-width: 768px;
+                border-radius: var(--border-radius);
+                margin: var(--padding-base) auto; /* Center with margin for tablet+ */
+                min-height: calc(100vh - (2 * var(--padding-base)));
+            }
+
+            .shop-name {
+                font-size: 2.2rem;
+            }
+
+            .app-header button {
+                font-size: 1.6rem;
+            }
+
+            .nav-list {
+                justify-content: center; /* Center nav items on larger screens */
+                padding: 0;
+            }
+
+            .nav-item {
+                margin: 0 12px;
+                padding: 10px 20px;
+                font-size: 1.05rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr); /* Two columns on tablets */
+                padding: var(--padding-base) 20px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            #app-container {
+                max-width: 960px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr); /* Three columns on desktops */
+            }
+        }
+
+        /* Hide menu button on wider screens if full nav is visible */
+        @media (min-width: 768px) {
+            .menu-button {
+                display: none;
+            }
+            .app-header {
+                justify-content: flex-start; /* Align header items to start */
+            }
+            .shop-name {
+                margin-left: var(--padding-base);
+                flex-grow: 0;
+                margin-right: auto;
+            }
+            .header-icons {
+                margin-left: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app-container">
+        <header class="app-header">
+            <button class="menu-button" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+            <h1 class="shop-name">The Saree Emporium</h1>
+            <div class="header-icons">
+                <button class="cart-button" aria-label="View cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li class="nav-item active" data-category="all">All Sarees</li>
+                <li class="nav-item" data-category="silk">Silk Sarees</li>
+                <li class="nav-item" data-category="cotton">Cotton Sarees</li>
+                <li class="nav-item" data-category="designer">Designer Sarees</li>
+                <li class="nav-item" data-category="wedding">Wedding Collection</li>
+            </ul>
+        </nav>
+
+        <main class="product-grid" id="productGrid">
+            <!-- Product cards will be dynamically loaded here by JavaScript -->
+        </main>
+
+        <!-- Product Detail Modal -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button" aria-label="Close modal">&times;</span>
+                <img id="modal-image" src="" alt="Product Image" class="modal-img">
+                <h2 id="modal-title"></h2>
+                <p id="modal-description"></p>
+                <p class="modal-price" id="modal-price"></p>
+                <button class="add-to-cart-btn" id="modal-add-to-cart">
+                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>&copy; 2023 The Saree Emporium. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample Product Data
+        const products = [
+            {
+                id: 'saree1',
+                name: 'Royal Blue Silk Saree',
+                category: 'silk',
+                price: 12500,
+                image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%234682B4%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3ERoyal%20Silk%3C%2Ftext%3E%3C%2Fsvg%3E',
+                description: 'Exquisite royal blue pure silk saree with intricate zari work. Perfect for weddings and grand occasions. Comes with an unstitched blouse piece.'
+            },
+            {
+                id: 'saree2',
+                name: 'Pastel Pink Cotton Saree',
+                category: 'cotton',
+                price: 3800,
+                image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23FFB6C1%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23333333%22%20text-anchor%3D%22middle%22%3EPastel%20Cotton%3C%2Ftext%3E%3C%2Fsvg%3E',
+                description: 'Lightweight and breathable pastel pink cotton saree, ideal for daily wear or casual outings. Features a delicate border design.'
+            },
+            {
+                id: 'saree3',
+                name: 'Designer Georgette Saree',
+                category: 'designer',
+                price: 9500,
+                image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23DDA0DD%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EDesigner%20Georgette%3C%2Ftext%3E%3C%2Fsvg%3E',
+                description: 'Modern designer georgette saree with contemporary embroidery and sequence work. A statement piece for parties and fashion events.'
+            },
+            {
+                id: 'saree4',
+                name: 'Classic Kanchipuram Saree',
+                category: 'silk',
+                price: 22000,
+                image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%238B0000%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EKanchipuram%20Silk%3C%2Ftext%3E%3C%2Fsvg%3E',
+                description: 'Timeless Kanchipuram silk saree with traditional motifs and heavy golden zari. A treasured heirloom for generations.'
+            },
+            {
+                id: 'saree5',
+                name: 'Printed Linen Saree',
+                category: 'cotton',
+                price: 4200,
+                image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%2387CEEB%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23333333%22%20text-anchor%3D%22middle%22%3EPrinted%20Linen%3C%2Ftext%3E%3C%2Fsvg%3E',
+                description: 'Comfortable and stylish linen saree with vibrant floral prints. Perfect for summer and office wear.'
+            },
+            {
+                id: 'saree6',
+                name: 'Bridal Red Banarasi',
+                category: 'wedding',
+                price: 18000,
+                image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%23B22222%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EBridal%20Banarasi%3C%2Ftext%3E%3C%2Fsvg%3E',
+                description: 'Stunning bridal red Banarasi silk saree with intricate golden weaving, a must-have for every bride.'
+            },
+            {
+                id: 'saree7',
+                name: 'Embroidered Net Saree',
+                category: 'designer',
+                price: 7800,
+                image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%239370DB%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EEmbroidered%20Net%3C%2Ftext%3E%3C%2Fsvg%3E',
+                description: 'Elegant net saree with delicate thread embroidery and stone work, ideal for evening functions.'
+            },
+            {
+                id: 'saree8',
+                name: 'South Indian Cotton',
+                category: 'cotton',
+                price: 3200,
+                image: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22%2320B2AA%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22158%22%20font-family%3D%22sans-serif%22%20font-size%3D%2226%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3ESouth%20Cotton%3C%2Ftext%3E%3C%2Fsvg%3E',
+                description: 'Authentic South Indian cotton saree, simple yet elegant, known for its comfort and durability.'
+            }
+        ];
+
+        // DOM Elements
+        const productGrid = document.getElementById('productGrid');
+        const navItems = document.querySelectorAll('.nav-item');
+        const cartCountSpan = document.querySelector('.cart-count');
+        const cartButton = document.querySelector('.cart-button');
+        const menuButton = document.querySelector('.menu-button'); // Placeholder for menu functionality
+        let cartItemCount = 0; // Simple cart counter
+
+        // Modal Elements
+        const productModal = document.getElementById('product-modal');
+        const modalImage = document.getElementById('modal-image');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const modalPrice = document.getElementById('modal-price');
+        const modalAddToCartBtn = document.getElementById('modal-add-to-cart');
+        const closeButton = document.querySelector('.close-button');
+
+        // Helper function to format currency
+        function formatPrice(price) {
+            return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(price);
+        }
+
+        // Function to render products based on category
+        function renderProducts(category = 'all') {
+            productGrid.innerHTML = ''; // Clear existing products
+            const filteredProducts = category === 'all'
+                ? products
+                : products.filter(product => product.category === category);
+
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.dataset.productId = product.id;
+
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-card-image">
+                    <div class="product-card-details">
+                        <h3 class="product-card-title">${product.name}</h3>
+                        <p class="product-card-price">${formatPrice(product.price)}</p>
+                        <button class="add-to-cart-btn" data-product-id="${product.id}">
+                            <i class="fas fa-shopping-bag"></i> Add
+                        </button>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+
+                // Event listener for "Add" button on card
+                productCard.querySelector('.add-to-cart-btn').addEventListener('click', (event) => {
+                    event.stopPropagation(); // Prevent card click (modal) from firing
+                    addToCart(product.id);
+                });
+
+                // Event listener for clicking the entire card (opens modal)
+                productCard.addEventListener('click', () => openProductModal(product.id));
+            });
+        }
+
+        // Function to update cart count in header
+        function updateCartCount() {
+            cartCountSpan.textContent = cartItemCount;
+        }
+
+        // Simulate adding product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                cartItemCount++;
+                updateCartCount();
+                console.log(`Added ${product.name} to cart. Total items: ${cartItemCount}`);
+                // In a real app, this would add to an array/object representing the cart
+                alert(`${product.name} added to cart!`);
+            }
+        }
+
+        // Open product detail modal
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                modalImage.src = product.image;
+                modalImage.alt = product.name;
+                modalTitle.textContent = product.name;
+                modalDescription.textContent = product.description;
+                modalPrice.textContent = formatPrice(product.price);
+                modalAddToCartBtn.dataset.productId = product.id; // Pass product ID to modal's button
+                productModal.style.display = 'flex'; // Show modal
+            }
+        }
+
+        // Close product detail modal
+        function closeProductModal() {
+            productModal.style.display = 'none'; // Hide modal
+        }
+
+        // Initialize App on DOM Content Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all'); // Render all products initially
+            updateCartCount(); // Initialize cart count display
+
+            // Navigation items click handler for filtering products
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    navItems.forEach(nav => nav.classList.remove('active')); // Deactivate all
+                    item.classList.add('active'); // Activate clicked item
+                    renderProducts(item.dataset.category); // Re-render products for new category
+                });
+            });
+
+            // Cart button click handler (simple alert for now)
+            cartButton.addEventListener('click', () => {
+                alert(`Your cart has ${cartItemCount} item(s). (This is a placeholder for a full cart view)`);
+            });
+
+            // Modal close handlers
+            closeButton.addEventListener('click', closeProductModal);
+            productModal.addEventListener('click', (event) => {
+                if (event.target === productModal) { // Close when clicking outside modal content
+                    closeProductModal();
+                }
+            });
+
+            // Modal's "Add to Cart" button handler
+            modalAddToCartBtn.addEventListener('click', (event) => {
+                const productId = event.currentTarget.dataset.productId;
+                addToCart(productId);
+                closeProductModal(); // Close modal after adding to cart
+            });
+
+            // PWA: Service Worker Registration (for offline capabilities and installability)
+            // You'll need to create a 'sw.js' file in your root directory for this to work.
+            if (false) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then(registration => {
+                            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                        })
+                        .catch(err => {
+                            console.log('ServiceWorker registration failed: ', err);
+                        });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
