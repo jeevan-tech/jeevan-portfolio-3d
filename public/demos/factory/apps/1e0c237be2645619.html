@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Tracker PWA</title>
+    
+    <meta name="theme-color" content="#3a1c71">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3a1c71; /* Dark Purple */
+            --accent-color-1: #d76d77; /* Dusty Rose */
+            --accent-color-2: #ffaf7b; /* Peach */
+            --accent-color-3: #b38b6d; /* Tan */
+            --background-light: #f0f2f5;
+            --text-dark: #333;
+            --text-light: #fff;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+        }
+
+        /* Base & Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color-1) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top for longer content */
+            padding: 20px 10px;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .app-container {
+            background: var(--background-light);
+            border-radius: 25px;
+            box-shadow: 0 15px 30px var(--shadow-medium);
+            max-width: 420px; /* Mobile app feel */
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .app-header {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color-1));
+            color: var(--text-light);
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .app-header h1 {
+            font-weight: 700;
+            font-size: 1.8em;
+            letter-spacing: 0.5px;
+        }
+
+        .settings-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.4em;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        .settings-btn:hover {
+            transform: rotate(30deg);
+        }
+
+        .summary-card, .add-food-card, .food-list-card {
+            background: var(--text-light);
+            margin: 15px 20px;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px var(--shadow-light);
+        }
+
+        .summary-card {
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 15px 10px;
+        }
+
+        .summary-item {
+            flex: 1 1 calc(33% - 20px); /* Adjust based on gap */
+            min-width: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .summary-item .edit-target-btn {
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            background: none;
+            border: none;
+            color: var(--accent-color-1);
+            font-size: 0.8em;
+            cursor: pointer;
+            padding: 5px;
+            opacity: 0.7;
+            transition: opacity 0.2s ease;
+        }
+
+        .summary-item .edit-target-btn:hover {
+            opacity: 1;
+        }
+
+        .summary-label {
+            font-size: 0.9em;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .summary-value {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        #remainingCaloriesDisplay {
+            color: var(--accent-color-1);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-top: 20px;
+            overflow: hidden;
+            grid-column: 1 / -1; /* Span all columns, default is flex so this will only apply with grid */
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--accent-color-2), var(--accent-color-3));
+            border-radius: 5px;
+            transition: width 0.5s ease-out;
+        }
+        .progress-bar.over-limit {
+            background: linear-gradient(to right, #ff4d4d, #b30000); /* Red gradient for over limit */
+        }
+
+        .add-food-card h2, .food-list-card h2 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .input-group input[type="text"],
+        .input-group input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+        }
+
+        .input-group input[type="text"]:focus,
+        .input-group input[type="number"]:focus {
+            border-color: var(--accent-color-1);
+            box-shadow: 0 0 0 3px rgba(215, 109, 119, 0.2);
+            outline: none;
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, var(--accent-color-2), var(--accent-color-3));
+            color: var(--text-light);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(255, 175, 123, 0.4);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 175, 123, 0.6);
+        }
+
+        .primary-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(255, 175, 123, 0.3);
+        }
+
+        #foodList {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        #foodList li {
+            background: var(--background-light);
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+        }
+
+        #foodList li:hover {
+            background-color: #f8f8f8;
+            transform: translateY(-2px);
+        }
+
+        #foodList li.fade-out {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .food-item-details {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .food-item-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1em;
+        }
+
+        .food-item-calories {
+            font-size: 0.9em;
+            color: #777;
+            margin-top: 3px;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--accent-color-1);
+            font-size: 1.2em;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .delete-btn:hover {
+            color: #e74c3c;
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        .no-entries-message {
+            text-align: center;
+            color: #777;
+            font-style: italic;
+            padding: 20px;
+            background: var(--background-light);
+            border-radius: 12px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px 0;
+                align-items: flex-start;
+            }
+
+            .app-container {
+                border-radius: 0;
+                box-shadow: none;
+                min-height: 100vh; /* Full height on small screens */
+            }
+
+            .app-header {
+                padding: 18px 20px;
+            }
+
+            .app-header h1 {
+                font-size: 1.6em;
+            }
+
+            .summary-card, .add-food-card, .food-list-card {
+                margin: 10px 15px;
+                padding: 15px;
+            }
+
+            .summary-item {
+                flex: 1 1 100%; /* Stack on very small screens */
+            }
+
+            .summary-card {
+                display: grid; /* Use grid for better layout on mobile */
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .summary-item:nth-child(3) { /* Remaining calories is the 3rd item */
+                grid-column: 1 / 3; /* Spans two columns */
+            }
+            .progress-bar-container {
+                grid-column: 1 / 3; /* Spans two columns */
+                margin-top: 15px;
+            }
+
+            .primary-btn {
+                padding: 12px 15px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Calorie Tracker</h1>
+            <button class="settings-btn" id="settingsBtn" aria-label="Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+        </header>
+
+        <section class="summary-card">
+            <div class="summary-item">
+                <span class="summary-label">Target</span>
+                <span class="summary-value" id="targetCaloriesDisplay">2000 kcal</span>
+                <button class="edit-target-btn" id="editTargetBtn" aria-label="Edit Target Calories"><i class="fas fa-edit"></i></button>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Consumed</span>
+                <span class="summary-value" id="consumedCaloriesDisplay">0 kcal</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Remaining</span>
+                <span class="summary-value" id="remainingCaloriesDisplay">2000 kcal</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
+
+        <section class="add-food-card">
+            <h2>Add New Meal/Food</h2>
+            <div class="input-group">
+                <label for="foodName">Food Item</label>
+                <input type="text" id="foodName" placeholder="e.g., Chicken Salad" required aria-label="Food Item Name">
+            </div>
+            <div class="input-group">
+                <label for="foodCalories">Calories (kcal)</label>
+                <input type="number" id="foodCalories" placeholder="e.g., 350" required min="0" aria-label="Calories in kcal">
+            </div>
+            <button id="addFoodBtn" class="primary-btn">
+                <i class="fas fa-plus-circle"></i> Add Item
+            </button>
+        </section>
+
+        <section class="food-list-card">
+            <h2>Today's Entries</h2>
+            <ul id="foodList">
+                <!-- Food items will be dynamically added here -->
+            </ul>
+            <p id="noEntriesMessage" class="no-entries-message">No entries yet. Start tracking!</p>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const foodNameInput = document.getElementById('foodName');
+            const foodCaloriesInput = document.getElementById('foodCalories');
+            const addFoodBtn = document.getElementById('addFoodBtn');
+            const foodList = document.getElementById('foodList');
+            const targetCaloriesDisplay = document.getElementById('targetCaloriesDisplay');
+            const consumedCaloriesDisplay = document.getElementById('consumedCaloriesDisplay');
+            const remainingCaloriesDisplay = document.getElementById('remainingCaloriesDisplay');
+            const progressBar = document.getElementById('progressBar');
+            const noEntriesMessage = document.getElementById('noEntriesMessage');
+            const editTargetBtn = document.getElementById('editTargetBtn');
+
+            let dailyEntries = [];
+            let targetCalories = 2000; // Default target
+
+            // --- Local Storage Functions ---
+            const saveDailyEntries = () => {
+                localStorage.setItem('dailyEntries', JSON.stringify(dailyEntries));
+            };
+
+            const loadDailyEntries = () => {
+                const storedEntries = localStorage.getItem('dailyEntries');
+                if (storedEntries) {
+                    dailyEntries = JSON.parse(storedEntries);
+                }
+            };
+
+            const saveTargetCalories = () => {
+                localStorage.setItem('targetCalories', targetCalories);
+            };
+
+            const loadTargetCalories = () => {
+                const storedTarget = localStorage.getItem('targetCalories');
+                if (storedTarget) {
+                    targetCalories = parseInt(storedTarget);
+                }
+            };
+
+            // --- Render Functions ---
+            const renderSummary = () => {
+                const totalConsumed = dailyEntries.reduce((sum, entry) => sum + entry.calories, 0);
+                const remaining = targetCalories - totalConsumed;
+
+                targetCaloriesDisplay.textContent = `${targetCalories} kcal`;
+                consumedCaloriesDisplay.textContent = `${totalConsumed} kcal`;
+                remainingCaloriesDisplay.textContent = `${remaining} kcal`;
+
+                // Update remaining calories text color
+                if (remaining < 0) {
+                    remainingCaloriesDisplay.style.color = '#e74c3c'; // Red for negative
+                } else {
+                    remainingCaloriesDisplay.style.color = 'var(--accent-color-1)';
+                }
+
+                // Update progress bar
+                let percentage = (totalConsumed / targetCalories) * 100;
+                if (percentage > 100) percentage = 100; // Cap at 100% visually for the bar
+                if (percentage < 0) percentage = 0; // Don't allow negative width
+
+                progressBar.style.width = `${percentage}%`;
+                if (totalConsumed > targetCalories) {
+                    progressBar.classList.add('over-limit');
+                } else {
+                    progressBar.classList.remove('over-limit');
+                }
+            };
+
+            const renderFoodList = () => {
+                foodList.innerHTML = ''; // Clear existing list
+                if (dailyEntries.length === 0) {
+                    noEntriesMessage.style.display = 'block';
+                } else {
+                    noEntriesMessage.style.display = 'none';
+                    dailyEntries.forEach((entry, index) => {
+                        const listItem = document.createElement('li');
+                        listItem.innerHTML = `
+                            <div class="food-item-details">
+                                <span class="food-item-name">${entry.name}</span>
+                                <span class="food-item-calories">${entry.calories} kcal</span>
+                            </div>
+                            <button class="delete-btn" data-index="${index}" aria-label="Delete ${entry.name}">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        `;
+                        foodList.appendChild(listItem);
+                    });
+                }
+                renderSummary();
+            };
+
+            // --- Event Handlers ---
+            addFoodBtn.addEventListener('click', () => {
+                const name = foodNameInput.value.trim();
+                const calories = parseInt(foodCaloriesInput.value);
+
+                if (name && !isNaN(calories) && calories >= 0) {
+                    dailyEntries.push({ name, calories });
+                    saveDailyEntries();
+                    renderFoodList();
+                    foodNameInput.value = '';
+                    foodCaloriesInput.value = '';
+                    foodNameInput.focus();
+                } else {
+                    alert('Please enter a valid food item and calorie count.');
+                }
+            });
+
+            foodList.addEventListener('click', (event) => {
+                const deleteButton = event.target.closest('.delete-btn');
+                if (deleteButton) {
+                    const index = parseInt(deleteButton.dataset.index);
+                    if (confirm(`Are you sure you want to delete "${dailyEntries[index].name}"?`)) {
+                        const listItem = deleteButton.closest('li');
+                        listItem.classList.add('fade-out'); // Add fade-out class
+                        listItem.addEventListener('transitionend', () => {
+                            dailyEntries.splice(index, 1);
+                            saveDailyEntries();
+                            renderFoodList(); // Re-render after deletion to update indices
+                        }, { once: true });
+                    }
+                }
+            });
+
+            editTargetBtn.addEventListener('click', () => {
+                let newTarget = prompt('Enter your new daily calorie target:', targetCalories);
+                if (newTarget !== null) {
+                    newTarget = parseInt(newTarget.trim());
+                    if (!isNaN(newTarget) && newTarget > 0) {
+                        targetCalories = newTarget;
+                        saveTargetCalories();
+                        renderSummary();
+                    } else {
+                        alert('Please enter a valid positive number for your calorie target.');
+                    }
+                }
+            });
+
+            // The settings button (cog icon) can also trigger the target edit.
+            document.getElementById('settingsBtn').addEventListener('click', () => {
+                 editTargetBtn.click(); // Simply re-use the edit target functionality
+            });
+
+            // --- Initialization ---
+            const init = () => {
+                loadTargetCalories();
+                loadDailyEntries();
+                renderFoodList(); // Renders list and then calls renderSummary
+            };
+
+            init();
+        });
+    </script>
+</body>
+</html>

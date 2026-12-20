@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA To-Do App</title>
+    <meta name="theme-color" content="#4A00E0"> <!-- A vibrant theme color -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #4A00E0 0%, #8E2DE2 100%);
+            --secondary-gradient: linear-gradient(45deg, #FFC371 0%, #FF5F6D 100%);
+            --accent-color-1: #FFC371;
+            --accent-color-2: #FF5F6D;
+            --text-color-light: #f4f4f4;
+            --text-color-dark: #333;
+            --card-background: rgba(255, 255, 255, 0.95);
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.15);
+            --border-radius-soft: 12px;
+            --border-radius-pill: 50px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--primary-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align at the top for better mobile experience */
+            min-height: 100vh;
+            color: var(--text-color-dark);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 20px 15px; /* Add some padding for mobile edges */
+        }
+
+        #app-container {
+            background: var(--card-background);
+            border-radius: var(--border-radius-soft);
+            box-shadow: var(--shadow-medium);
+            width: 100%;
+            max-width: 420px; /* Typical phone width */
+            padding: 30px 25px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+            margin-top: 20px; /* Push down a bit from the top */
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2em;
+            color: #4A00E0; /* A deep purple */
+            margin-bottom: 25px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        #new-task-input {
+            flex-grow: 1;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius-pill);
+            font-size: 1em;
+            font-family: 'Open Sans', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        #new-task-input::placeholder {
+            color: #aaa;
+        }
+
+        #new-task-input:focus {
+            border-color: #8E2DE2;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(142, 45, 226, 0.2);
+        }
+
+        #add-task-btn {
+            background: var(--secondary-gradient);
+            color: var(--text-color-light);
+            border: none;
+            border-radius: var(--border-radius-pill);
+            padding: 14px 22px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #add-task-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        #add-task-btn:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-light);
+        }
+
+        #add-task-btn i {
+            font-size: 1.1em;
+        }
+
+        #task-list {
+            list-style: none;
+            padding: 0;
+            max-height: 400px; /* Fixed height for scrollable list */
+            overflow-y: auto; /* Enable vertical scrolling */
+            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+            padding-right: 5px; /* Space for scrollbar */
+        }
+
+        /* Custom Scrollbar for Webkit browsers */
+        #task-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #task-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: var(--border-radius-pill);
+        }
+
+        #task-list::-webkit-scrollbar-thumb {
+            background: var(--accent-color-1);
+            border-radius: var(--border-radius-pill);
+            transition: background 0.3s ease;
+        }
+
+        #task-list::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color-2);
+        }
+
+        .task-item {
+            background: #fff;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: var(--border-radius-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease-out;
+            word-break: break-word; /* Ensure long words wrap */
+            text-align: left;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .task-item span {
+            flex-grow: 1;
+            font-size: 1.1em;
+            color: var(--text-color-dark);
+            margin-right: 15px;
+            line-height: 1.4;
+        }
+
+        .task-item.completed {
+            background: #f0f0f0;
+            opacity: 0.7;
+        }
+
+        .task-item.completed span {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .task-actions button {
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+            outline: none;
+        }
+
+        .task-actions button:hover {
+            transform: translateY(-1px);
+        }
+
+        .task-actions button:active {
+            transform: translateY(0);
+        }
+
+        .complete-btn {
+            color: #28a745; /* Green for complete */
+        }
+
+        .complete-btn:hover {
+            background: rgba(40, 167, 69, 0.1);
+        }
+
+        .task-item.completed .complete-btn {
+            color: #999; /* Grey out check button when completed */
+        }
+
+        .delete-btn {
+            color: #dc3545; /* Red for delete */
+        }
+
+        .delete-btn:hover {
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .empty-state {
+            color: #999;
+            font-style: italic;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        /* Media Queries for smaller adjustments */
+        @media (max-width: 380px) {
+            #app-container {
+                padding: 25px 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .input-section {
+                flex-direction: column;
+            }
+            #add-task-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .task-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 15px;
+            }
+            .task-item span {
+                margin-right: 0;
+            }
+            .task-actions {
+                width: 100%;
+                justify-content: flex-end; /* Align action buttons to the right */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <h1><i class="fas fa-clipboard-list"></i> PWA To-Do</h1>
+
+        <div class="input-section">
+            <input type="text" id="new-task-input" placeholder="Add a new task...">
+            <button id="add-task-btn">
+                <i class="fas fa-plus"></i> Add Task
+            </button>
+        </div>
+
+        <ul id="task-list">
+            <!-- Tasks will be loaded here by JavaScript -->
+        </ul>
+        <p id="empty-state" class="empty-state" style="display: none;">Your to-do list is empty. Add a task!</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const taskInput = document.getElementById('new-task-input');
+            const addTaskBtn = document.getElementById('add-task-btn');
+            const taskList = document.getElementById('task-list');
+            const emptyState = document.getElementById('empty-state');
+
+            // Function to save tasks to Local Storage
+            const saveTasks = () => {
+                const tasks = [];
+                taskList.querySelectorAll('.task-item').forEach(item => {
+                    tasks.push({
+                        text: item.querySelector('span').textContent,
+                        completed: item.classList.contains('completed')
+                    });
+                });
+                localStorage.setItem('pwa-todo-tasks', JSON.stringify(tasks));
+                updateEmptyState();
+            };
+
+            // Function to load tasks from Local Storage
+            const loadTasks = () => {
+                const storedTasks = JSON.parse(localStorage.getItem('pwa-todo-tasks') || '[]');
+                storedTasks.forEach(task => {
+                    const taskElement = createTaskElement(task.text, task.completed);
+                    taskList.appendChild(taskElement);
+                });
+                updateEmptyState();
+            };
+
+            // Function to create a new task list item
+            const createTaskElement = (taskText, isCompleted = false) => {
+                const li = document.createElement('li');
+                li.classList.add('task-item');
+                if (isCompleted) {
+                    li.classList.add('completed');
+                }
+
+                const taskTextSpan = document.createElement('span');
+                taskTextSpan.textContent = taskText;
+
+                const actionsDiv = document.createElement('div');
+                actionsDiv.classList.add('task-actions');
+
+                const completeBtn = document.createElement('button');
+                completeBtn.classList.add('complete-btn');
+                completeBtn.innerHTML = '<i class="fas fa-check"></i>';
+                completeBtn.title = 'Mark as complete';
+                completeBtn.addEventListener('click', () => {
+                    li.classList.toggle('completed');
+                    saveTasks();
+                });
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.classList.add('delete-btn');
+                deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+                deleteBtn.title = 'Delete task';
+                deleteBtn.addEventListener('click', () => {
+                    li.classList.add('fade-out'); // Add fade-out class
+                    li.addEventListener('animationend', () => {
+                        taskList.removeChild(li);
+                        saveTasks();
+                    });
+                });
+                
+                // Add a small animation for deletion
+                const style = document.createElement('style');
+                style.innerHTML = `
+                    .fade-out {
+                        opacity: 0;
+                        transform: translateX(30px);
+                        transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+                    }
+                `;
+                document.head.appendChild(style);
+
+
+                actionsDiv.appendChild(completeBtn);
+                actionsDiv.appendChild(deleteBtn);
+
+                li.appendChild(taskTextSpan);
+                li.appendChild(actionsDiv);
+
+                return li;
+            };
+
+            // Function to update the visibility of the empty state message
+            const updateEmptyState = () => {
+                if (taskList.children.length === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            };
+
+            // Event Listener for adding a new task
+            addTaskBtn.addEventListener('click', () => {
+                const taskText = taskInput.value.trim();
+                if (taskText) {
+                    const newTaskElement = createTaskElement(taskText);
+                    taskList.appendChild(newTaskElement);
+                    taskInput.value = '';
+                    saveTasks();
+                    newTaskElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    // Optional: Add a subtle visual cue for empty input
+                    taskInput.style.borderColor = '#dc3545';
+                    setTimeout(() => {
+                        taskInput.style.borderColor = '#ddd';
+                    }, 1000);
+                }
+            });
+
+            // Allow adding task with Enter key
+            taskInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    addTaskBtn.click();
+                }
+            });
+
+            // Load tasks when the page loads
+            loadTasks();
+        });
+    </script>
+</body>
+</html>
