@@ -4,6 +4,8 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { buildLocks } from './hair';
 import { FINGER_BONES, poseFingers, rigHand } from './hands';
 
+/** Untextured things carry a white pixel, so they run on the same program as textured ones. */
+export const white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.colorSpace = THREE.SRGBColorSpace; white.needsUpdate = true;
 type Part = { name: string; bone?: string; local: boolean; nv: number; ni: number; u32: boolean; min: number[]; size: number[]; pos: number[]; nor: number[]; col: number[]; si?: number[]; sw?: number[]; idx: number[] };
 type V3 = [number, number, number];
 interface Header { joints: Record<string, V3>; bones: Record<string, number>; parts: Part[] }
@@ -22,15 +24,16 @@ export interface Maps { body: THREE.Texture; head: THREE.Texture; hair: THREE.Te
  */
 export function paint(mat: THREE.MeshStandardMaterial, kind: Kind, o: { sheen?: string; power?: number; ao?: string; maps?: Maps; life?: Life; offset?: THREE.Vector3; unlit?: number; dye?: boolean } = {}) {
   const power = o.power ?? 2.6, head = kind === 'head' || kind === 'hair', painted = kind !== 'plain';
-  mat.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uSheen: { value: new THREE.Color(o.sheen ?? '#1b2438') }, uAoTint: { value: new THREE.Color(o.ao ?? '#6f7fa8') }, uUnlit: { value: painted ? o.unlit ?? 0.3 : 0 } });
+  const group = kind === 'cloth' || kind === 'jacket' || kind === 'shirt' ? 'cloth' : kind; // one program per group: every extra program is a wait on a first visit
+  mat.clippingPlanes = [OPEN]; mat.fog = false; mat.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, { uSheen: { value: new THREE.Color(o.sheen ?? '#1b2438') }, uAoTint: { value: new THREE.Color(o.ao ?? '#6f7fa8') }, uUnlit: { value: painted ? o.unlit ?? 0.3 : 0 }, uPower: { value: power }, uKind: { value: kind === 'shirt' ? 2 : kind === 'jacket' ? 1 : 0 } });
     if (painted) Object.assign(s.uniforms, { uPaint: { value: kind === 'head' ? o.maps!.head : kind === 'hair' ? o.maps!.hair : o.maps!.body }, uMask: { value: o.maps!.mask }, uOff: { value: o.offset ?? new THREE.Vector3() }, uGaze: o.life!.gaze, uBlink: o.life!.blink, uBrow: o.life!.brow, uSmile: o.life!.smile, uDim: o.life!.dim, uSoft: o.life!.soft, uDye: { value: new THREE.Vector3(1, 1, 1) } });
     if (o.dye) { const to = mat.color, from = new THREE.Color('#587194'); (s.uniforms.uDye.value as THREE.Vector3).set(to.r / from.r, to.g / from.g, to.b / from.b); } // the render's grey-blue, dyed to the suit in the photographs
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRest; varying vec3 vRestN; uniform vec3 uOff;').replace('#include <begin_vertex>', `#include <begin_vertex>\nvRest = position${painted ? ' + uOff' : ''}; vRestN = normal;`);
     const rect = head ? 'vec4(-0.14, 1.365, 0.28, 0.38)' : 'vec4(-0.525, -0.005, 1.05, 1.74)';
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
-        uniform vec3 uSheen; uniform vec3 uAoTint; uniform float uUnlit; varying vec3 vRest; varying vec3 vRestN; vec3 painted = vec3(0.0);
+        uniform vec3 uSheen; uniform vec3 uAoTint; uniform float uUnlit, uPower, uKind; varying vec3 vRest; varying vec3 vRestN; vec3 painted = vec3(0.0);
         ${painted ? `uniform sampler2D uPaint, uMask; uniform vec3 uDye; uniform vec2 uGaze; uniform float uBlink, uBrow, uSmile, uDim, uSoft;
         vec2 toUv(vec2 p) { vec4 r = ${rect}; return (p - r.xy) / r.zw; }` : ''}`)
       .replace('#include <color_fragment>', `
@@ -63,14 +66,14 @@ export function paint(mat: THREE.MeshStandardMaterial, kind: Kind, o: { sheen?: 
           float inFace = smoothstep(0.004, 0.02, vRest.z) * smoothstep(1.668, 1.655, vRest.y) * smoothstep(0.0965, 0.0925, abs(vRest.x) + smoothstep(1.59, 1.625, vRest.y) * 0.017);
           diffuseColor.a = mix(1.0, smoothstep(0.1, 0.42, m), inFace); if (uSoft > 0.5) { if (diffuseColor.a < 0.5) discard; diffuseColor.a = 1.0; } else if (diffuseColor.a < 0.02) discard; // painted hairline, feathered by coverage
           painted = mix(diffuseColor.rgb, texture2D(uPaint, hu).rgb, front);` : ''}
-        ${kind === 'shirt' ? `
+        ${group === 'cloth' ? `if (uKind > 1.5) {
           vec2 gk = vRest.xy * 250.0; vec2 gw = max(fwidth(gk), vec2(0.001)); vec2 gs = smoothstep(0.5 - gw, vec2(0.5), abs(fract(gk) - 0.5) * 2.0);
-          gs = mix(gs, vec2(0.5), clamp(gw * 1.6 - 0.35, 0.0, 1.0)); painted = diffuseColor.rgb * mix(vec3(1.08), vec3(0.80, 0.86, 1.0), (gs.x + gs.y) * 0.5); // woven gingham, fading before it can shimmer` : ''}
-        ${kind === 'cloth' || kind === 'jacket' ? `
+          gs = mix(gs, vec2(0.5), clamp(gw * 1.6 - 0.35, 0.0, 1.0)); painted = diffuseColor.rgb * mix(vec3(1.08), vec3(0.80, 0.86, 1.0), (gs.x + gs.y) * 0.5); // woven gingham, fading before it can shimmer
+          } else {
           painted = texture2D(uPaint, toUv(vRest.xy)).rgb;
           float flat_ = max(smoothstep(0.0, 0.05, painted.r - painted.b), smoothstep(0.5, 0.2, abs(vRestN.z))); if (vRest.y > 0.8) flat_ = max(flat_, 0.85 * smoothstep(0.2, 0.235, abs(vRest.x))); // skin bleed, grazing angles
-          ${kind === 'jacket' ? 'flat_ = max(flat_, smoothstep(0.02, -0.03, vRest.z) * smoothstep(0.215, 0.17, abs(vRest.x)) * smoothstep(0.35, -0.2, vRestN.z)); flat_ = max(flat_, smoothstep(1.345, 1.36, vRest.y) * smoothstep(0.118, 0.1, length(vRest.xz + vec2(0.0, 0.012)))); /* collar lining: the picture shows shirt there */' : ''}
-          painted = mix(painted * uDye, diffuseColor.rgb, flat_);` : ''}
+          if (uKind > 0.5) { flat_ = max(flat_, smoothstep(0.02, -0.03, vRest.z) * smoothstep(0.215, 0.17, abs(vRest.x)) * smoothstep(0.35, -0.2, vRestN.z)); flat_ = max(flat_, smoothstep(1.345, 1.36, vRest.y) * smoothstep(0.118, 0.1, length(vRest.xz + vec2(0.0, 0.012)))); } // collar lining: the picture shows shirt there
+          painted = mix(painted * uDye, diffuseColor.rgb, flat_); }` : ''}
         ${painted ? 'diffuseColor.rgb = painted;' : ''}`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         ${kind === 'hair' ? 'roughnessFactor = mix(max(roughnessFactor, 0.66), 0.95, smoothstep(0.0, 0.035, vRest.z));' : ''}`)
@@ -80,15 +83,16 @@ export function paint(mat: THREE.MeshStandardMaterial, kind: Kind, o: { sheen?: 
         reflectedLight.indirectDiffuse *= aoC;
         reflectedLight.directDiffuse *= mix(vec3(1.0), aoC, 0.45);
         reflectedLight.indirectSpecular *= aoV;
-        float fr = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), ${power.toFixed(2)});
+        float fr = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), uPower);
         reflectedLight.indirectDiffuse += uSheen * fr * aoV;
         reflectedLight.directDiffuse *= 1.0 - uUnlit; reflectedLight.indirectDiffuse *= 1.0 - uUnlit;
         ${painted ? 'totalEmissiveRadiance += painted * uUnlit * uDim * mix(0.6, 1.0, aoV);' : ''}`);
   };
-  mat.customProgramCacheKey = () => `paint-${kind}-${power}`;
+  mat.customProgramCacheKey = () => `paint-${group}`;
   return mat;
 }
 
+const OPEN = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e3); // cuts nothing: it lets the half-built figure in About share these programs
 const tex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')!);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
@@ -109,11 +113,11 @@ function materials(maps: Maps, life: Life, head: THREE.Vector3) {
     locks: paint(M('#231f1c', 0.5, { bumpMap: strands, bumpScale: 0.32, alphaToCoverage: true }), 'hair', { ...P, sheen: '#101116', power: 3, ao: '#777780', unlit: 0.62, offset: head }),
     jacket: paint(M('#4a74ac', 0.8, { bumpMap: weave, bumpScale: 0.35 }), 'jacket', { ...P, dye: true, sheen: '#1d2c44', unlit: 0.32 }),
     suit: paint(M('#4a74ac', 0.8, { bumpMap: weave, bumpScale: 0.35 }), 'cloth', { ...P, dye: true, sheen: '#1d2c44', unlit: 0.32 }),
-    shirt: paint(M('#c9d0de', 0.8), 'shirt', { ...P, ao: '#8296c8', unlit: 0.35 }),
-    tie: paint(M('#1a2035', 0.6), 'cloth', { ...P, unlit: 0.35 }),
+    shirt: paint(M('#c9d0de', 0.8, { bumpMap: weave, bumpScale: 0 }), 'shirt', { ...P, ao: '#8296c8', unlit: 0.35 }),
+    tie: paint(M('#1a2035', 0.6, { bumpMap: weave, bumpScale: 0 }), 'cloth', { ...P, unlit: 0.35 }),
     cuff: paint(M('#c9d0de', 0.8), 'plain', { ao: '#8296c8' }),
     shoe: paint(M('#1d2740', 0.32), 'plain', { sheen: '#27314d', power: 3 }),
-    steel: new THREE.MeshStandardMaterial({ color: '#d5dae2', roughness: 0.24, metalness: 0.85 }), glass: new THREE.MeshStandardMaterial({ color: '#0c1020', roughness: 0.08, metalness: 0.2 }),
+    steel: new THREE.MeshStandardMaterial({ map: white, fog: false, color: '#d5dae2', roughness: 0.24, metalness: 0.85 }), glass: new THREE.MeshStandardMaterial({ map: white, fog: false, color: '#0c1020', roughness: 0.08, metalness: 0.2 }),
     under: new THREE.MeshBasicMaterial({ color: '#0d0b0a', side: THREE.BackSide }),
     dark: paint(M('#12151f', 0.6), 'plain', { sheen: '#10131c', power: 3 }),
   };
@@ -122,19 +126,18 @@ type Mats = ReturnType<typeof materials>;
 
 export interface Assets { header: Header; geo: Record<string, THREE.BufferGeometry>; mats: Mats; life: Life; locks?: THREE.BufferGeometry }
 
-export async function loadCharacter(url: string, onProgress?: (p: number) => void): Promise<Assets> {
+declare const __MODELS__: string;
+export async function loadCharacter(url: string): Promise<Assets> {
   const tl = new THREE.TextureLoader(), dir = url.slice(0, url.lastIndexOf('/') + 1);
-  const pic = async (n: string, srgb = true) => { const t = await tl.loadAsync(dir + n); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; };
+  const pic = async (n: string, srgb = true) => { const t = await tl.loadAsync(`${dir}${n}?v=${__MODELS__}`); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; };
   const pics = Promise.all([pic('body.webp'), pic('head.webp'), pic('hair.webp'), pic('hair-mask.webp', false)]);
-  const res = await fetch(url); if (!res.ok || !res.body) throw new Error(`character ${res.status}`);
-  const total = +(res.headers.get('content-length') || 0); let got = 0;
-  const counted = res.body.pipeThrough(new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({ transform(c, q) { got += c.length; onProgress?.(total ? Math.min(1, got / total) : 0.5); q.enqueue(c); } }));
-  const [buf] = await Promise.all([new Response(counted.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), MeshoptDecoder.ready]);
+  const res = await fetch(`${url}?v=${__MODELS__}`); if (!res.ok || !res.body) throw new Error(`character ${res.status}`);
+  const [buf] = await Promise.all([new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), MeshoptDecoder.ready]);
   const hl = new DataView(buf).getUint32(0, true);
   const header: Header = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))), base = 4 + hl;
   const geo: Assets['geo'] = {};
   const verts = ([o, l]: number[], n: number, size = 4) => { const t = new Uint8Array(n * size); MeshoptDecoder.decodeVertexBuffer(t, n, size, new Uint8Array(buf, base + o, l)); return t; };
-  for (const p of header.parts) {
+  let pause = performance.now(); for (const p of header.parts) {
     const g = new THREE.BufferGeometry();
     const raw = new Uint16Array(verts(p.pos, p.nv, 8).buffer), pos = new Float32Array(p.nv * 3);
     for (let i = 0; i < p.nv; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = p.min[k] + (raw[i * 4 + k] / 16383) * p.size[k];
@@ -154,7 +157,7 @@ export async function loadCharacter(url: string, onProgress?: (p: number) => voi
     const iw = p.u32 ? 4 : 2, ib = new Uint8Array(p.ni * iw); MeshoptDecoder.decodeIndexBuffer(ib, p.ni, iw, new Uint8Array(buf, base + p.idx[0], p.idx[1]));
     g.setIndex(new THREE.BufferAttribute(p.u32 ? new Uint32Array(ib.buffer) : new Uint16Array(ib.buffer), 1));
     if (p.name.startsWith('handOpen')) rigHand(g, p.name.endsWith('L') ? 1 : -1);
-    geo[p.name] = g;
+    geo[p.name] = g; if (performance.now() - pause > 12) { await new Promise((ok) => setTimeout(ok)); pause = performance.now(); } // let the page breathe
   }
   const [body, head, hair, mask] = await pics, life: Life = { gaze: { value: new THREE.Vector2() }, blink: { value: 0 }, brow: { value: 0 }, smile: { value: 0 }, dim: { value: 1 }, soft: { value: 0 } };
   return { header, geo, life, mats: materials({ body, head, hair, mask }, life, new THREE.Vector3(...header.joints.head)) };

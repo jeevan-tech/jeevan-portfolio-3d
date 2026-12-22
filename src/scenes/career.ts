@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Character, mixPose, type Assets, type Pose } from '../character';
 import { jobs } from '../data';
-import { add, box, Spring, clamp, contactShadow, cyl, damp, mat, picture, plaster, reduced, STAND, sun, walkPose, type Stage } from './kit';
+import { add, box, Spring, clamp, contactShadow, cyl, damp, mat, picture, plaster, reduced, spare, STAND, sun, walkPose, type Stage } from './kit';
 
 const GAP = 3.4;
 export interface Career extends Stage { index: number }
@@ -57,7 +57,7 @@ export function career(a: Assets, el: HTMLElement, env: THREE.Texture): Career {
     for (const x of [-0.42, 0, 0.42]) { add(s6, box(0.34, 0.88, 0.4, 0.03), navy, x, 0.44, 0); for (let k = 0; k < 4; k++) { add(s6, box(0.27, 0.14, 0.02, 0.01), blue, x, 0.17 + k * 0.18, 0.2); add(s6, new THREE.SphereGeometry(0.014, 10, 8), k % 3 ? corn : amber, x + 0.1, 0.17 + k * 0.18, 0.215, false); } }
   }
   const me = new Character(a); scene.add(me.root); contactShadow(me.root, 0.75, 0.6, 0, 0.009, 0, 0.5);
-  const key = sun('#fff1da', 3.2, [-2.6, 4.6, 3.6], [0, 0.6, -0.4], 3.4, 2048); scene.add(key, key.target, new THREE.HemisphereLight('#eaf2ff', '#8fb0d6', 0.7));
+  const key = sun('#fff1da', 3.2, [-2.6, 4.6, 3.6], [0, 0.6, -0.4], 3.4, 2048); scene.add(key, key.target, new THREE.HemisphereLight('#eaf2ff', '#8fb0d6', 0.7)); spare(scene, 'rim');
   let x = 0, prev = 0, go = 0, face = 0.35, dir = 1, shiftX = 0, shiftY = 0, ph = 0, S = 0.3; const turnS = new Spring(0.2, 1.25, 0.72), lean = new Spring(0, 1.6, 0.5);
   const self: Career = {
     el, scene, camera, index: 0,

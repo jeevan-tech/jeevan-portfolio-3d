@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Character, type Assets } from '../character';
-import { add, contactShadow, cyl, damp, mat, reduced, smooth, STAND, sun, type Stage } from './kit';
+import { add, contactShadow, cyl, damp, mat, reduced, smooth, spare, STAND, sun, type Stage } from './kit';
 
 export interface About extends Stage { built: number }
 export function about(a: Assets, el: HTMLElement, env: THREE.Texture): About {
@@ -25,12 +25,12 @@ export function about(a: Assets, el: HTMLElement, env: THREE.Texture): About {
         float row = smoothstep(0.55, 0.95, sin(vW.y * 190.0)), roll = smoothstep(0.9, 1.0, sin(vW.y * 2.2 - uT * 1.4));
         float edge = exp(-(vW.y - uY) * 26.0); vec3 c = vec3(0.36, 0.56, 1.0) * (f * 0.75 + row * 0.13 + roll * 0.1) + vec3(0.8, 0.9, 1.0) * edge * 0.5; gl_FragColor = vec4(c, 1.0); }`,
   });
-  const ghost = new Character(a, () => holo); ghost.meshes.forEach((m) => { m.castShadow = m.receiveShadow = false; });
+  const ghost = new Character(a, () => holo); ghost.meshes.forEach((m) => { m.castShadow = m.receiveShadow = false; }); ghost.meshes.at(-1)!.visible = false; // the separate locks overlap so much that their glow adds up to solid white
   const turn = new THREE.Group(); turn.add(solid.root, ghost.root); scene.add(turn);
   add(scene, cyl(0.62, 0.66, 0.1, 80), mat('#26335c', 0.45), 0, -0.05, 0); add(scene, cyl(0.8, 0.84, 0.1, 80), mat('#1f2a4d', 0.55), 0, -0.15, 0);
   const rim = add(scene, new THREE.TorusGeometry(0.625, 0.006, 8, 100), new THREE.MeshBasicMaterial({ color: '#7ea6f0' }), 0, 0, 0, false); rim.rotation.x = Math.PI / 2;
   const ring = add(scene, new THREE.TorusGeometry(0.56, 0.005, 8, 100), new THREE.MeshBasicMaterial({ color: '#cfe0ff' }), 0, 0, 0, false); ring.rotation.x = Math.PI / 2;
-  const key = sun('#fff0da', 2.9, [-1.8, 3.2, 3], [0, 0.9, 0], 1.3); const back = new THREE.DirectionalLight('#7ea6f0', 2.2); back.position.set(2, 2, -3); scene.add(key, key.target, back);
+  const key = sun('#fff0da', 2.9, [-1.8, 3.2, 3], [0, 0.9, 0], 1.3); const back = new THREE.DirectionalLight('#7ea6f0', 2.2); back.position.set(2, 2, -3); scene.add(key, key.target, back); spare(scene, 'sky');
   contactShadow(scene, 0.8, 0.62, 0, 0.004, 0, 0.75);
   const beam = add(scene, new THREE.CylinderGeometry(0.6, 0.6, 2.3, 64, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uT }, vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'uniform float uT; varying vec2 vU; void main() { float s = 0.6 + 0.4 * sin(vU.x * 150.0 + sin(uT * 0.4 + vU.x * 20.0) * 2.0); gl_FragColor = vec4(0.42, 0.62, 1.0, pow(1.0 - vU.y, 2.6) * 0.24 * s); }' }), 0, 1.15, 0, false);
   let y = 0;

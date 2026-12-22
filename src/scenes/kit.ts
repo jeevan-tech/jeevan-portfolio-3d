@@ -1,10 +1,14 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import type { Character, Pose } from '../character';
+import { white, type Character, type Pose } from '../character';
+
+import { clamp, hyd, reduced } from '../util';
+export { clamp, hyd, reduced };
 
 export interface Stage { el: HTMLElement; scene: THREE.Scene; camera: THREE.PerspectiveCamera; update(t: number, dt: number, p: number): void; resize(aspect: number): void; dim?: number }
-export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const mat = (color: string, roughness = 0.75, x: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...x });
+export const mat = (color: string, roughness = 0.75, x: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness, map: white, ...x });
+/** Every room carries the same set of lights, lit or not, so they can all share compiled programs. */
+export const spare = (scene: THREE.Scene, k: 'rim' | 'sky') => scene.add(k === 'rim' ? new THREE.DirectionalLight('#fff', 0) : new THREE.HemisphereLight('#fff', '#fff', 0));
 export function add(p: THREE.Object3D, g: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0, shadow = true) {
   const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = shadow; o.receiveShadow = true; p.add(o); return o;
 }
@@ -22,9 +26,7 @@ export function sun(color: string, power: number, at: THREE.Vector3Tuple, look: 
 export const damp = (a: number, b: number, k: number, dt: number) => a + (b - a) * (1 - Math.exp(-k * dt));
 /** A critically-ish damped spring: gives movement weight, a little overshoot, and a soft landing. */
 export class Spring { v = 0; constructor(public x = 0, private f = 2, private z = 0.7) {} to(t: number, dt: number) { const w = this.f * Math.PI * 2, n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n; for (let i = 0; i < n; i++) { this.v += (w * w * (t - this.x) - 2 * this.z * w * this.v) * h; this.x += this.v * h; } return this.x; } }
-export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const smooth = (v: number) => { const x = clamp(v); return x * x * (3 - 2 * x); };
-export const hyd = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date()).map((q) => [q.type, +q.value])); return { h: p.hour % 24, m: p.minute, s: p.second }; };
 
 export const SIT: Pose = { hipsY: -0.33, legL: [0.2, -0.12, 1], legR: [-0.2, -0.12, 1], shinL: [0.04, -1, -0.1], shinR: [-0.04, -1, -0.1], armL: [0.34, -1, 0.42], armR: [-0.34, -1, 0.42], foreL: [-0.42, 0.02, 1], foreR: [0.42, 0.02, 1] };
 export const STAND: Pose = { armL: [0.16, -1, 0.0], armR: [-0.16, -1, 0.0], foreL: [0.05, -1, 0.2], foreR: [-0.05, -1, 0.2] };

@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { Character, mixPose, type Assets } from '../character';
-import { add, clamp, damp, Spring, mat, plaster, reduced, STAND, sun, wavePose, type Stage } from './kit';
+import { add, clamp, damp, Spring, mat, plaster, reduced, spare, STAND, sun, wavePose, type Stage } from './kit';
 
 export interface Contact extends Stage { pointer: THREE.Vector2; throwPlane(): void }
 export function contact(a: Assets, el: HTMLElement, env: THREE.Texture): Contact {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(24, 1, 0.1, 40); scene.environment = env; scene.environmentIntensity = 0.45;
   const me = new Character(a); scene.add(me.root);
-  const key = sun('#ffe6bf', 3.1, [-2, 3.2, 3], [0, 1, 0], 1.5); const rim = new THREE.DirectionalLight('#bcd3ff', 1.15); rim.position.set(2.5, 2, -2); scene.add(key, key.target, rim);
+  const key = sun('#ffe6bf', 3.1, [-2, 3.2, 3], [0, 1, 0], 1.5); const rim = new THREE.DirectionalLight('#bcd3ff', 1.15); rim.position.set(2.5, 2, -2); scene.add(key, key.target, rim); spare(scene, 'sky');
   const strokes = plaster('190,110,30'); strokes.repeat.set(0.5, 0.5); const disc = add(scene, new THREE.CircleGeometry(1, 96), new THREE.MeshBasicMaterial({ color: '#f0b254', map: strokes }), 0, 1.42, -1.6, false);
   let off = 0; const g = new THREE.BufferGeometry(); // folded paper dart
   g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.16, -0.09, 0.025, -0.1, -0.012, 0.02, -0.1, 0, 0, 0.16, 0.012, 0.02, -0.1, 0.09, 0.025, -0.1, 0, 0, 0.16, -0.012, 0.02, -0.1, 0, -0.045, -0.1, 0, 0, 0.16, 0, -0.045, -0.1, 0.012, 0.02, -0.1], 3)); g.computeVertexNormals();
