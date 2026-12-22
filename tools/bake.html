@@ -1,0 +1,18 @@
+<!doctype html><title>Bake the studio light</title>
+<script type="module">
+// Open on the dev server: window.bake() returns the room's reflections as base64 RGB9E5 pixels, six faces for each of four sizes. Gzip them into public/models/env.mz.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+window.bake = () => {
+  const r = new THREE.WebGLRenderer(), room = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture, words = [];
+  const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { t: { value: room }, face: { value: 0 }, lod: { value: 0 }, size: { value: 64 } }, vertexShader: 'in vec3 position; void main() { gl_Position = vec4(position, 1.0); }',
+    fragmentShader: `precision highp float; uniform highp samplerCube t; uniform int face; uniform float lod, size; out vec4 o;
+      void main() { vec2 q = gl_FragCoord.xy / size * 2.0 - 1.0; vec3 d = face == 0 ? vec3(1, -q.y, -q.x) : face == 1 ? vec3(-1, -q.y, q.x) : face == 2 ? vec3(q.x, 1, q.y) : face == 3 ? vec3(q.x, -1, -q.y) : face == 4 ? vec3(q.x, -q.y, 1) : vec3(-q.x, -q.y, -1);
+        o = textureLod(t, d * vec3(-1, 1, 1), lod); }` }); // three mirrors x when it reads an ordinary cube
+  const s0 = new THREE.Scene(); s0.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m));
+  for (let l = 0; l < 4; l++) { const w = 64 >> l, flat = new THREE.WebGLRenderTarget(w, w, { type: THREE.FloatType }), px = new Float32Array(w * w * 4); m.uniforms.size.value = w; m.uniforms.lod.value = (l / 3) * 5;
+    for (let f = 0; f < 6; f++) { m.uniforms.face.value = f; r.setRenderTarget(flat); r.render(s0, new THREE.Camera()); r.readRenderTargetPixels(flat, 0, 0, w, w, px);
+      for (let i = 0; i < w * w; i++) { const c = [0, 1, 2].map((k) => Math.max(0, px[i * 4 + k])), top = Math.max(...c); let e = Math.max(-15, Math.floor(Math.log2(top || 1e-9)) + 1), d = 2 ** (e - 9); if (Math.round(top / d) > 511) { e++; d *= 2; } const q = c.map((v) => Math.min(511, Math.round(v / d))); words.push((((e + 15) << 27) | (q[2] << 18) | (q[1] << 9) | q[0]) >>> 0); } } }
+  let s = ''; const b = new Uint8Array(new Uint32Array(words).buffer); for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return { w: 64, h: words.length, data: btoa(s) };
+};
+</script>

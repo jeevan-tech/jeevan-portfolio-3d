@@ -1,19 +1,21 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { Character, mixPose, type Assets, type Pose } from '../character';
-import { add, box, clamp, Spring, contactShadow, cyl, damp, hyd, mat, picture, plaster, reduced, SIT, smooth, sun, timber, wavePose, type Stage } from './kit';
+import { add, box, clamp, Spring, contactShadow, cyl, damp, hyd, mat, picture, plaster, reduced, SIT, smooth, spare, sun, timber, wavePose, type Stage } from './kit';
 
 type V3 = [number, number, number];
 export interface Hero extends Stage { pointer: THREE.Vector2; night: boolean; toggle(): void; wave(): void; intro(): void; warm(r: THREE.WebGLRenderer): Promise<unknown>; hit(x: number, y: number): 'lamp' | 'jeevan' | null }
 
-export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
+const nap = () => new Promise<void>((ok) => setTimeout(ok));
+export async function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Promise<Hero> {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1.5, 0.1, 40); scene.environment = env;
   const wallDay = new THREE.Color('#e2bd88'), wallNight = new THREE.Color('#33406b');
-  const strokes = plaster(); strokes.repeat.set(4.4, 2.5); const grain = timber(5, '#a5673c', '#4c2712', '#d99a63'); grain.repeat.set(0.8, 0.8);
-  const wall = new THREE.MeshLambertMaterial({ color: '#e2bd88', map: strokes, bumpMap: strokes, bumpScale: 0.7 }), wood = mat('#e9d3c4', 0.48, { map: grain }), navy = mat('#1c2542', 0.6), cream = mat('#f2eadb', 0.7), metal = mat('#c9cdd6', 0.3, { metalness: 0.7 }), leaf = mat('#ffffff', 0.55, { side: THREE.DoubleSide }), clay = mat('#c8663f', 0.85);
+  const strokes = plaster(); strokes.repeat.set(4.4, 2.5); await nap(); const grain = timber(5, '#a5673c', '#4c2712', '#d99a63'); grain.repeat.set(0.8, 0.8);
+  await nap(); const wall = new THREE.MeshLambertMaterial({ color: '#e2bd88', map: strokes, bumpMap: strokes, bumpScale: 0.7 }), wood = mat('#e9d3c4', 0.48, { map: grain }), navy = mat('#1c2542', 0.6), cream = mat('#f2eadb', 0.7), metal = mat('#c9cdd6', 0.3, { metalness: 0.7 }), leaf = mat('#ffffff', 0.55, { side: THREE.DoubleSide }), clay = mat('#c8663f', 0.85);
   add(scene, new THREE.PlaneGeometry(14, 8), wall, 0, 2.5, -1.15, false);
-  const floor = add(scene, new THREE.PlaneGeometry(14, 8), new THREE.MeshLambertMaterial({ color: '#e2c4a4', map: (() => { const t = timber(19, '#b98a5c', '#6b431f', '#e0b582'); t.repeat.set(5, 9); return t; })() }), 0, 0, 1, false); floor.rotation.x = -Math.PI / 2;
+  const floor = add(scene, new THREE.PlaneGeometry(14, 8), new THREE.MeshLambertMaterial({ color: '#e2c4a4', map: (() => { const t = timber(19, '#b98a5c', '#6b431f', '#e0b582'); t.repeat.set(5, 9); return t; })(), bumpMap: strokes, bumpScale: 0 }), 0, 0, 1, false); floor.rotation.x = -Math.PI / 2;
 
+  await nap();
   // the name, sign-painted on the wall so the light falls across it
   const W = 1500, H = 1000, sign = picture(W, H, (c) => {
     c.fillStyle = '#1c2542'; c.font = '800 440px "Gabarito Variable"'; c.textBaseline = 'alphabetic'; c.letterSpacing = '-12px';
@@ -22,8 +24,8 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
   const lit = picture(W, H, (c) => { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; c.fillStyle = '#fff'; c.font = '800 440px "Gabarito Variable"'; c.letterSpacing = '-12px'; c.fillText('Jeevan', 10, 400); c.fillText('Baliji', 10, 800); });
   const signM = mat('#ffffff', 0.95, { map: sign.t, transparent: true, emissiveMap: lit.t, emissive: '#ffd59a', emissiveIntensity: 0 });
   const name = add(scene, new THREE.PlaneGeometry(1, H / W), signM, 0, 1.4, -1.145, false);
-  // the name arrives the way a sign painter lays it on: one loaded stroke per line, bristles trailing
-  const paintOn = { value: reduced ? 2 : 0 };
+  // laid on the way a sign painter does it: loaded strokes, bristles trailing
+  const paintOn = { value: 2 };
   signM.onBeforeCompile = (s) => { s.uniforms.uOn = paintOn; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uOn; float h1(float n) { return fract(sin(n * 91.17) * 4375.5); } float n1(float x) { float i = floor(x); return mix(h1(i), h1(i + 1.0), smoothstep(0.0, 1.0, fract(x))); }')
     .replace('#include <map_fragment>', `#include <map_fragment>
       float line = step(vMapUv.y, 0.56); float bristle = n1(vMapUv.y * 170.0) * 0.6 + n1(vMapUv.y * 620.0) * 0.4;
@@ -32,7 +34,7 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
       diffuseColor.rgb += vec3(0.10, 0.11, 0.17) * smoothstep(0.35, 0.8, drag) * 0.34;`); };
   const halo = new THREE.PointLight('#ffb765', 0, 3.2, 1.6); scene.add(halo);
 
-  const set = new THREE.Group(); scene.add(set);
+  await nap(); const set = new THREE.Group(); scene.add(set);
   // desk
   add(set, box(1.72, 0.05, 0.82, 0.018), wood, -0.04, 0.69, 0.62);
   add(set, box(1.6, 0.62, 0.03), wood, -0.04, 0.36, 0.9);
@@ -52,10 +54,10 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
   const lid = new THREE.Group(); lid.position.set(0, 0.014, 0.128); lid.rotation.x = 0.34; lap.add(lid); add(lid, box(0.38, 0.25, 0.009, 0.0045), alu, 0, 0.125, 0);
   add(lap, box(0.34, 0.002, 0.118, 0.001), mat('#161b2c', 0.7), 0, 0.0135, 0.052, false); add(lap, box(0.11, 0.0012, 0.068, 0.0006), mat('#a4abb9', 0.3, { metalness: 0.5 }), 0, 0.0142, -0.068, false);
   const COLS = 13, ROWS = 5, keys = new THREE.InstancedMesh(box(0.0222, 0.005, 0.0186, 0.002), keyM, COLS * ROWS), km = new THREE.Matrix4(), down = new Float32Array(COLS * ROWS), keyAt = (c: number, r: number) => new THREE.Vector3((c - 6) * 0.0254, 0.0162, 0.0965 - r * 0.0222);
-  for (let i = 0; i < COLS * ROWS; i++) { const k = keyAt(i % COLS, (i / COLS) | 0); keys.setMatrixAt(i, km.makeTranslation(k.x, k.y, k.z)); keys.setColorAt(i, new THREE.Color('#ffffff')); } keys.receiveShadow = true; lap.add(keys);
+  for (let i = 0; i < COLS * ROWS; i++) { const k = keyAt(i % COLS, (i / COLS) | 0); keys.setMatrixAt(i, km.makeTranslation(k.x, k.y, k.z)); } keys.receiveShadow = true; lap.add(keys);
   // what he is typing, a character at a time
   const SRC = ['resource "aws_instance" "web" {', '  ami           = var.image', '  instance_type = "t3.large"', '  tags = { Owner = "jeevan" }', '}', '', 'pipeline {', "  stage('Build')  { sh 'mvn package' }", "  stage('Deploy') { sh './ship.sh' }", '}', ''];
-  let typed = 150; const code = picture(640, 416, () => {}), screenM = new THREE.MeshBasicMaterial({ map: code.t, toneMapped: false });
+  const typed = 150, code = picture(640, 416, () => {}), screenM = new THREE.MeshBasicMaterial({ map: code.t, toneMapped: false });
   const type = (n: number) => code.redraw((c) => {
     c.fillStyle = '#10162b'; c.fillRect(0, 0, 640, 416); c.fillStyle = '#1b2342'; c.fillRect(0, 0, 640, 34); ['#c8663f', '#f0b254', '#8ee0ae'].forEach((q, i) => { c.fillStyle = q; c.beginPath(); c.arc(22 + i * 22, 17, 6, 0, 7); c.fill(); });
     let left = n, l = 0; const lines: [string, number][] = []; while (left >= 0 && l < 400) { const w = SRC[l % SRC.length]; lines.push([w.slice(0, left), l]); left -= w.length + 1; l++; }
@@ -77,6 +79,7 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
   add(cup, cyl(0.037, 0.031, 0.06), mat('#b8733a', 0.4), 0, 0.045, 0);
   const steamT = picture(64, 64, (c) => { const g = c.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); });
   const steam = Array.from({ length: 5 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamT.t, transparent: true, depthWrite: false, opacity: 0 })); cup.add(s); return s; });
+  await nap();
   // books
   [['#7ea6f0', 0.25], ['#f2eadb', 0.23], ['#c8663f', 0.24]].forEach(([c, w], i) => { const b = add(set, box(w as number, 0.036, 0.2, 0.006), mat(c as string, 0.8), 0.63, 0.735 + i * 0.037, 0.48); b.rotation.y = 0.2 - i * 0.16; });
   // lamp
@@ -84,8 +87,8 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
   const pipe = (p: number[][], r: number) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map((q) => new THREE.Vector3(q[0], q[1], q[2]))), 40, r, 10);
   add(lamp, cyl(0.075, 0.08, 0.016), navy, 0, 0.008, 0); add(lamp, pipe([[0, 0, 0], [0.05, 0.22, 0], [0.02, 0.42, 0], [-0.1, 0.5, 0.02]], 0.008), navy);
   const shade = new THREE.Group(); shade.position.set(-0.13, 0.49, 0.02); shade.rotation.z = -0.5; lamp.add(shade);
-  add(shade, new THREE.LatheGeometry([[0.018, 0.06], [0.03, 0.055], [0.085, -0.05], [0.08, -0.05], [0.024, 0.048]].map((p) => new THREE.Vector2(p[0], p[1])), 40), mat('#c8663f', 0.5, { side: THREE.DoubleSide }));
-  const bulbM = new THREE.MeshStandardMaterial({ color: '#fff3d6', emissive: '#ffc877', emissiveIntensity: 0 }); add(shade, new THREE.SphereGeometry(0.026, 20, 14), bulbM, 0, -0.012, 0, false);
+  const shadeG = new THREE.LatheGeometry([[0.018, 0.06], [0.03, 0.055], [0.085, -0.05], [0.08, -0.05], [0.024, 0.048]].map((p) => new THREE.Vector2(p[0], p[1])), 40); shadeG.setAttribute('color', new THREE.BufferAttribute(new Float32Array(shadeG.attributes.position.count * 3).fill(1), 3)); add(shade, shadeG, mat('#c8663f', 0.5, { side: THREE.DoubleSide, vertexColors: true }));
+  const bulbM = mat('#fff3d6', 1, { emissive: '#ffc877', emissiveIntensity: 0 }); add(shade, new THREE.SphereGeometry(0.026, 20, 14), bulbM, 0, -0.012, 0, false);
   const spot = new THREE.SpotLight('#ffbf73', 0, 4, 1.05, 0.7, 1.3); spot.position.set(0.5, 1.33, 0.58); spot.target.position.set(-0.08, 0.95, 0.1); set.add(spot, spot.target);
   // plant
   const pot = new THREE.Group(); pot.position.set(0.98, 0, -0.62); set.add(pot); add(pot, cyl(0.17, 0.13, 0.32), clay, 0, 0.5, 0); add(pot, cyl(0.2, 0.2, 0.34), cream, 0, 0.17, 0);
@@ -101,10 +104,10 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
   const hand = (w: number, l: number, m: THREE.Material, z: number) => { const g = new THREE.Group(); add(g, box(w, l, 0.004, 0.001), m, 0, l * 0.42, z, false); clock.add(g); return g; };
   const hh = hand(0.014, 0.1, navy, 0.013), mh = hand(0.01, 0.145, navy, 0.017), sh = hand(0.004, 0.16, clay, 0.021);
 
-  const me = new Character(a); me.root.position.set(0, 0, 0); set.add(me.root); let yaw = DESK; const swivel = new Spring(DESK, 1.05, 0.68), arm = new Spring(0, 1.7, 0.62), gaze = new Spring(0.4, 1.35, 0.78), lean = new Spring(0, 0.9, 0.7), bob = new Spring(0, 3.2, 0.35);
+  await nap(); const me = new Character(a); me.root.position.set(0, 0, 0); set.add(me.root); let yaw = DESK; const swivel = new Spring(DESK, 1.05, 0.68), arm = new Spring(0, 1.7, 0.62), gaze = new Spring(0.4, 1.35, 0.78), lean = new Spring(0, 0.9, 0.7), bob = new Spring(0, 3.2, 0.35);
 
-  const day = sun('#ffe2b0', 3.6, [-3.4, 3.7, 3.1], [0.0, 1.0, -0.3], 2.5, 2048); scene.add(day, day.target);
-  const sky = new THREE.HemisphereLight('#fff4e0', '#c98e5a', 0.9); scene.add(sky);
+  await nap(); const day = sun('#ffe2b0', 3.6, [-3.4, 3.7, 3.1], [0.0, 1.0, -0.3], 2.5, 2048); scene.add(day, day.target);
+  const sky = new THREE.HemisphereLight('#fff4e0', '#c98e5a', 0.9); scene.add(sky); spare(scene, 'rim');
   // venetian blind, out of frame: its only job is the light it lets through
   const blind = new THREE.Group(), slat = new THREE.BoxGeometry(3.4, 0.058, 0.012), bm = new THREE.MeshBasicMaterial();
   for (let i = 0; i < 17; i++) add(blind, slat, bm, 0, i * 0.125, 0); for (const x of [-0.85, 0.05, 0.95]) add(blind, new THREE.BoxGeometry(0.05, 2.2, 0.012), bm, x, 1, 0);
@@ -117,7 +120,7 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
     vertexShader: 'uniform float uT, uP; attribute float seed; varying float vA; void main() { vec3 p = position; float a = seed * 6.283; p.x += sin(uT * 0.11 + a) * 0.22; p.y += mod(uT * 0.016 * (0.4 + seed) + seed, 1.0) * 0.5 - 0.25 + sin(uT * 0.3 + a * 3.0) * 0.03; p.z += cos(uT * 0.09 + a) * 0.16; vA = (0.35 + 0.65 * sin(uT * (0.4 + seed) + a)) ; vec4 m = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * m; gl_PointSize = uP * (9.0 + seed * 12.0) / -m.z; }',
     fragmentShader: 'uniform float uA; varying float vA; void main() { float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(vec3(1.0, 0.86, 0.6) * smoothstep(0.5, 0.0, d) * max(0.0, vA) * 0.42 * uA, 1.0); }' });
   const dust = new THREE.Points(dg, dm); dust.frustumCulled = false; scene.add(dust);
-  const pointer = new THREE.Vector2(), look = new THREE.Vector2(), ray = new THREE.Raycaster(); let shot = reduced ? 1 : 0, shotOn = false, beat = 0, flow = 0, seen = 0, waveT = -1, waveAmt = 0, n = 0, aspect = 1.5;
+  const pointer = new THREE.Vector2(), look = new THREE.Vector2(), ray = new THREE.Raycaster(); let beat = 0, flow = 0, seen = 0, waveT = -1, waveAmt = 0, n = 0, aspect = 1.5;
   const lampHit = new THREE.Mesh(new THREE.SphereGeometry(0.24), new THREE.MeshBasicMaterial({ visible: false })); lampHit.position.set(-0.04, 0.34, 0); lamp.add(lampHit);
   const bodyHit = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1, 0.4), new THREE.MeshBasicMaterial({ visible: false })); bodyHit.position.set(0, 1.1, 0.05); set.add(bodyHit);
   const lamps = (on: boolean) => { spot.visible = halo.visible = glow.visible = on; }; // unlit lamps still cost every pixel, so they leave the scene by day
@@ -127,16 +130,16 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
     scene.environmentIntensity = 0.4 - v * 0.28; spot.intensity = v * 7; bulbM.emissiveIntensity = v * 5; glow.intensity = v * 0.32; self.dim = 1 - v * 0.62; signM.emissiveIntensity = v * 1.15; halo.intensity = v * 2.2; lamps(v > 0.001); dm.uniforms.uA.value = 1 - v * 0.75;
   };
   const cam = new THREE.Vector3(), aim = new THREE.Vector3();
-  let moveT = -9, now = 0; addEventListener('pointermove', () => { moveT = now; }, { passive: true }); const ox = (r: number) => r < 1 ? 0 : 0.3, close = new THREE.Vector3();
+  let moveT = -9, now = 0; addEventListener('pointermove', () => { moveT = now; }, { passive: true }); const ox = (r: number) => r < 1 ? 0 : 0.3;
   const self: Hero = {
     el, scene, camera, pointer, night: false,
     async warm(r) { lamps(true); const p = r.compileAsync(scene, camera); lamps(n > 0.001); await p; },
     toggle() { self.night = !self.night; const o = { v: n }; gsap.to(o, { v: self.night ? 1 : 0, duration: reduced ? 0 : 1.1, ease: 'power2.inOut', onUpdate: () => light(o.v) }); },
     wave() { waveT = 0; },
-    intro() { if (reduced) return; shotOn = true; gsap.to(paintOn, { value: 2, duration: 2.4, delay: 1.5, ease: 'sine.inOut' }); gsap.delayedCall(4.6, () => { if (waveT < 0) waveT = 0; }); },
+    intro() { if (!reduced) gsap.delayedCall(0.7, () => { if (waveT < 0) waveT = 0; }); }, // the still fades into this, then he turns and says hello
     hit(x, y) { ray.setFromCamera(new THREE.Vector2(x, y), camera); const h = ray.intersectObjects([lampHit, bodyHit])[0]; return !h ? null : h.object === lampHit ? 'lamp' : 'jeevan'; },
     resize(r) {
-      aspect = r; camera.aspect = r; const tall = r < 1; pulls.visible = !tall; close.set(...(tall ? [0.3, 1.46, 1.5] as V3 : [0.2, 1.2, 1.0] as V3));
+      aspect = r; camera.aspect = r; const tall = r < 1; pulls.visible = !tall;
       if (tall) { set.position.x = 0.03; name.position.set(0.02, 2.0, -1.145); name.scale.setScalar(Math.min(1.12, 1.9 * r)); clock.position.set(-0.46, 1.5, -1.12); cam.set(0, 1.14, 5.4 + Math.max(0, 0.62 - r) * 4); aim.set(0, 1.1, 0); camera.fov = 27; blind.position.set(-2.95, 3.0, 1.35); }
       else { const s = Math.min(1, r / 1.6); set.position.x = 0.64 * s; name.position.set(-0.965 * s, 1.32, -1.145); name.scale.setScalar(1.98 * s); clock.position.set(0.56, 1.86, -1.12); cam.set(0.0, 1.22, 4.55); aim.set(0, 1.12, 0); camera.fov = 26; blind.position.set(-3.75, 2.15, 1.5); }
       blind.rotation.y = -0.75; halo.position.set(name.position.x, name.position.y + 0.1, -0.7); camera.updateProjectionMatrix();
@@ -149,12 +152,11 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
       const turnNow = waveT >= 0.12 && waveT < 3.05; yaw = swivel.to(turnNow ? -0.16 : DESK, dt); // head first, chair a beat later
       me.root.rotation.y = yaw; seat.rotation.y = yaw * 0.96; const back = smooth(1 - Math.abs(yaw - DESK) / 0.5), still = reduced ? 0 : 1;
       // typing: bursts and pauses, hands trading strokes, each finger landing on its own key
-      const burst = smooth((Math.sin(t * 0.83) + Math.sin(t * 0.37 + 1.3) * 0.7 + 1.05) * 1.6) * back * still; flow = damp(flow, burst, 6, dt); const was = Math.floor(beat); beat += dt * (6.4 + Math.sin(t * 2.3) * 1.5) * flow;
+      const burst = smooth((Math.sin(t * 0.83) + Math.sin(t * 0.37 + 1.3) * 0.7 + 1.05) * 1.6) * back * still; flow = damp(flow, burst, 6, dt); beat += dt * (6.4 + Math.sin(t * 2.3) * 1.5) * flow;
       const rnd = (n: number) => { const q = Math.sin(n * 127.1 + 11.7) * 43758.5453; return q - Math.floor(q); }, taps = { L: [0, 0, 0, 0, 0], R: [0, 0, 0, 0, 0] }, hop = { L: 0, R: 0 }, row = { L: 0, R: 0 };
       for (let k = Math.floor(beat) - 1; k <= Math.floor(beat) + 1; k++) { const u = (beat - k + 0.35) / 1.15; if (u <= 0 || u >= 1) continue; const S = rnd(k) < (k % 2 ? 0.22 : 0.78) ? 'L' : 'R', f = rnd(k + 0.5) > 0.9 ? 4 : Math.floor(rnd(k + 0.3) * 3.99), e = Math.pow(Math.sin(u * Math.PI), 1.6) * flow; taps[S][f] = Math.max(taps[S][f], e); hop[S] += (rnd(k + 0.7) - 0.5) * e; row[S] += (rnd(k + 0.9) - 0.5) * e;
         if (e > 0.75) { const c = f === 4 ? 6 : S === 'L' ? 4 - f : 8 + f, rr = f === 4 ? 4 : 1 + Math.floor(rnd(k + 0.9) * 2.99); down[rr * COLS + c] = 1; } }
       let moved = false; for (let i = 0; i < down.length; i++) if (down[i] > 0.01) { down[i] *= Math.exp(-dt * 14); const k = keyAt(i % COLS, (i / COLS) | 0); keys.setMatrixAt(i, km.makeTranslation(k.x, k.y - down[i] * 0.0022, k.z)); moved = true; } if (moved) keys.instanceMatrix.needsUpdate = true;
-      if (shot < 0.8 && Math.floor(beat) > was) type(++typed);
       // attention drifts between the screen and whoever is visiting
       const meet = waveT >= 0 || (t % 10 > 5.4) || t - moveT < 2.4; seen = clamp(gaze.to(meet ? 1 : 0.46, dt), 0.3, 1.06); const back2 = lean.to(meet ? 1 : 0, dt); const turned = -yaw * seen, gx = (look.x - ox(aspect)) * 0.3 * seen;
       const b = reduced ? 0 : Math.sin(t * 1.5), strike = Math.max(...taps.L, ...taps.R), nod = bob.to(strike, dt) * 0.011, sway = reduced ? 0 : Math.sin(t * 0.61) * 0.6 + Math.sin(t * 0.37) * 0.4, shift = (hop.R + hop.L) * 0.03;
@@ -170,11 +172,8 @@ export function hero(a: Assets, el: HTMLElement, env: THREE.Texture): Hero {
         hello.gripL = [-0.8, -0.1, 0.5, 0.05, -1, 0.05, 1]; hello.fingL = [0.3, 0.32, 0.36, 0.4, 0.5, 0.4]; }
       me.apply(mixPose(pose, hello, waveAmt)); me.mood = waveAmt * 0.85 + (meet ? 0.16 : 0); me.joy = waveT >= 0 ? 1 : meet ? 0.55 : 0;
       me.gazeTarget.set(seen > 0.5 ? clamp((look.x - ox(aspect)) * 0.7 - yaw * 0.12, -1, 1) : -0.1, seen > 0.5 ? look.y * 0.8 : -0.85); me.live(t, dt);
-      // opening shot: close on the keys, then one long move back to the whole room
-      if (shotOn && shot < 1) shot = Math.min(1, shot + dt / 3.4); const z = shot < 1 ? (shot < 0.12 ? 0 : (() => { const q = (shot - 0.12) / 0.88; return q * q * q * (q * (q * 6 - 15) + 10); })()) : 1;
       const px = cam.x + look.x * 0.16, py = cam.y + look.y * 0.07 + p * 0.5, pz = cam.z - p * 0.5;
-      if (z >= 1) { if (shotOn) { shotOn = false; el.parentElement!.classList.remove('filming'); } camera.position.set(px, py, pz); camera.lookAt(aim.x + look.x * 0.03, aim.y + p * 0.12, 0); }
-      else { el.parentElement!.classList.toggle('filming', z < 0.5); const sx = set.position.x, lift = Math.sin(z * Math.PI) * 0.1; camera.position.set(sx + close.x + (px - sx - close.x) * z, close.y + (py - close.y) * z + lift, close.z + (pz - close.z) * z); const e = Math.pow(z, 0.8); camera.lookAt(sx - 0.36 + (aim.x - sx + 0.36) * e, 0.82 + (aim.y - 0.82) * e, 0.17 * (1 - e)); }
+      camera.position.set(px, py, pz); camera.lookAt(aim.x + look.x * 0.03, aim.y + p * 0.12, 0);
       steam.forEach((s, i) => { const k = (t * 0.28 + i / 5) % 1; s.position.set(Math.sin(k * 5 + i) * 0.014, 0.1 + k * 0.2, 0); s.scale.setScalar(0.04 + k * 0.07); s.material.opacity = reduced ? 0 : Math.sin(k * Math.PI) * 0.45; });
       leaves.forEach((l, i) => { l.parent!.rotation.z = reduced ? 0 : Math.sin(t * 0.8 + i) * 0.02; });
       const c = hyd(); hh.rotation.z = -(c.h % 12 + c.m / 60) * Math.PI / 6; mh.rotation.z = -(c.m + c.s / 60) * Math.PI / 30; sh.rotation.z = -c.s * Math.PI / 30;
