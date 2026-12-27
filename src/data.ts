@@ -10,7 +10,7 @@ export const jobs: Job[] = [
   { from: 'Jan 2019', to: 'Sep 2019', role: 'Java Software Developer', company: 'J.B. Hunt Transport Services', place: 'Lowell', text: 'Java services and React screens for a freight company, joined to its mainframe through REST.', tools: 'Java, React, REST' },
   { from: 'Aug 2019', to: 'Apr 2021', role: 'Development Team Lead', company: 'Edward Jones', place: 'Missouri', text: 'Led a development team at an investment firm, working in sprints.', tools: 'Agile, Scrum, Java' },
   { from: 'Jul 2021', to: 'Nov 2022', role: 'DevOps Engineer', company: 'Clarivate', place: 'India', text: 'Wrote infrastructure as code and Jenkins pipelines that cut manual errors by 30%.', tools: 'Terraform, Jenkins, AWS RDS' },
-  { from: 'Apr 2023', to: 'now', role: 'DevOps Technical Manager', company: 'Movate', place: 'Hyderabad, India', text: 'Manages the people and the platform: AWS, data governance and the delivery pipelines behind both.', tools: 'AWS, Jenkins, PHP, data governance' },
+  { from: 'Apr 2023', to: 'Present', role: 'DevOps Technical Manager', company: 'Movate', place: 'Hyderabad, India', text: 'Manages the people and the platform: AWS, data governance and the delivery pipelines behind both.', tools: 'AWS, Jenkins, PHP, data governance' },
 ];
 export interface Project { id: string; name: string; line: string; what: string; tryThis: string; honest: string; stack: string; repo?: string; demo?: string; live?: string; shot: string }
 const gh = (r: string) => `https://github.com/jeevan-tech/${r}`;
